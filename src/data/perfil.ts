@@ -129,7 +129,9 @@ export const laboratorio: { nombre: T; desc: T; url?: string; nota?: T }[] = [
   { nombre: { es: "Silvestre's Restaurants", en: "Silvestre's Restaurants" }, desc: { es: 'Gestión de restaurantes con IA: albaranes y escandallos.', en: 'AI restaurant management: delivery notes and recipe costing.' } },
   { nombre: { es: 'Gestión Familiar', en: 'Gestión Familiar' }, desc: { es: 'Tareas del hogar para organizar la casa en familia.', en: 'Household tasks to run the home as a family.' } },
   { nombre: { es: 'Scroll Challenge', en: 'Scroll Challenge' }, desc: { es: 'Juego para móvil.', en: 'Mobile game.' }, nota: { es: 'En Google Play', en: 'On Google Play' } },
-  { nombre: { es: 'Six Seven', en: 'Six Seven' }, desc: { es: 'Juego.', en: 'Game.' } },
+  { nombre: { es: 'Six Seven', en: 'Six Seven' }, desc: { es: 'Juego competitivo de reflejos con muerte súbita por 2 puntos de ventaja y modo multijugador arcade.', en: 'Competitive reflex game with sudden death at a 2-point lead and an arcade multiplayer mode.' } },
+  { nombre: { es: 'Draw Race', en: 'Draw Race' }, desc: { es: 'Juego de carreras en el que dibujas la trayectoria y la velocidad de tu coche para competir en circuitos.', en: 'Racing game where you draw your car\'s path and speed to compete on tracks.' }, url: 'https://github.com/DiegoCalleB/Sketch-speedway' },
+  { nombre: { es: '¿Pero qué dices?', en: '¿Pero qué dices?' }, desc: { es: 'Juego de sobremesa navideña: grabas tu voz, la inviertes e intentas hablar al revés.', en: 'Christmas party game: you record your voice, reverse it and try to speak backwards.' }, url: 'https://github.com/DiegoCalleB/-Pero-qu-dices-' },
 ];
 
 /** `anos` alimenta la Onda (altura de cada barra = años reales en la etapa). */

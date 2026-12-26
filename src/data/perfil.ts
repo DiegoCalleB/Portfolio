@@ -82,7 +82,7 @@ export const casosPromocar: { titulo: T; problema: T; solucion: T; resultado: T;
 
 export type Proyecto = {
   id: string; nombre: string; url?: string; etiqueta: T; periodo: string;
-  problema: T; solucion: T; resultado: T; stack: string[]; img?: string; imgMovil?: string;
+  problema: T; solucion: T; resultado: T; stack: string[]; img?: string; imgMovil?: string; sociales?: { red: string; url: string }[];
 };
 
 export const proyectos: Proyecto[] = [
@@ -120,7 +120,7 @@ export const proyectos: Proyecto[] = [
       en: '640+ portals created in the Three Kings campaign and 470+ children talking live with their characters. Simple pricing: the first two characters are free and the third is a one-off €3.99 pass, paid via Stripe. Privacy by design: no sign-up, first name only.',
     },
     stack: ['Next.js', 'Stripe', 'Railway'],
-    img: '/img/lineamagica.webp', imgMovil: '/img/lineamagica-movil.webp',
+    img: 'https://www.lineamagica.es/opengraph-image?e0ed78c6e8d12875', imgMovil: 'https://www.lineamagica.es/opengraph-image?e0ed78c6e8d12875', sociales: [{ red: 'Instagram', url: 'https://www.instagram.com/lineamagica.es' }, { red: 'TikTok', url: 'https://www.tiktok.com/@lnea.mgica' }],
   },
   {
     id: 'barberia', nombre: 'Estilista IA para barberías', url: 'https://barberia-seubast.vercel.app', img: 'https://barberia-seubast.vercel.app/cortes_barba/afeitado_clasico.jpg', periodo: '2026',

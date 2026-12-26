@@ -3,7 +3,6 @@ import { casosPromocar, competencias, contacto, formacion, hero, laboratorio, pr
 import { textos, type Textos } from './data/textos';
 import { CarreraOnda } from './components/CarreraOnda';
 import { Contadores } from './components/Contadores';
-import { EcoHeroe } from './components/EcoPose';
 import { PROMOCAR_LOGO } from './data/promocarLogo';
 import { KANTAR_LOGO } from './data/kantarLogo';
 import { EcoWidget } from './components/EcoWidget';
@@ -12,7 +11,6 @@ import { Publico } from './components/Publico';
 import { Revelar } from './components/Revelar';
 import { useIdioma, useTema, type PrefTema } from './lib/ajustes';
 import { useSeccionActiva } from './lib/seccion';
-import { celebrar, useSonido } from './lib/sonido';
 
 const SECCIONES = ['inicio', 'promocar', 'proyectos', 'trayectoria', 'formacion', 'contacto'] as const;
 
@@ -21,13 +19,12 @@ const Contenedor = ({ children, className = '' }: { children: React.ReactNode; c
 );
 
 const BotonCV = ({ lang, t, suave }: { lang: Lang; t: Textos; suave?: boolean }) => (
-  <a href={contacto.cv[lang]} download onClick={celebrar} className={`inline-flex items-center rounded-pill px-5 py-2.5 text-[15px] font-semibold transition-colors ${suave ? 'bg-sunken text-ink hover:bg-acc-soft hover:text-acc-ink' : 'bg-acc-ink text-surface'}`}>
+  <a href={contacto.cv[lang]} download className={`inline-flex items-center rounded-pill px-5 py-2.5 text-[15px] font-semibold transition-colors ${suave ? 'bg-sunken text-ink hover:bg-acc-soft hover:text-acc-ink' : 'bg-acc-ink text-surface'}`}>
     {t.cv}
   </a>
 );
 
 function Cabecera({ t, lang, setLang, tema, setTema, activa }: { t: Textos; lang: Lang; setLang: (l: Lang) => void; tema: PrefTema; setTema: (p: PrefTema) => void; activa: string }) {
-  const [sonido, setSonido] = useSonido();
   const barra = useRef<HTMLSpanElement>(null);
   const siguiente: Record<PrefTema, PrefTema> = { system: 'light', light: 'dark', dark: 'system' };
 
@@ -53,9 +50,6 @@ function Cabecera({ t, lang, setLang, tema, setTema, activa }: { t: Textos; lang
         </nav>
         <button onClick={() => setLang(lang === 'es' ? 'en' : 'es')} className="rounded-pill bg-sunken px-3 py-1.5 text-sm font-medium" aria-label={lang === 'es' ? 'Switch to English' : 'Cambiar a español'}>
           {lang === 'es' ? 'EN' : 'ES'}
-        </button>
-        <button onClick={() => setSonido(!sonido)} aria-pressed={sonido} className="rounded-pill bg-sunken px-3 py-1.5 text-sm text-ink-2" title={t.sonido.titulo}>
-          {sonido ? t.sonido.si : t.sonido.no}
         </button>
         <button onClick={() => setTema(siguiente[tema])} className="rounded-pill bg-sunken px-3 py-1.5 text-sm text-ink-2" title={t.tema[tema]}>
           {t.tema[tema]}
@@ -114,7 +108,7 @@ export default function App() {
       <Cabecera t={t} lang={lang} setLang={setLang} tema={tema} setTema={setTema} activa={activa} />
       <main>
         <section id="inicio" className="pb-6 pt-4 sm:pt-10">
-          <Contenedor className="grid grid-cols-1 items-center gap-2 lg:grid-cols-[1.15fr_.85fr] lg:gap-10">
+          <Contenedor className="grid max-w-3xl grid-cols-1 items-center gap-2">
             <div>
               <p className="entra text-sm font-medium text-acc-ink">{hero.cargo[lang]}</p>
               <h1 className="entra mt-3 text-[2rem] font-semibold leading-[1.06] tracking-tight [animation-delay:80ms] [overflow-wrap:anywhere] min-[400px]:text-4xl sm:text-5xl lg:text-6xl">
@@ -133,13 +127,12 @@ export default function App() {
                 <button type="button" onClick={() => irAProyectos('juego')} className="rounded-pill bg-sunken px-3.5 py-1.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-acc-soft hover:text-acc-ink">{t.selector.juegos}</button>
               </nav>
             </div>
-            <div className="entra [animation-delay:200ms]"><EcoHeroe etiqueta={t.eco.tocar} /></div>
           </Contenedor>
 
           <Contenedor className="mt-8"><Contadores lang={lang} /></Contenedor>
           <div className="mt-8">
             <OndaHeroe />
-            <p className="mt-1 text-center text-xs text-ink-3">♪ {t.onda}</p>
+            <p className="mt-1 text-center text-xs text-ink-3">{t.onda}</p>
           </div>
           <Cinta />
         </section>
@@ -332,7 +325,7 @@ export default function App() {
         <Seccion id="contacto" titulo={t.contacto.titulo} sub={t.contacto.sub}>
           <Revelar>
             <div className="flex flex-wrap gap-3">
-              <a href={`mailto:${contacto.email}`} onClick={celebrar} className="rounded-pill bg-acc-ink px-5 py-2.5 text-[15px] font-semibold text-surface">{t.contacto.email}</a>
+              <a href={`mailto:${contacto.email}`} className="rounded-pill bg-acc-ink px-5 py-2.5 text-[15px] font-semibold text-surface">{t.contacto.email}</a>
               <a href={contacto.linkedin} target="_blank" rel="noopener" className="rounded-pill bg-sunken px-5 py-2.5 text-[15px] font-semibold hover:bg-acc-soft hover:text-acc-ink">{t.contacto.linkedin} ↗</a>
               <BotonCV lang={lang} t={t} suave />
             </div>

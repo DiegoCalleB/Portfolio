@@ -2,6 +2,10 @@
  * Única fuente de verdad del portfolio. La web y Eco leen de aquí, así nunca se contradicen.
  * Regla: solo datos verificados del CV. Nada de teléfono ni datos familiares (la web es pública).
  */
+import { IMG_CUEVA, IMG_DRAWRACE, IMG_HECHO, IMG_REST, IMG_SCROLL } from './imagenes';
+import { IMG_LINEA } from './imagenLinea';
+import { IMG_BARBERIA } from './imagenBarberia';
+
 export type Lang = 'es' | 'en';
 type T = Record<Lang, string>;
 
@@ -120,10 +124,10 @@ export const proyectos: Proyecto[] = [
       en: '640+ portals created in the Three Kings campaign and 470+ children talking live with their characters. Simple pricing: the first two characters are free and the third is a one-off €3.99 pass, paid via Stripe. Privacy by design: no sign-up, first name only.',
     },
     stack: ['Next.js', 'Stripe', 'Railway'],
-    img: 'https://www.lineamagica.es/opengraph-image?e0ed78c6e8d12875', imgMovil: 'https://www.lineamagica.es/opengraph-image?e0ed78c6e8d12875', sociales: [{ red: 'Instagram', url: 'https://www.instagram.com/lineamagica.es' }, { red: 'TikTok', url: 'https://www.tiktok.com/@lnea.mgica' }],
+    img: IMG_LINEA, imgMovil: IMG_LINEA, sociales: [{ red: 'Instagram', url: 'https://www.instagram.com/lineamagica.es' }, { red: 'TikTok', url: 'https://www.tiktok.com/@lnea.mgica' }],
   },
   {
-    id: 'barberia', nombre: 'Estilista IA para barberías', url: 'https://barberia-seubast.vercel.app', img: 'https://barberia-seubast.vercel.app/cortes_barba/afeitado_clasico.jpg', periodo: '2026',
+    id: 'barberia', nombre: 'Estilista IA para barberías', url: 'https://barberia-seubast.vercel.app', img: IMG_BARBERIA, periodo: '2026',
     etiqueta: { es: 'Demo B2B en producción', en: 'Live B2B demo' },
     problema: {
       es: 'Quien quiere un cambio de look no sabe qué pedir ni cómo le va a quedar, y la barbería pierde esa reserva.',
@@ -143,13 +147,13 @@ export const proyectos: Proyecto[] = [
 
 /** Laboratorio. */
 export const laboratorio: { nombre: T; desc: T; url?: string; nota?: T; tipo: 'app' | 'juego'; imagen?: string }[] = [
-  { nombre: { es: "Silvestre's Restaurants", en: "Silvestre's Restaurants" }, desc: { es: 'Gestión de restaurantes con IA: albaranes y escandallos.', en: 'AI restaurant management: delivery notes and recipe costing.' }, url: 'https://restaurantes-silvestre.up.railway.app' , tipo: 'app' , imagen: 'https://restaurantes-silvestre.up.railway.app/favicon.svg' },
-  { nombre: { es: 'Gestión Familiar (¡Hecho!)', en: 'Family Management (¡Hecho!)' }, desc: { es: 'Menús semanales, tareas y agenda para organizar la casa en familia.', en: 'Weekly menus, tasks and a shared calendar to run the home as a family.' }, url: 'https://yaestahecho.up.railway.app' , tipo: 'app' , imagen: 'https://yaestahecho.up.railway.app/icon.png' },
-  { nombre: { es: 'Scroll Challenge', en: 'Scroll Challenge' }, desc: { es: 'Juego de precisión con scroll: hasta 20 jugadores en un solo móvil.', en: 'Scroll-precision game: up to 20 players on a single phone.' }, url: 'https://play.google.com/store/apps/details?id=com.scrollchallenge.game', nota: { es: 'En Google Play', en: 'On Google Play' } , tipo: 'juego' , imagen: 'https://play-lh.googleusercontent.com/-EXXOm7nZYJ3xq1jQeu_VftTtdX9OZhugfWmdkdgtw4hFh0uQ2phnSudXEl5w9B5hG2BujQhAz5y-OH7ve8H3Q' },
+  { nombre: { es: "Silvestre's Restaurants", en: "Silvestre's Restaurants" }, desc: { es: 'Gestión de restaurantes con IA: albaranes y escandallos.', en: 'AI restaurant management: delivery notes and recipe costing.' }, url: 'https://restaurantes-silvestre.up.railway.app' , tipo: 'app' , imagen: IMG_REST },
+  { nombre: { es: 'Gestión Familiar (¡Hecho!)', en: 'Family Management (¡Hecho!)' }, desc: { es: 'Menús semanales, tareas y agenda para organizar la casa en familia.', en: 'Weekly menus, tasks and a shared calendar to run the home as a family.' }, url: 'https://yaestahecho.up.railway.app' , tipo: 'app' , imagen: IMG_HECHO },
+  { nombre: { es: 'Scroll Challenge', en: 'Scroll Challenge' }, desc: { es: 'Juego de precisión con scroll: hasta 20 jugadores en un solo móvil.', en: 'Scroll-precision game: up to 20 players on a single phone.' }, url: 'https://play.google.com/store/apps/details?id=com.scrollchallenge.game', nota: { es: 'En Google Play', en: 'On Google Play' } , tipo: 'juego' , imagen: IMG_SCROLL },
   { nombre: { es: 'Six Seven', en: 'Six Seven' }, desc: { es: 'Juego competitivo de reflejos con muerte súbita por 2 puntos de ventaja y modo multijugador arcade.', en: 'Competitive reflex game with sudden death at a 2-point lead and an arcade multiplayer mode.' }, url: 'https://github.com/DiegoCalleB/SixSeven' , tipo: 'juego' },
-  { nombre: { es: 'La Cueva', en: 'La Cueva' }, desc: { es: 'Juego de sonido: vuelas a ciegas y te guías solo por el oído.', en: 'A sound game: you fly blind and navigate by ear alone.' }, url: 'https://la-cueva-production.up.railway.app', nota: { es: 'Jugable en la web', en: 'Playable on the web' } , tipo: 'juego' , imagen: 'https://la-cueva-production.up.railway.app/assets/brand/vesper-icon.jpg' },
+  { nombre: { es: 'La Cueva', en: 'La Cueva' }, desc: { es: 'Juego de sonido: vuelas a ciegas y te guías solo por el oído.', en: 'A sound game: you fly blind and navigate by ear alone.' }, url: 'https://la-cueva-production.up.railway.app', nota: { es: 'Jugable en la web', en: 'Playable on the web' } , tipo: 'juego' , imagen: IMG_CUEVA },
   { nombre: { es: 'Muebles 3D', en: '3D Furniture' }, desc: { es: 'Guía interactiva en 3D para montar muebles paso a paso.', en: 'Interactive 3D guide to assemble furniture step by step.' } , tipo: 'app' },
-  { nombre: { es: 'Draw Race', en: 'Draw Race' }, desc: { es: 'Juego de carreras en el que dibujas la trayectoria y la velocidad de tu coche para competir en circuitos.', en: 'Racing game where you draw your car\'s path and speed to compete on tracks.' }, url: 'https://github.com/DiegoCalleB/Sketch-speedway' , tipo: 'juego' , imagen: 'https://raw.githubusercontent.com/DiegoCalleB/Sketch-speedway/main/public/pwa-512x512.png' },
+  { nombre: { es: 'Draw Race', en: 'Draw Race' }, desc: { es: 'Juego de carreras en el que dibujas la trayectoria y la velocidad de tu coche para competir en circuitos.', en: 'Racing game where you draw your car\'s path and speed to compete on tracks.' }, url: 'https://github.com/DiegoCalleB/Sketch-speedway' , tipo: 'juego' , imagen: IMG_DRAWRACE },
   { nombre: { es: '¿Pero qué dices?', en: '¿Pero qué dices?' }, desc: { es: 'Juego de sobremesa navideña: grabas tu voz, la inviertes e intentas hablar al revés.', en: 'Christmas party game: you record your voice, reverse it and try to speak backwards.' }, url: 'https://github.com/DiegoCalleB/-Pero-qu-dices-' , tipo: 'juego' },
 ];
 

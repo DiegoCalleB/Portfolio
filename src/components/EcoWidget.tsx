@@ -50,7 +50,7 @@ export function EcoWidget({ abierto, setAbierto, seccion, t, lang }: { abierto: 
       </div>
 
       <div className="fixed bottom-3 right-3 z-40 sm:bottom-5 sm:right-5">
-        <p aria-hidden className={`absolute bottom-2 right-full mr-3 w-max max-w-[min(15rem,60vw)] rounded-m bg-surface px-3.5 py-2 text-sm leading-snug text-ink transition-all duration-300 max-sm:bottom-full max-sm:right-0 max-sm:mb-3 max-sm:mr-0 max-sm:translate-x-0 ${SOMBRA} ${dicho && !abierto ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-2 opacity-0'}`}>{dicho}</p>
+        <p aria-hidden className={`absolute bottom-2 right-full mr-3 w-max max-w-[min(15rem,60vw)] rounded-m bg-surface px-3.5 py-2 text-sm leading-snug text-ink transition-all duration-300 max-sm:bottom-full max-sm:right-0 max-sm:mb-3 max-sm:mr-0 max-sm:translate-x-0 ${SOMBRA} ${seccion !== 'inicio' ? 'max-sm:hidden' : ''} ${dicho && !abierto ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-2 opacity-0'}`}>{dicho}</p>
         <button
           type="button" onClick={() => setAbierto(!abierto)} aria-expanded={abierto} aria-label={abierto ? t.guia.cerrar : t.guia.abrir}
           className={`eco-cuerpo relative block size-16 rounded-full bg-acc-soft sm:size-[4.5rem] ${SOMBRA}`}

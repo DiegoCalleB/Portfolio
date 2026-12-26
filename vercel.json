@@ -41,7 +41,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(self \"https://barberia-seubast.vercel.app\"), microphone=(), geolocation=()"
+          "value": "camera=(self \"https://barberia-seubast.vercel.app\"), microphone=(\"https://www.lineamagica.es\"), geolocation=()"
         },
         {
           "key": "Strict-Transport-Security",

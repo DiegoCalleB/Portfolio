@@ -95,7 +95,7 @@ function Cinta() {
 function DemoVivo({ id, url, titulo, t, demoAbierta, setDemoAbierta }: { id: string; url: string; titulo: string; t: Textos; demoAbierta: string | null; setDemoAbierta: (v: string | null) => void }) {
   const abierto = demoAbierta === id;
   const [grande, setGrande] = useState(false);
-  const marco = <iframe src={url} title={titulo} loading="lazy" allow="autoplay; fullscreen; gamepad; camera" allowFullScreen className="h-full w-full flex-1 border-0 bg-sunken" />;
+  const marco = <iframe src={url} title={titulo} loading="lazy" allow="autoplay; fullscreen; gamepad; camera; microphone" allowFullScreen className="h-full w-full flex-1 border-0 bg-sunken" />;
   return (
     <div className="mt-4">
       <div className="flex flex-wrap items-center gap-2">

@@ -77,10 +77,10 @@ export function EcoHeroe({ etiqueta }: { etiqueta: string }) {
 
   const cara = extra?.cara ?? CICLO[i];
   return (
-    <button type="button" aria-label={etiqueta} onClick={tocar} className="eco-baile relative mx-auto block h-60 w-64 cursor-pointer sm:h-80 sm:w-80 lg:h-96 lg:w-96">
+    <button type="button" aria-label={etiqueta} onClick={tocar} className="eco-baile relative mx-auto block h-44 w-48 cursor-pointer sm:h-80 sm:w-80 lg:h-96 lg:w-96">
       <span aria-hidden className="absolute bottom-2 left-1/2 aspect-square w-[82%] -translate-x-1/2 rounded-full bg-acc-soft" />
       {!reducido.current && (
-        <span aria-hidden className="pointer-events-none absolute inset-0">
+        <span aria-hidden className="pointer-events-none absolute inset-0 max-sm:hidden">
           {NOTAS.map((n, k) => <span key={k} className="nota absolute" style={{ left: n.x, top: n.y, animationDelay: `${n.d}s` }}><Nota c={n.c} /></span>)}
         </span>
       )}

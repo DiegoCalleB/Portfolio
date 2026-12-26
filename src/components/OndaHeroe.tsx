@@ -76,5 +76,5 @@ export function OndaHeroe() {
       document.removeEventListener('visibilitychange', visible);
     };
   }, []);
-  return <canvas ref={ref} aria-hidden className="block h-28 w-full cursor-pointer sm:h-36" style={{ touchAction: 'pan-y' }} />;
+  return <canvas ref={ref} aria-hidden className="block h-16 w-full cursor-pointer sm:h-36" style={{ touchAction: 'pan-y' }} />;
 }

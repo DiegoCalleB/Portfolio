@@ -99,6 +99,11 @@ function bloques(): Bloque[] {
       en: `Highlighted cases at promoCAR: ${casosPromocar.map((c) => `${c.titulo.en} — ${c.resultado.en}`).join(' ')}`,
     },
     {
+      claves: ['seguridad', 'owasp', 'privacidad', 'security', 'privacy', 'safely', 'safe', 'seguro', 'injection', 'inyeccion'],
+      es: 'Diego aplica la IA con seguridad desde el diseño: en BandManager, aislamiento por banda con RLS, defensa contra prompt injection, protección SSRF, escaneo de secretos en CI y revisión OWASP Top 10 y OWASP para LLM; y en Línea Mágica, privacidad desde el diseño: sin registro, solo el nombre de pila y la familia controla los mensajes.',
+      en: 'Diego applies AI with security by design: in BandManager, per-band isolation with RLS, prompt-injection defence, SSRF protection, secret scanning in CI and OWASP Top 10 / OWASP for LLMs reviews; and in Línea Mágica, privacy by design: no sign-up, first name only, and families control the messages.',
+    },
+    {
       claves: ['juego', 'juegos', 'laboratorio', 'google play', 'games', 'lab', 'apps'],
       es: `En su laboratorio: ${laboratorio.map((a) => `${a.nombre.es} (${a.desc.es})`).join('; ')}.`,
       en: `In his lab: ${laboratorio.map((a) => `${a.nombre.en} (${a.desc.en})`).join('; ')}.`,

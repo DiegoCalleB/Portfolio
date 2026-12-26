@@ -186,11 +186,11 @@ export default function App() {
           <div className="flex flex-col gap-6">
             {proyectos.map((p, i) => (
               <Revelar key={p.id}>
-                <article className={`group grid gap-6 rounded-l bg-surface p-5 sm:p-7 lg:grid-cols-2 lg:gap-10 ${i % 2 ? 'lg:[&>figure]:order-first' : ''}`}>
+                <article className={`group grid gap-6 rounded-l bg-surface p-5 sm:p-7 ${p.img ? `lg:grid-cols-2 lg:gap-10 ${i % 2 ? 'lg:[&>figure]:order-first' : ''}` : ''}`}>
                   <div>
                     <p className="text-sm text-ink-3 tnum">{p.periodo} · {p.etiqueta[lang]}</p>
                     <h3 className="mt-1 text-2xl font-semibold tracking-tight">{p.nombre}</h3>
-                    <dl className="mt-5 flex flex-col gap-4 text-[15px] leading-relaxed">
+                    <dl className={`mt-5 flex flex-col gap-4 text-[15px] leading-relaxed ${p.img ? '' : 'sm:grid sm:grid-cols-3 sm:gap-6'}`}>
                       {([['problema', p.problema], ['solucion', p.solucion], ['resultado', p.resultado]] as const).map(([k, v]) => (
                         <div key={k}>
                           <dt className="text-sm font-semibold text-acc-ink">{t.proyectos[k]}</dt>
@@ -308,7 +308,7 @@ export default function App() {
       </main>
       <Publico />
       <EcoWidget abierto={chat} setAbierto={setChat} seccion={activa} t={t} lang={lang} />
-      <footer className="pb-24 sm:pb-28">
+      <footer className="pb-16 sm:pb-20">
         <Contenedor><p className="text-sm text-ink-3">{t.pie}</p></Contenedor>
       </footer>
     </>

@@ -132,7 +132,7 @@ export const proyectos: Proyecto[] = [
       en: '640+ portals created in the Three Kings campaign and 470+ children talking live with their characters. Simple pricing: the first two characters are free and the third is a one-off €3.99 pass, paid via Stripe. Privacy by design: no sign-up, first name only. And marketing run by me end to end: a content strategy built to be shared, coverage in eight family-leisure outlets and my own community on TikTok (585 followers) and Instagram (11,600 views in 30 days), with minimal paid-media spend.',
     },
     stack: ['Next.js', 'Stripe', 'Railway'],
-    img: IMG_LINEA, imgMovil: IMG_LINEA, anchoMovil: true, demo: 'https://www.lineamagica.es', perfiles: ['producto'], sociales: [{ red: 'Instagram', url: 'https://www.instagram.com/lineamagica.es' }, { red: 'TikTok', url: 'https://www.tiktok.com/@lnea.mgica' }],
+    img: IMG_LINEA, imgMovil: IMG_LINEA, anchoMovil: true, demo: 'https://www.lineamagica.es/embed/voz', perfiles: ['producto'], sociales: [{ red: 'Instagram', url: 'https://www.instagram.com/lineamagica.es' }, { red: 'TikTok', url: 'https://www.tiktok.com/@lnea.mgica' }],
   },
   {
     id: 'barberia', nombre: 'Estilista IA para barberías', url: 'https://barberia-seubast.vercel.app', demo: 'https://barberia-seubast.vercel.app', perfiles: ['producto'], img: IMG_BARBERIA, periodo: '2026',

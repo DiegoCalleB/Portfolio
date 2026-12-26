@@ -94,15 +94,33 @@ function Cinta() {
 /** Demo en vivo incrustada: se carga solo cuando el visitante la abre. */
 function DemoVivo({ id, url, titulo, t, demoAbierta, setDemoAbierta }: { id: string; url: string; titulo: string; t: Textos; demoAbierta: string | null; setDemoAbierta: (v: string | null) => void }) {
   const abierto = demoAbierta === id;
+  const [grande, setGrande] = useState(false);
+  const marco = <iframe src={url} title={titulo} loading="lazy" allow="autoplay; fullscreen; gamepad; camera" allowFullScreen className="h-full w-full flex-1 border-0 bg-sunken" />;
   return (
     <div className="mt-4">
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" onClick={() => setDemoAbierta(abierto ? null : id)} aria-expanded={abierto} className="rounded-pill bg-acc-ink px-4 py-2 text-sm font-semibold text-surface">
           {abierto ? t.demo.cerrar : `▶ ${t.demo.probar}`}
         </button>
+        {abierto && <button type="button" onClick={() => setGrande(true)} className="rounded-pill bg-sunken px-4 py-2 text-sm font-semibold text-ink-2 hover:text-acc-ink">⛶ {t.demo.grande}</button>}
         {abierto && <a href={url} target="_blank" rel="noopener" className="rounded-pill bg-sunken px-4 py-2 text-sm font-semibold text-ink-2 hover:text-acc-ink">{t.demo.abrir} ↗</a>}
       </div>
-      {abierto && <iframe src={url} title={titulo} loading="lazy" allow="autoplay; fullscreen; gamepad" allowFullScreen className="mt-3 aspect-[4/3] w-full rounded-m border border-line bg-sunken sm:aspect-[16/9]" />}
+      {abierto && !grande && (
+        <div className="mt-3 flex h-[78svh] min-h-[540px] overflow-hidden rounded-m border border-line bg-sunken">
+          {marco}
+        </div>
+      )}
+      {abierto && grande && (
+        <div className="fixed inset-0 z-50 flex flex-col bg-black/90 p-3 sm:p-5" role="dialog" aria-modal="true" aria-label={titulo}>
+          <div className="mb-2 flex items-center justify-between gap-3">
+            <p className="truncate text-sm font-semibold text-white">{titulo}</p>
+            <button type="button" onClick={() => setGrande(false)} className="rounded-pill bg-white px-4 py-2 text-sm font-semibold text-black">✕ {t.demo.cerrar}</button>
+          </div>
+          <div className="flex min-h-0 flex-1 overflow-hidden rounded-m bg-sunken">
+            {marco}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

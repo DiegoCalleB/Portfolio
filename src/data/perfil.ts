@@ -57,6 +57,12 @@ export const responsabilidad = {
     { es: 'Coordinación de las empresas externas: control, decisiones y soluciones', en: 'Coordination of external firms: control, decisions and solutions' },
     { es: 'Incidencias de todo tipo, internas y de cliente', en: 'Incidents of every kind, internal and client-facing' },
   ] as T[],
+  grupos: [
+    { titulo: { es: 'Desarrollo', en: 'Development' }, texto: { es: 'La mayoría de las aplicaciones y webs de la empresa, internas y de cliente, del análisis al despliegue.', en: "Most of the company's applications and websites, internal and client-facing, from analysis to deployment." } },
+    { titulo: { es: 'Datos', en: 'Data' }, texto: { es: 'Todas las bases de datos SQL Server del negocio, e informes y cuadros de mando para clientes.', en: "All of the business's SQL Server databases, plus client reports and dashboards." } },
+    { titulo: { es: 'Criterio técnico', en: 'Technical judgment' }, texto: { es: 'Las decisiones técnicas importantes y la solución de los problemas que surgen en el día a día.', en: 'The important technical decisions, and solutions to the problems that come up day to day.' } },
+    { titulo: { es: 'Coordinación', en: 'Coordination' }, texto: { es: 'Coordinación de las empresas externas —control, decisiones y soluciones— e incidencias de todo tipo, internas y de cliente.', en: 'Coordination of external firms — control, decisions and solutions — and incidents of every kind, internal and client-facing.' } },
+  ] as { titulo: T; texto: T }[],
 };
 
 /** promoCAR: 17 años de experiencia contados como casos (sin nombres de clientes, por confidencialidad). */
@@ -86,7 +92,7 @@ export const casosPromocar: { titulo: T; problema: T; solucion: T; resultado: T;
 
 export type Proyecto = {
   id: string; nombre: string; url?: string; etiqueta: T; periodo: string;
-  problema: T; solucion: T; resultado: T; stack: string[]; img?: string; imgMovil?: string; sociales?: { red: string; url: string }[];
+  problema: T; solucion: T; resultado: T; stack: string[]; img?: string; imgMovil?: string; anchoMovil?: boolean; sociales?: { red: string; url: string }[];
 };
 
 export const proyectos: Proyecto[] = [
@@ -124,7 +130,7 @@ export const proyectos: Proyecto[] = [
       en: '640+ portals created in the Three Kings campaign and 470+ children talking live with their characters. Simple pricing: the first two characters are free and the third is a one-off €3.99 pass, paid via Stripe. Privacy by design: no sign-up, first name only.',
     },
     stack: ['Next.js', 'Stripe', 'Railway'],
-    img: IMG_LINEA, imgMovil: IMG_LINEA, sociales: [{ red: 'Instagram', url: 'https://www.instagram.com/lineamagica.es' }, { red: 'TikTok', url: 'https://www.tiktok.com/@lnea.mgica' }],
+    img: IMG_LINEA, imgMovil: IMG_LINEA, anchoMovil: true, sociales: [{ red: 'Instagram', url: 'https://www.instagram.com/lineamagica.es' }, { red: 'TikTok', url: 'https://www.tiktok.com/@lnea.mgica' }],
   },
   {
     id: 'barberia', nombre: 'Estilista IA para barberías', url: 'https://barberia-seubast.vercel.app', img: IMG_BARBERIA, periodo: '2026',

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '../data/perfil';
 import type { Textos } from '../data/textos';
-import type { Msg } from '../lib/ecoCore';
+import { respuestaLocal, type Msg } from '../lib/ecoCore';
 import type { Pose } from './EcoPose';
 
 const Avatar = () => <img src="/eco-avatar.webp" alt="" aria-hidden width={192} height={192} className="size-9 shrink-0 select-none object-contain" />;
@@ -23,18 +23,10 @@ export function EcoChat({ t, lang, onPose }: { t: Textos['eco']; lang: Lang; onP
     if (!q || cargando) return;
     const nuevos: Msg[] = [...msgs, { role: 'user', text: q }];
     setMsgs(nuevos); setTexto(''); setAviso(null); setCargando(true);
-    try {
-      const r = await fetch('/api/eco', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: nuevos, lang }) });
-      if (r.status === 429) throw new Error('limite');
-      const data = (await r.json()) as { reply?: string };
-      if (!r.ok || !data.reply) throw new Error('error');
-      setMsgs([...nuevos, { role: 'eco', text: data.reply }]);
-    } catch (e) {
-      const limite = e instanceof Error && e.message === 'limite';
-      setAviso({ texto: limite ? t.limite : t.error, tipo: limite ? 'limite' : 'error' });
-    } finally {
-      setCargando(false);
-    }
+    // Eco responde en el propio navegador, con los datos de esta web: sin claves, sin servidor y sin coste.
+    await new Promise((r) => setTimeout(r, 400));
+    setMsgs([...nuevos, { role: 'eco', text: respuestaLocal(nuevos, lang) }]);
+    setCargando(false);
   }
 
   return (

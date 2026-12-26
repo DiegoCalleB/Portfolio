@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { crearLimitador, instruccionesEco, limpiarConversacion, LIMITES, recortarAFrase } from './ecoCore';
+import { crearLimitador, instruccionesEco, limpiarConversacion, LIMITES, recortarAFrase, respuestaLocal } from './ecoCore';
 
 describe('limpiarConversacion', () => {
   it('acepta una conversación válida que termina en pregunta', () => {
@@ -45,5 +45,25 @@ describe('recortarAFrase', () => {
   });
   it('recorta en la última frase completa si la respuesta viene cortada', () => {
     expect(recortarAFrase('Diego dirige Data & AI en promoCAR y programa a diario. Además se encarga de los cuadros de')).toBe('Diego dirige Data & AI en promoCAR y programa a diario.');
+  });
+});
+
+describe('respuestaLocal', () => {
+  it('responde sobre un proyecto concreto sin red ni claves', () => {
+    const r = respuestaLocal([{ role: 'user', text: '¿Qué es BandManager?' }], 'es');
+    expect(r).toContain('BandManager.io');
+    expect(r).toContain('8.300');
+  });
+  it('encuentra la barbería aunque la pregunten sin acentos', () => {
+    expect(respuestaLocal([{ role: 'user', text: 'cuentame del estilista de barberias' }], 'es')).toContain('Estilista IA para barberías');
+  });
+  it('da el contacto y responde en inglés', () => {
+    const r = respuestaLocal([{ role: 'user', text: 'How can I contact Diego?' }], 'en');
+    expect(r).toContain('diego.delacalleb@gmail.com');
+  });
+  it('ante una pregunta sin encaje, devuelve el resumen y temas posibles', () => {
+    const r = respuestaLocal([{ role: 'user', text: '¿Cuál es su color favorito?' }], 'es');
+    expect(r).toContain('Diego');
+    expect(r).toContain('Pregúntame');
   });
 });

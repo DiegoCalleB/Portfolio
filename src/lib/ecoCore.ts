@@ -1,3 +1,4 @@
+import { casosPromocar, competencias, contacto, formacion, hero, laboratorio, proyectos, responsabilidad, sobreMi, trayectoria, type Lang } from '../data/perfil.js';
 import { fichaParaEco } from '../data/perfil.js';
 
 export type Msg = { role: 'user' | 'eco'; text: string };
@@ -54,4 +55,80 @@ export function recortarAFrase(texto: string): string {
   if (/[.!?…»)"”]$/.test(t)) return t;
   const fin = Math.max(t.lastIndexOf('. '), t.lastIndexOf('! '), t.lastIndexOf('? '), t.lastIndexOf('.\n'));
   return fin > 40 ? t.slice(0, fin + 1) : t;
+}
+
+/**
+ * Respuesta local de Eco: sin IA, sin claves y sin red. Busca en los mismos datos que
+ * pinta la web (perfil.ts) el bloque que mejor encaja con la pregunta y lo devuelve.
+ * Es el modo único de Eco: nunca falla por un servicio externo.
+ */
+const normalizar = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+type Bloque = { claves: string[]; es: string; en: string };
+
+function bloques(): Bloque[] {
+  const lista: Bloque[] = [
+    {
+      claves: ['contacto', 'contactar', 'email', 'correo', 'linkedin', 'cv', 'curriculum', 'escribirle', 'contact', 'email', 'reach'],
+      es: `Puedes escribir a Diego a ${contacto.email} o contactarle por LinkedIn (${contacto.linkedin}). Vive en ${contacto.ciudad.es} y su CV se descarga desde esta misma web.`,
+      en: `You can email Diego at ${contacto.email} or reach him on LinkedIn (${contacto.linkedin}). He is based in ${contacto.ciudad.en} and his CV can be downloaded from this site.`,
+    },
+    {
+      claves: ['formacion', 'estudios', 'master', 'estudio', 'certificado', 'titulo', 'education', 'degree', 'study'],
+      es: `La formación de Diego: ${formacion.map((f) => `${f.titulo.es} en ${f.centro} (${f.cuando.es})`).join('; ')}.`,
+      en: `Diego's education: ${formacion.map((f) => `${f.titulo.en} at ${f.centro} (${f.cuando.en})`).join('; ')}.`,
+    },
+    {
+      claves: ['competencias', 'habilidades', 'stack', 'tecnologias', 'lenguajes', 'sabe hacer', 'skills', 'technologies'],
+      es: `Sus competencias: ${competencias.map((c) => `${c.grupo.es}: ${c.items.join(', ')}`).join('. ')}.`,
+      en: `His skills: ${competencias.map((c) => `${c.grupo.en}: ${c.items.join(', ')}`).join('. ')}.`,
+    },
+    {
+      claves: ['idiomas', 'ingles', 'languages', 'english', 'aficiones', 'hobbies', 'musica', 'bajo', 'ocio'],
+      es: `Idiomas: ${sobreMi.idiomas.es}. Aficiones: ${sobreMi.aficiones.es}`,
+      en: `Languages: ${sobreMi.idiomas.en}. Interests: ${sobreMi.aficiones.en}`,
+    },
+    {
+      claves: ['promocar', 'experiencia', 'trayectoria', 'cargo', 'trabajo', 'empresa', 'empleo', 'career', 'experience', 'job', 'work'],
+      es: `${hero.titular.es} ${hero.bajada.es} En promoCAR es ${responsabilidad.titulo.es.toLowerCase()}: ${responsabilidad.intro.es} Su etapa actual: ${trayectoria[0].cargo.es} (${trayectoria[0].periodo.es}).`,
+      en: `${hero.titular.en} ${hero.bajada.en} At promoCAR he is the ${responsabilidad.titulo.en.toLowerCase()}: ${responsabilidad.intro.en} Current role: ${trayectoria[0].cargo.en} (${trayectoria[0].periodo.en}).`,
+    },
+    {
+      claves: ['logros', 'casos', 'impacto', 'resultados', 'achievements', 'results'],
+      es: `Casos destacados en promoCAR: ${casosPromocar.map((c) => `${c.titulo.es} — ${c.resultado.es}`).join(' ')}`,
+      en: `Highlighted cases at promoCAR: ${casosPromocar.map((c) => `${c.titulo.en} — ${c.resultado.en}`).join(' ')}`,
+    },
+    {
+      claves: ['juego', 'juegos', 'laboratorio', 'google play', 'games', 'lab', 'apps'],
+      es: `En su laboratorio: ${laboratorio.map((a) => `${a.nombre.es} (${a.desc.es})`).join('; ')}.`,
+      en: `In his lab: ${laboratorio.map((a) => `${a.nombre.en} (${a.desc.en})`).join('; ')}.`,
+    },
+    {
+      claves: ['proyecto', 'proyectos', 'portfolio', 'creado', 'construido', 'propios', 'projects', 'built'],
+      es: `Sus proyectos propios en producción: ${proyectos.map((p) => `${p.nombre} — ${p.solucion.es}`).join(' ')} Y en el laboratorio: ${laboratorio.map((a) => a.nombre.es).join(', ')}.`,
+      en: `His live personal projects: ${proyectos.map((p) => `${p.nombre} — ${p.solucion.en}`).join(' ')} Plus the lab: ${laboratorio.map((a) => a.nombre.en).join(', ')}.`,
+    },
+  ];
+  for (const p of proyectos) {
+    lista.push({
+      claves: [normalizar(p.nombre), ...normalizar(p.nombre).split(/[^a-z0-9]+/).filter((w) => w.length > 3)],
+      es: `${p.nombre} (${p.etiqueta.es}, ${p.periodo}): ${p.problema.es} ${p.solucion.es} ${p.resultado.es} Stack: ${p.stack.join(', ')}.${p.url ? ` Está en ${p.url}.` : ''}`,
+      en: `${p.nombre} (${p.etiqueta.en}, ${p.periodo}): ${p.problema.en} ${p.solucion.en} ${p.resultado.en} Stack: ${p.stack.join(', ')}.${p.url ? ` Live at ${p.url}.` : ''}`,
+    });
+  }
+  return lista;
+}
+
+/** Responde a la última pregunta del visitante solo con los datos de la web. */
+export function respuestaLocal(msgs: Msg[], lang: Lang): string {
+  const pregunta = normalizar(msgs.filter((m) => m.role === 'user').pop()?.text ?? '');
+  let mejor: Bloque | null = null; let puntos = 0;
+  for (const b of bloques()) {
+    const n = b.claves.reduce((acc, c) => acc + (pregunta.includes(normalizar(c)) ? 1 : 0), 0);
+    if (n > puntos) { puntos = n; mejor = b; }
+  }
+  if (mejor) return lang === 'en' ? mejor.en : mejor.es;
+  return lang === 'en'
+    ? `${hero.titular.en} ${hero.bajada.en} Ask me about his projects (${proyectos.map((p) => p.nombre).join(', ')}), his career, education, skills or how to contact him.`
+    : `${hero.titular.es} ${hero.bajada.es} Pregúntame por sus proyectos (${proyectos.map((p) => p.nombre).join(', ')}), su trayectoria, su formación, sus competencias o cómo contactarle.`;
 }

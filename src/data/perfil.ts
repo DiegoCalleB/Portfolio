@@ -38,7 +38,7 @@ export const contadores: { valor: number; mas?: boolean; etiqueta: T }[] = [
 ];
 
 /** Cinta de tecnologías: solo las que aparecen en el CV. */
-export const ticker = ['Python', 'TypeScript', 'React', 'Next.js', 'Node.js', 'FastAPI', 'pandas', 'SQL Server', 'PostgreSQL', 'Supabase', 'pgvector', 'Gemini', 'Claude', 'OpenAI', 'Replicate', 'ElevenLabs', 'Azure AI', 'Power BI', 'Claude Code', 'Vercel', 'Railway', 'Playwright', 'Vitest', 'GitHub Actions', 'Stripe'];
+export const ticker = ['Python', 'TypeScript', 'React', 'Next.js', 'Node.js', 'FastAPI', 'pandas', 'SQL Server', 'PostgreSQL', 'Supabase', 'pgvector', 'Gemini', 'Claude', 'OpenAI', 'Replicate', 'ElevenLabs', 'Azure Content Understanding', 'Power BI', 'Claude Code', 'Vercel', 'Railway', 'Playwright', 'Vitest', 'GitHub Actions', 'Stripe'];
 
 /** promoCAR: el alcance de la responsabilidad técnica. Sin cifras ni nombres de clientes. */
 export const responsabilidad = {
@@ -56,10 +56,13 @@ export const responsabilidad = {
     { es: 'Solución a los problemas que surgen en el día a día', en: 'Solutions to the problems that come up day to day' },
     { es: 'Coordinación de las empresas externas: control, decisiones y soluciones', en: 'Coordination of external firms: control, decisions and solutions' },
     { es: 'Incidencias de todo tipo, internas y de cliente', en: 'Incidents of every kind, internal and client-facing' },
+    { es: 'Cruce y matching de datos procedentes de fuentes distintas', en: 'Matching and reconciling data from different sources' },
+    { es: 'Extracción automática (web scraping) de la información promocional de las webs de las marcas de coches', en: "Automated extraction (web scraping) of the promotional information published on car brands' websites" },
+    { es: 'Comprensión de documentos con Azure Content Understanding y agentes de IA aplicados a los procesos de la empresa', en: 'Document understanding with Azure Content Understanding, and AI agents applied to company processes' },
   ] as T[],
   grupos: [
-    { titulo: { es: 'Desarrollo', en: 'Development' }, texto: { es: 'La mayoría de las aplicaciones y webs de la empresa, internas y de cliente, del análisis al despliegue.', en: "Most of the company's applications and websites, internal and client-facing, from analysis to deployment." } },
-    { titulo: { es: 'Datos', en: 'Data' }, texto: { es: 'Todas las bases de datos SQL Server del negocio, e informes y cuadros de mando para clientes.', en: "All of the business's SQL Server databases, plus client reports and dashboards." } },
+    { titulo: { es: 'Desarrollo', en: 'Development' }, texto: { es: 'La mayoría de las aplicaciones y webs de la empresa, internas y de cliente, del análisis al despliegue, y la extracción automática de la información promocional de las webs de las marcas de coches.', en: "Most of the company's applications and websites, internal and client-facing, from analysis to deployment, plus automated extraction of promotional information from car brands' websites." } },
+    { titulo: { es: 'Datos', en: 'Data' }, texto: { es: 'Todas las bases de datos SQL Server del negocio, el cruce y matching de datos de fuentes distintas, e informes y cuadros de mando para clientes.', en: "All of the business's SQL Server databases, matching and reconciling data from different sources, plus client reports and dashboards." } },
     { titulo: { es: 'Criterio técnico', en: 'Technical judgment' }, texto: { es: 'Las decisiones técnicas importantes y la solución de los problemas que surgen en el día a día.', en: 'The important technical decisions, and solutions to the problems that come up day to day.' } },
     { titulo: { es: 'Coordinación', en: 'Coordination' }, texto: { es: 'Coordinación de las empresas externas —control, decisiones y soluciones— e incidencias de todo tipo, internas y de cliente.', en: 'Coordination of external firms — control, decisions and solutions — and incidents of every kind, internal and client-facing.' } },
   ] as { titulo: T; texto: T }[],
@@ -209,7 +212,7 @@ export const formacion: { titulo: T; centro: string; cuando: T }[] = [
 ];
 
 export const competencias: { grupo: T; items: string[] }[] = [
-  { grupo: { es: 'IA', en: 'AI' }, items: ['Agentes de IA', 'Gemini · Claude · OpenAI', 'RAG y pgvector', 'Replicate · fal.ai · ElevenLabs', 'OCR (Azure AI)', 'Ollama'] },
+  { grupo: { es: 'IA', en: 'AI' }, items: ['Agentes de IA', 'Gemini · Claude · OpenAI', 'RAG y pgvector', 'Replicate · fal.ai · ElevenLabs', 'Azure Content Understanding', 'Ollama'] },
   { grupo: { es: 'Desarrollo', en: 'Development' }, items: ['Python (pandas, FastAPI)', 'TypeScript', 'React · Next.js', 'Node.js y Express', 'SQL Server', 'PostgreSQL y Supabase', 'ASP.NET y VB.NET'] },
   { grupo: { es: 'Datos', en: 'Data' }, items: ['Power BI', 'ETL', 'Web scraping', 'Data matching'] },
   { grupo: { es: 'Método', en: 'Method' }, items: ['Claude Code · OpenCode', 'Tests (Vitest, Playwright)', 'CI/CD', 'Seguridad desde el diseño (OWASP)'] },

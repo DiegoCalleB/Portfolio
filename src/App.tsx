@@ -126,11 +126,11 @@ export default function App() {
             <div className="entra [animation-delay:200ms]"><EcoHeroe etiqueta={t.eco.tocar} /></div>
           </Contenedor>
 
-          <div className="mt-2">
+          <Contenedor className="mt-8"><Contadores lang={lang} /></Contenedor>
+          <div className="mt-8">
             <OndaHeroe />
             <p className="mt-1 text-center text-xs text-ink-3">♪ {t.onda}</p>
           </div>
-          <Contenedor className="mt-8"><Contadores lang={lang} /></Contenedor>
           <Cinta />
         </section>
 

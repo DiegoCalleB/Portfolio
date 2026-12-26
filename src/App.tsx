@@ -101,6 +101,8 @@ export default function App() {
   const [lang, setLang] = useIdioma();
   const [tema, setTema] = useTema();
   const [chat, setChat] = useState(false);
+  const [filtro, setFiltro] = useState<'todo' | 'app' | 'juego'>('todo');
+  const irAProyectos = (f: 'todo' | 'app' | 'juego') => { setFiltro(f); document.getElementById('proyectos')?.scrollIntoView({ behavior: 'smooth' }); };
   const activa = useSeccionActiva(SECCIONES);
   const t = textos[lang];
   const [antes, despues] = hero.titular[lang].split(hero.destacado[lang]);
@@ -122,6 +124,12 @@ export default function App() {
                 <button type="button" onClick={() => setChat(true)} className="rounded-pill bg-sunken px-5 py-2.5 text-[15px] font-semibold hover:bg-acc-soft hover:text-acc-ink">{t.preguntar}</button>
                 <a href="#contacto" className="rounded-pill px-3 py-2.5 text-[15px] font-semibold text-ink-2 hover:text-acc-ink">{t.escribeme}</a>
               </div>
+              <nav aria-label={t.selector.titulo} className="entra mt-6 flex flex-wrap items-center gap-2 [animation-delay:320ms]">
+                <span className="text-sm text-ink-3">{t.selector.titulo}:</span>
+                <a href="#promocar" className="rounded-pill bg-sunken px-3.5 py-1.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-acc-soft hover:text-acc-ink">{t.selector.promocar}</a>
+                <button type="button" onClick={() => irAProyectos('app')} className="rounded-pill bg-sunken px-3.5 py-1.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-acc-soft hover:text-acc-ink">{t.selector.apps}</button>
+                <button type="button" onClick={() => irAProyectos('juego')} className="rounded-pill bg-sunken px-3.5 py-1.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-acc-soft hover:text-acc-ink">{t.selector.juegos}</button>
+              </nav>
             </div>
             <div className="entra [animation-delay:200ms]"><EcoHeroe etiqueta={t.eco.tocar} /></div>
           </Contenedor>
@@ -229,8 +237,13 @@ export default function App() {
               <div className="rounded-l bg-surface p-5 sm:p-7">
                 <h3 className="text-xl font-semibold tracking-tight">{t.proyectos.lab}</h3>
                 <p className="mt-1 text-ink-2">{t.proyectos.labSub}</p>
+                <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={t.selector.titulo}>
+                  {([['todo', t.selector.todo], ['app', t.selector.apps], ['juego', t.selector.juegos]] as const).map(([f, etiqueta]) => (
+                    <button key={f} type="button" onClick={() => setFiltro(f)} aria-pressed={filtro === f} className={`rounded-pill px-3.5 py-1.5 text-sm font-semibold transition-colors ${filtro === f ? 'bg-acc-ink text-surface' : 'bg-sunken text-ink-2 hover:bg-acc-soft hover:text-acc-ink'}`}>{etiqueta}</button>
+                  ))}
+                </div>
                 <ul className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                  {laboratorio.map((a) => {
+                  {laboratorio.filter((a) => filtro === 'todo' || a.tipo === filtro).map((a) => {
                     const contenido = (<><span className="font-semibold">{a.nombre[lang]}</span><span className="text-ink-2"> · {a.desc[lang]}</span>{a.nota && <span className="ml-1 rounded-pill bg-acc-soft px-2 py-0.5 text-xs text-acc-ink">{a.nota[lang]}</span>}</>);
                     return (
                       <li key={a.nombre.es} className="rounded-m bg-sunken px-4 py-3 text-sm">

@@ -6,6 +6,7 @@ export const textos = {
     tema: { light: 'Claro', dark: 'Oscuro', system: 'Sistema' },
     sonido: { si: '♪ Sí', no: '♪ No', titulo: 'Sonido al descargar el CV' },
     preguntar: 'Pregúntale a Eco',
+    selector: { titulo: 'Ir a', promocar: 'promoCAR', apps: 'Apps', juegos: 'Juegos', todo: 'Todo' },
     onda: 'Toca la onda o pasa el puntero por ella',
     guia: {
       hola: '¡Hola! Soy Eco. Pregúntame lo que quieras sobre Diego.', sub: 'Asistente del portfolio', abrir: 'Abrir el chat con Eco', cerrar: 'Cerrar el chat',
@@ -42,6 +43,7 @@ export const textos = {
     tema: { light: 'Light', dark: 'Dark', system: 'System' },
     sonido: { si: '♪ On', no: '♪ Off', titulo: 'Sound when downloading the CV' },
     preguntar: 'Ask Eco',
+    selector: { titulo: 'Go to', promocar: 'promoCAR', apps: 'Apps', juegos: 'Games', todo: 'All' },
     onda: 'Tap the wave, or hover over it',
     guia: {
       hola: "Hi! I'm Eco. Ask me anything about Diego.", sub: 'Portfolio assistant', abrir: 'Open the chat with Eco', cerrar: 'Close the chat',

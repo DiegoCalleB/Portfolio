@@ -99,7 +99,7 @@ export type Proyecto = {
 
 export const proyectos: Proyecto[] = [
   {
-    id: 'bandmanager', perfiles: ['producto', 'datos'], nombre: 'BandManager.io', url: 'https://bandmanager.io', periodo: '2026',
+    id: 'bandmanager', perfiles: ['producto', 'datos'], nombre: 'BandManager.io', url: 'https://bandmanager.io', demo: 'https://bandmanager.io', periodo: '2026',
     etiqueta: { es: 'Proyecto final del Máster de Desarrollo con IA', en: "Final project, Master's in AI Development" },
     problema: {
       es: 'Las bandas pierden horas buscando salas y festivales y escribiendo correos que nadie contesta.',

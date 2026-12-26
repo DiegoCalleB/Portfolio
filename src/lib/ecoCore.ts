@@ -1,4 +1,4 @@
-import { casosPromocar, competencias, contacto, formacion, hero, laboratorio, proyectos, responsabilidad, sobreMi, trayectoria, type Lang } from '../data/perfil.js';
+import { casosPromocar, competencias, contacto, formacion, laboratorio, proyectos, responsabilidad, sobreMi, trayectoria, type Lang } from '../data/perfil.js';
 import { fichaParaEco } from '../data/perfil.js';
 
 export type Msg = { role: 'user' | 'eco'; text: string };
@@ -66,6 +66,12 @@ const normalizar = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0
 
 type Bloque = { claves: string[]; es: string; en: string };
 
+/** Resumen en tercera persona para Eco: el titular y la bajada de la portada son la voz de Diego, no la suya. */
+const resumenEco = {
+  es: 'Diego lleva 18 años automatizando negocio real, ahora con agentes de IA. Dirige Data & AI en promoCAR (Kantar Insights), donde sigue programando, y fuera de la oficina construye productos con IA de principio a fin.',
+  en: 'Diego has spent 18 years automating real business, now with AI agents. He leads Data & AI at promoCAR (Kantar Insights), where he still codes, and outside the office he builds AI products end to end.',
+};
+
 function bloques(): Bloque[] {
   const lista: Bloque[] = [
     {
@@ -90,8 +96,8 @@ function bloques(): Bloque[] {
     },
     {
       claves: ['promocar', 'experiencia', 'trayectoria', 'cargo', 'trabajo', 'empresa', 'empleo', 'career', 'experience', 'job', 'work'],
-      es: `${hero.titular.es} ${hero.bajada.es} En promoCAR es ${responsabilidad.titulo.es.toLowerCase()}: ${responsabilidad.intro.es} Su etapa actual: ${trayectoria[0].cargo.es} (${trayectoria[0].periodo.es}).`,
-      en: `${hero.titular.en} ${hero.bajada.en} At promoCAR he is the ${responsabilidad.titulo.en.toLowerCase()}: ${responsabilidad.intro.en} Current role: ${trayectoria[0].cargo.en} (${trayectoria[0].periodo.en}).`,
+      es: `${resumenEco.es} En promoCAR es ${responsabilidad.titulo.es.toLowerCase()}: ${responsabilidad.intro.es} Su etapa actual: ${trayectoria[0].cargo.es} (${trayectoria[0].periodo.es}).`,
+      en: `${resumenEco.en} At promoCAR he is the ${responsabilidad.titulo.en.toLowerCase()}: ${responsabilidad.intro.en} Current role: ${trayectoria[0].cargo.en} (${trayectoria[0].periodo.en}).`,
     },
     {
       claves: ['logros', 'casos', 'impacto', 'resultados', 'achievements', 'results'],
@@ -134,6 +140,6 @@ export function respuestaLocal(msgs: Msg[], lang: Lang): string {
   }
   if (mejor) return lang === 'en' ? mejor.en : mejor.es;
   return lang === 'en'
-    ? `${hero.titular.en} ${hero.bajada.en} Ask me about his projects (${proyectos.map((p) => p.nombre).join(', ')}), his career, education, skills or how to contact him.`
-    : `${hero.titular.es} ${hero.bajada.es} Pregúntame por sus proyectos (${proyectos.map((p) => p.nombre).join(', ')}), su trayectoria, su formación, sus competencias o cómo contactarle.`;
+    ? `${resumenEco.en} Ask me about his projects (${proyectos.map((p) => p.nombre).join(', ')}), his career, education, skills or how to contact him.`
+    : `${resumenEco.es} Pregúntame por sus proyectos (${proyectos.map((p) => p.nombre).join(', ')}), su trayectoria, su formación, sus competencias o cómo contactarle.`;
 }

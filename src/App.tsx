@@ -144,7 +144,12 @@ export default function App() {
 
         <Seccion id="promocar" modulo="trayectoria" titulo={t.promocar.titulo} sub={t.promocar.sub}>
           <Revelar className="mb-4">
-            <img src="https://www.kantar.com/es/-/media/project/kantar/spain/campaigns-y-banners/promocar-3.jpg?h=1000&iar=0&w=1500&hash=8D488A9686B41297377358F94E669FA1" alt="promoCAR · Kantar" loading="lazy" className="h-44 w-full rounded-l object-cover sm:h-60" />
+            <div className="relative">
+              <img src="https://www.kantar.com/es/-/media/project/kantar/spain/campaigns-y-banners/promocar-3.jpg?h=1000&iar=0&w=1500&hash=8D488A9686B41297377358F94E669FA1" alt="promoCAR · Kantar" loading="lazy" className="h-44 w-full rounded-l object-cover sm:h-60" />
+              <span className="absolute bottom-3 left-3 flex items-center rounded-pill bg-white px-3 py-1.5 shadow">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/KANTAR_new_logo.jpg" alt="Kantar" loading="lazy" className="h-4 w-auto" />
+              </span>
+            </div>
           </Revelar>
           <Revelar className="mb-4">
             <div className="grid gap-6 rounded-l bg-surface p-5 sm:p-7 lg:grid-cols-[1.1fr_1fr] lg:gap-10">

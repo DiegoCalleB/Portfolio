@@ -57,6 +57,10 @@ describe('respuestaLocal', () => {
   it('encuentra la barbería aunque la pregunten sin acentos', () => {
     expect(respuestaLocal([{ role: 'user', text: 'cuentame del estilista de barberias' }], 'es')).toContain('Estilista IA para barberías');
   });
+  it('responde sobre seguridad, que es una de las sugerencias del chat', () => {
+    expect(respuestaLocal([{ role: 'user', text: '¿Cómo usa la IA con seguridad?' }], 'es')).toContain('OWASP');
+    expect(respuestaLocal([{ role: 'user', text: 'How does he use AI safely?' }], 'en')).toContain('OWASP');
+  });
   it('da el contacto y responde en inglés', () => {
     const r = respuestaLocal([{ role: 'user', text: 'How can I contact Diego?' }], 'en');
     expect(r).toContain('diego.delacalleb@gmail.com');

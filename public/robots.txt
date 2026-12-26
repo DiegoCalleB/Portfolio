@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://diegodelacalle.vercel.app/sitemap.xml

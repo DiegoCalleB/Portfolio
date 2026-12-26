@@ -262,7 +262,7 @@ export default function App() {
                     const contenido = (<><span className="font-semibold">{a.nombre[lang]}</span><span className="text-ink-2"> · {a.desc[lang]}</span>{a.nota && <span className="ml-1 rounded-pill bg-acc-soft px-2 py-0.5 text-xs text-acc-ink">{a.nota[lang]}</span>}</>);
                     return (
                       <li key={a.nombre.es} className="flex items-center gap-3 rounded-m bg-sunken px-4 py-3 text-sm">
-                        {a.imagen && <img src={a.imagen} alt="" loading="lazy" className="size-11 shrink-0 rounded-m object-cover" />}
+                        {a.imagen ? <img src={a.imagen} alt="" loading="lazy" className="size-11 shrink-0 rounded-m object-cover" /> : <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-m bg-acc-soft text-lg font-bold text-acc-ink">{a.nombre.es.charAt(0)}</span>}
                         <div>{a.url ? <a href={a.url} target="_blank" rel="noopener" className="hover:text-acc-ink">{contenido} ↗</a> : contenido}</div>
                       </li>
                     );

@@ -25,5 +25,7 @@ npm run build
 3. Si cambias el script inline de `index.html`, recalcula su hash en la CSP de `vercel.json`.
 4. Si el subdominio no es `diegodelacalle.vercel.app`, actualiza `canonical`, `og:url`, `og:image` y el JSON-LD de `index.html`.
 
-## Pendiente
-- Enlaces de las apps del Laboratorio (`laboratorio` en `src/data/perfil.ts`).
+## Actualización de diciembre de 2026
+
+- Proyectos al día: BandManager, Línea Mágica y el Estilista IA para barberías como proyectos principales, con cifras verificadas.
+- Laboratorio con sus enlaces reales (Google Play, demos en producción y repos).

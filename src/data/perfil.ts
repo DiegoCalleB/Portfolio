@@ -30,7 +30,7 @@ export const contadores: { valor: number; mas?: boolean; etiqueta: T }[] = [
   { valor: 17, etiqueta: { es: 'años en promoCAR', en: 'years at promoCAR' } },
   { valor: 20, mas: true, etiqueta: { es: 'mercados de mystery shopping', en: 'mystery-shopping markets' } },
   { valor: 6, etiqueta: { es: 'apps migradas de Access a Python', en: 'apps migrated from Access to Python' } },
-  { valor: 6, etiqueta: { es: 'proyectos propios en producción', en: 'personal projects in production' } },
+  { valor: 8, etiqueta: { es: 'proyectos propios en producción', en: 'personal projects in production' } },
 ];
 
 /** Cinta de tecnologías: solo las que aparecen en el CV. */
@@ -98,8 +98,8 @@ export const proyectos: Proyecto[] = [
       en: 'AI agents that discover venues, draft the email and read the replies. The artist approves before anything is sent. An LLM judge scores every draft (pass at 85/100) and flags fabricated data; a RAG system with pgvector reuses the best-performing emails.',
     },
     resultado: {
-      es: 'En uso con los primeros artistas. Seguridad desde el diseño (OWASP Top 10 y OWASP para LLM): aislamiento por banda con RLS, defensa contra prompt injection, protección SSRF y escaneo de secretos en CI.',
-      en: 'In use with its first artists. Security by design (OWASP Top 10 and OWASP for LLMs): per-band isolation with RLS, prompt-injection defense, SSRF protection and secret scanning in CI.',
+      es: 'El directorio suma más de 8.300 recintos de música en directo con su fiabilidad a la vista, y el booking con IA ya está publicado y en uso con los primeros artistas. Seguridad desde el diseño (OWASP Top 10 y OWASP para LLM): aislamiento por banda con RLS, defensa contra prompt injection, protección SSRF y escaneo de secretos en CI.',
+      en: 'The directory lists 8,300+ live-music venues with visible reliability data, and the AI booking is live and in use with its first artists. Security by design (OWASP Top 10 and OWASP for LLMs): per-band isolation with RLS, prompt-injection defense, SSRF protection and secret scanning in CI.',
     },
     stack: ['TypeScript', 'React 19', 'Express', 'Supabase', 'pgvector', 'Gemini', 'Replicate', 'fal.ai', 'Stripe', 'Railway', 'GitHub Actions'],
     img: '/img/bandmanager.webp', imgMovil: '/img/bandmanager-movil.webp',
@@ -112,24 +112,43 @@ export const proyectos: Proyecto[] = [
       en: "Christmas magic doesn't last and letters never write back.",
     },
     solucion: {
-      es: 'Una web en la que madres y padres contestan en directo desde el móvil como Papá Noel, los Reyes Magos, el Ratoncito Pérez o un elfo travieso, en un chat privado con su peque.',
-      en: 'A web app where parents reply live from their phone as Santa Claus, the Three Wise Men, the Tooth Mouse or a mischievous elf, in a private chat with their child.',
+      es: 'Una web en la que madres y padres contestan en directo desde el móvil como Papá Noel, los Reyes Magos, el Ratoncito Pérez o un elfo travieso —y los seres regionales: Olentzero, Tió de Nadal y Apalpador—, en un chat privado con su peque.',
+      en: 'A web app where parents reply live from their phone as Santa Claus, the Three Wise Men, the Tooth Mouse or a mischievous elf — plus regional figures such as Olentzero, the Tió de Nadal and the Apalpador — in a private chat with their child.',
     },
     resultado: {
-      es: 'Pagos con Stripe (prueba de 3 días y pase de temporada) y privacidad desde el diseño: sin registro, solo el nombre de pila y borrado automático a los 45 días.',
-      en: 'Stripe payments (3-day trial and a seasonal pass) and privacy by design: no sign-up, first name only, auto-deletion after 45 days.',
+      es: 'Más de 640 portales creados en la campaña de Reyes y más de 470 peques hablando en directo con sus seres. Precio simple: los dos primeros seres son gratis y el tercero es un pase único de 3,99 €, con pagos por Stripe. Privacidad desde el diseño: sin registro y solo el nombre de pila.',
+      en: '640+ portals created in the Three Kings campaign and 470+ children talking live with their characters. Simple pricing: the first two characters are free and the third is a one-off €3.99 pass, paid via Stripe. Privacy by design: no sign-up, first name only.',
     },
     stack: ['Next.js', 'Stripe', 'Railway'],
     img: '/img/lineamagica.webp', imgMovil: '/img/lineamagica-movil.webp',
   },
+  {
+    id: 'barberia', nombre: 'Estilista IA para barberías', url: 'https://barberia-seubast.vercel.app', periodo: '2026',
+    etiqueta: { es: 'Demo B2B en producción', en: 'Live B2B demo' },
+    problema: {
+      es: 'Quien quiere un cambio de look no sabe qué pedir ni cómo le va a quedar, y la barbería pierde esa reserva.',
+      en: 'People who want a new look do not know what to ask for or how it will suit them, and the barbershop loses that booking.',
+    },
+    solucion: {
+      es: 'Un espejo con IA: el cliente se hace una foto y prueba los estilos del catálogo de su barbería antes de sentarse en el sillón. Cada barbería tiene su página propia, su QR para el escaparate y su botón de reserva.',
+      en: 'An AI mirror: clients take a photo and try on the styles from their barbershop’s catalogue before sitting in the chair. Each shop gets its own page, a QR code for the window and its booking button.',
+    },
+    resultado: {
+      es: 'Demo completa en producción: espejo IA, catálogo generado para cada barbería, panel del barbero y versión incrustable en la web del negocio. En preparación su venta online a barberías de toda España.',
+      en: 'Full demo in production: AI mirror, a generated catalogue per shop, the barber’s dashboard and an embeddable version for the shop’s website. Its online sale to barbershops across Spain is in preparation.',
+    },
+    stack: ['TypeScript', 'React', 'Gemini', 'Vercel'],
+  },
 ];
 
-/** Laboratorio: añade `url` cuando Diego pase los enlaces. */
+/** Laboratorio. */
 export const laboratorio: { nombre: T; desc: T; url?: string; nota?: T }[] = [
-  { nombre: { es: "Silvestre's Restaurants", en: "Silvestre's Restaurants" }, desc: { es: 'Gestión de restaurantes con IA: albaranes y escandallos.', en: 'AI restaurant management: delivery notes and recipe costing.' } },
-  { nombre: { es: 'Gestión Familiar', en: 'Gestión Familiar' }, desc: { es: 'Tareas del hogar para organizar la casa en familia.', en: 'Household tasks to run the home as a family.' } },
-  { nombre: { es: 'Scroll Challenge', en: 'Scroll Challenge' }, desc: { es: 'Juego para móvil.', en: 'Mobile game.' }, nota: { es: 'En Google Play', en: 'On Google Play' } },
-  { nombre: { es: 'Six Seven', en: 'Six Seven' }, desc: { es: 'Juego competitivo de reflejos con muerte súbita por 2 puntos de ventaja y modo multijugador arcade.', en: 'Competitive reflex game with sudden death at a 2-point lead and an arcade multiplayer mode.' } },
+  { nombre: { es: "Silvestre's Restaurants", en: "Silvestre's Restaurants" }, desc: { es: 'Gestión de restaurantes con IA: albaranes y escandallos.', en: 'AI restaurant management: delivery notes and recipe costing.' }, url: 'https://restaurantes-silvestre.up.railway.app' },
+  { nombre: { es: 'Gestión Familiar (¡Hecho!)', en: 'Family Management (¡Hecho!)' }, desc: { es: 'Menús semanales, tareas y agenda para organizar la casa en familia.', en: 'Weekly menus, tasks and a shared calendar to run the home as a family.' }, url: 'https://yaestahecho.up.railway.app' },
+  { nombre: { es: 'Scroll Challenge', en: 'Scroll Challenge' }, desc: { es: 'Juego de precisión con scroll: hasta 20 jugadores en un solo móvil.', en: 'Scroll-precision game: up to 20 players on a single phone.' }, url: 'https://play.google.com/store/apps/details?id=com.scrollchallenge.game', nota: { es: 'En Google Play', en: 'On Google Play' } },
+  { nombre: { es: 'Six Seven', en: 'Six Seven' }, desc: { es: 'Juego competitivo de reflejos con muerte súbita por 2 puntos de ventaja y modo multijugador arcade.', en: 'Competitive reflex game with sudden death at a 2-point lead and an arcade multiplayer mode.' }, url: 'https://github.com/DiegoCalleB/SixSeven' },
+  { nombre: { es: 'La Cueva', en: 'La Cueva' }, desc: { es: 'Juego de sonido: vuelas a ciegas y te guías solo por el oído.', en: 'A sound game: you fly blind and navigate by ear alone.' }, url: 'https://la-cueva-production.up.railway.app', nota: { es: 'Jugable en la web', en: 'Playable on the web' } },
+  { nombre: { es: 'Muebles 3D', en: '3D Furniture' }, desc: { es: 'Guía interactiva en 3D para montar muebles paso a paso.', en: 'Interactive 3D guide to assemble furniture step by step.' } },
   { nombre: { es: 'Draw Race', en: 'Draw Race' }, desc: { es: 'Juego de carreras en el que dibujas la trayectoria y la velocidad de tu coche para competir en circuitos.', en: 'Racing game where you draw your car\'s path and speed to compete on tracks.' }, url: 'https://github.com/DiegoCalleB/Sketch-speedway' },
   { nombre: { es: '¿Pero qué dices?', en: '¿Pero qué dices?' }, desc: { es: 'Juego de sobremesa navideña: grabas tu voz, la inviertes e intentas hablar al revés.', en: 'Christmas party game: you record your voice, reverse it and try to speak backwards.' }, url: 'https://github.com/DiegoCalleB/-Pero-qu-dices-' },
 ];

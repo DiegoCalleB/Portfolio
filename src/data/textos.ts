@@ -8,6 +8,7 @@ export const textos = {
     preguntar: 'Pregúntale a Eco',
     demo: { probar: 'Probar aquí', cerrar: 'Cerrar la demo', abrir: 'Abrir en su sitio' },
     selector: { titulo: 'Ir a', promocar: 'promoCAR', apps: 'Mis apps', juegos: 'Mis juegos', todo: 'Todo' },
+    lente: { titulo: '¿Vienes por…?', todo: 'Todo', paraTi: 'Para ti', copiar: 'Copiar el enlace de esta vista', copiado: '¡Enlace copiado!' },
     onda: 'Toca la onda o pasa el puntero por ella',
     guia: {
       hola: '¡Hola! Soy Eco. Pregúntame lo que quieras sobre Diego.', sub: 'Asistente del portfolio', abrir: 'Abrir el chat con Eco', cerrar: 'Cerrar el chat',
@@ -46,6 +47,7 @@ export const textos = {
     preguntar: 'Ask Eco',
     demo: { probar: 'Try it here', cerrar: 'Close the demo', abrir: 'Open on its site' },
     selector: { titulo: 'Go to', promocar: 'promoCAR', apps: 'My apps', juegos: 'My games', todo: 'All' },
+    lente: { titulo: 'Here for…?', todo: 'Everything', paraTi: 'For you', copiar: 'Copy the link to this view', copiado: 'Link copied!' },
     onda: 'Tap the wave, or hover over it',
     guia: {
       hola: "Hi! I'm Eco. Ask me anything about Diego.", sub: 'Portfolio assistant', abrir: 'Open the chat with Eco', cerrar: 'Close the chat',

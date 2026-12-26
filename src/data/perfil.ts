@@ -130,10 +130,10 @@ export const proyectos: Proyecto[] = [
       en: '640+ portals created in the Three Kings campaign and 470+ children talking live with their characters. Simple pricing: the first two characters are free and the third is a one-off €3.99 pass, paid via Stripe. Privacy by design: no sign-up, first name only. And marketing run by me end to end: a content strategy built to be shared, coverage in eight family-leisure outlets and my own community on TikTok (585 followers) and Instagram (11,600 views in 30 days), with minimal paid-media spend.',
     },
     stack: ['Next.js', 'Stripe', 'Railway'],
-    img: IMG_LINEA, imgMovil: IMG_LINEA, anchoMovil: true, demo: 'https://www.lineamagica.es', sociales: [{ red: 'Instagram', url: 'https://www.instagram.com/lineamagica.es' }, { red: 'TikTok', url: 'https://www.tiktok.com/@lnea.mgica' }],
+    img: IMG_LINEA, imgMovil: IMG_LINEA, anchoMovil: true, demo: 'https://www.lineamagica.es', perfiles: ['producto'], sociales: [{ red: 'Instagram', url: 'https://www.instagram.com/lineamagica.es' }, { red: 'TikTok', url: 'https://www.tiktok.com/@lnea.mgica' }],
   },
   {
-    id: 'barberia', nombre: 'Estilista IA para barberías', url: 'https://barberia-seubast.vercel.app', demo: 'https://barberia-seubast.vercel.app', img: IMG_BARBERIA, periodo: '2026',
+    id: 'barberia', nombre: 'Estilista IA para barberías', url: 'https://barberia-seubast.vercel.app', demo: 'https://barberia-seubast.vercel.app', perfiles: ['producto'], img: IMG_BARBERIA, periodo: '2026',
     etiqueta: { es: 'Demo B2B en producción', en: 'Live B2B demo' },
     problema: {
       es: 'Quien quiere un cambio de look no sabe qué pedir ni cómo le va a quedar, y la barbería pierde esa reserva.',
@@ -152,15 +152,15 @@ export const proyectos: Proyecto[] = [
 ];
 
 /** Laboratorio. */
-export const laboratorio: { nombre: T; desc: T; url?: string; nota?: T; tipo: 'app' | 'juego'; imagen?: string; demo?: string }[] = [
-  { nombre: { es: "Silvestre's Restaurants", en: "Silvestre's Restaurants" }, desc: { es: 'Gestión de restaurantes con IA: albaranes y escandallos.', en: 'AI restaurant management: delivery notes and recipe costing.' }, url: 'https://restaurantes-silvestre.up.railway.app', demo: 'https://restaurantes-silvestre.up.railway.app', tipo: 'app', imagen: IMG_REST },
-  { nombre: { es: 'Gestión Familiar (¡Hecho!)', en: 'Family Management (¡Hecho!)' }, desc: { es: 'Menús semanales, tareas y agenda para organizar la casa en familia.', en: 'Weekly menus, tasks and a shared calendar to run the home as a family.' }, url: 'https://yaestahecho.up.railway.app' , tipo: 'app' , imagen: IMG_HECHO },
-  { nombre: { es: 'Scroll Challenge', en: 'Scroll Challenge' }, desc: { es: 'Juego de precisión con scroll: hasta 20 jugadores en un solo móvil.', en: 'Scroll-precision game: up to 20 players on a single phone.' }, url: 'https://play.google.com/store/apps/details?id=com.scrollchallenge.game', nota: { es: 'En Google Play', en: 'On Google Play' } , tipo: 'juego' , imagen: IMG_SCROLL },
-  { nombre: { es: 'Six Seven', en: 'Six Seven' }, desc: { es: 'Juego competitivo de reflejos con muerte súbita por 2 puntos de ventaja y modo multijugador arcade.', en: 'Competitive reflex game with sudden death at a 2-point lead and an arcade multiplayer mode.' }, url: 'https://untitled-835493640922.europe-west1.run.app', demo: 'https://untitled-835493640922.europe-west1.run.app', nota: { es: 'Jugable en la web', en: 'Playable on the web' }, tipo: 'juego' },
-  { nombre: { es: 'La Cueva', en: 'La Cueva' }, desc: { es: 'Juego de sonido: vuelas a ciegas y te guías solo por el oído.', en: 'A sound game: you fly blind and navigate by ear alone.' }, url: 'https://la-cueva-production.up.railway.app', demo: 'https://la-cueva-production.up.railway.app', nota: { es: 'Jugable en la web', en: 'Playable on the web' } , tipo: 'juego' , imagen: IMG_CUEVA },
-  { nombre: { es: 'Muebles 3D', en: '3D Furniture' }, desc: { es: 'Guía interactiva en 3D para montar muebles paso a paso.', en: 'Interactive 3D guide to assemble furniture step by step.' } , tipo: 'app' },
-  { nombre: { es: 'Draw Race', en: 'Draw Race' }, desc: { es: 'Juego de carreras en el que dibujas la trayectoria y la velocidad de tu coche para competir en circuitos.', en: 'Racing game where you draw your car\'s path and speed to compete on tracks.' }, url: 'https://github.com/DiegoCalleB/Sketch-speedway' , tipo: 'juego' , imagen: IMG_DRAWRACE },
-  { nombre: { es: '¿Pero qué dices?', en: '¿Pero qué dices?' }, desc: { es: 'Juego de sobremesa navideña: grabas tu voz, la inviertes e intentas hablar al revés.', en: 'Christmas party game: you record your voice, reverse it and try to speak backwards.' }, url: 'https://github.com/DiegoCalleB/-Pero-qu-dices-' , tipo: 'juego' },
+export const laboratorio: { nombre: T; desc: T; url?: string; nota?: T; tipo: 'app' | 'juego'; imagen?: string; demo?: string; perfiles?: PerfilVisita[] }[] = [
+  { nombre: { es: "Silvestre's Restaurants", en: "Silvestre's Restaurants" }, desc: { es: 'Gestión de restaurantes con IA: albaranes y escandallos.', en: 'AI restaurant management: delivery notes and recipe costing.' }, url: 'https://restaurantes-silvestre.up.railway.app', demo: 'https://restaurantes-silvestre.up.railway.app', tipo: 'app', perfiles: ['producto'], imagen: IMG_REST },
+  { nombre: { es: 'Gestión Familiar (¡Hecho!)', en: 'Family Management (¡Hecho!)' }, desc: { es: 'Menús semanales, tareas y agenda para organizar la casa en familia.', en: 'Weekly menus, tasks and a shared calendar to run the home as a family.' }, url: 'https://yaestahecho.up.railway.app' , tipo: 'app' , perfiles: ['producto'], imagen: IMG_HECHO },
+  { nombre: { es: 'Scroll Challenge', en: 'Scroll Challenge' }, desc: { es: 'Juego de precisión con scroll: hasta 20 jugadores en un solo móvil.', en: 'Scroll-precision game: up to 20 players on a single phone.' }, url: 'https://play.google.com/store/apps/details?id=com.scrollchallenge.game', nota: { es: 'En Google Play', en: 'On Google Play' } , tipo: 'juego' , perfiles: ['juegos'], imagen: IMG_SCROLL },
+  { nombre: { es: 'Six Seven', en: 'Six Seven' }, desc: { es: 'Juego competitivo de reflejos con muerte súbita por 2 puntos de ventaja y modo multijugador arcade.', en: 'Competitive reflex game with sudden death at a 2-point lead and an arcade multiplayer mode.' }, url: 'https://untitled-835493640922.europe-west1.run.app', demo: 'https://untitled-835493640922.europe-west1.run.app', nota: { es: 'Jugable en la web', en: 'Playable on the web' }, tipo: 'juego', perfiles: ['juegos'] },
+  { nombre: { es: 'La Cueva', en: 'La Cueva' }, desc: { es: 'Juego de sonido: vuelas a ciegas y te guías solo por el oído.', en: 'A sound game: you fly blind and navigate by ear alone.' }, url: 'https://la-cueva-production.up.railway.app', demo: 'https://la-cueva-production.up.railway.app', nota: { es: 'Jugable en la web', en: 'Playable on the web' } , tipo: 'juego' , perfiles: ['juegos'], imagen: IMG_CUEVA },
+  { nombre: { es: 'Muebles 3D', en: '3D Furniture' }, desc: { es: 'Guía interactiva en 3D para montar muebles paso a paso.', en: 'Interactive 3D guide to assemble furniture step by step.' } , tipo: 'app', perfiles: ['producto'] },
+  { nombre: { es: 'Draw Race', en: 'Draw Race' }, desc: { es: 'Juego de carreras en el que dibujas la trayectoria y la velocidad de tu coche para competir en circuitos.', en: 'Racing game where you draw your car\'s path and speed to compete on tracks.' }, url: 'https://github.com/DiegoCalleB/Sketch-speedway' , tipo: 'juego' , perfiles: ['juegos'], imagen: IMG_DRAWRACE },
+  { nombre: { es: '¿Pero qué dices?', en: '¿Pero qué dices?' }, desc: { es: 'Juego de sobremesa navideña: grabas tu voz, la inviertes e intentas hablar al revés.', en: 'Christmas party game: you record your voice, reverse it and try to speak backwards.' }, url: 'https://github.com/DiegoCalleB/-Pero-qu-dices-' , tipo: 'juego', perfiles: ['juegos'] },
 ];
 
 /** `anos` alimenta la Onda (altura de cada barra = años reales en la etapa). */
@@ -240,3 +240,27 @@ export function fichaParaEco(): string {
   ];
   return lineas.join('\n');
 }
+
+export const lentes: Record<PerfilVisita, { etiqueta: T; texto: T }> = {
+  datos: {
+    etiqueta: { es: 'Datos e IA', en: 'Data & AI' },
+    texto: {
+      es: 'Has venido por los datos: dirijo Data & AI en promoCAR (Kantar) para 20 mercados, y fuera construyo con la misma vara de medir — el directorio de BandsManager ordena más de 8.300 recintos con su fiabilidad a la vista, y en Línea Mágica cada decisión sale de medir el embudo.',
+      en: 'You came for the data: I lead Data & AI at promoCAR (Kantar) across 20 markets, and I build to the same standard outside work — the BandsManager directory ranks 8,300+ venues with their reliability on display, and every decision at Línea Mágica comes from measuring the funnel.',
+    },
+  },
+  producto: {
+    etiqueta: { es: 'Producto', en: 'Product' },
+    texto: {
+      es: 'Has venido por el producto: diseño, construyo y lanzo productos completos en solitario, con usuarios reales y pagos por Stripe — Línea Mágica, BandsManager y un estilista con IA para barberías. Varios se prueban aquí mismo, sin salir de la página.',
+      en: 'You came for the product: I design, build and ship complete products solo, with real users and Stripe payments — Línea Mágica, BandsManager and an AI stylist for barbershops. Several can be tried right here, without leaving the page.',
+    },
+  },
+  juegos: {
+    etiqueta: { es: 'Juegos', en: 'Games' },
+    texto: {
+      es: 'Has venido por los juegos: publico en Google Play y prototipo sin parar. La Cueva y Six Seven se juegan aquí mismo, dentro de esta página; Scroll Challenge ya está en la tienda.',
+      en: 'You came for the games: I publish on Google Play and prototype non-stop. La Cueva and Six Seven are playable right here, inside this page; Scroll Challenge is already on the store.',
+    },
+  },
+};

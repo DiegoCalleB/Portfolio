@@ -222,6 +222,13 @@ export default function App() {
                         {t.proyectos.visitar} {p.url.replace(/^https:\/\/(www\.)?/, '')} ↗
                       </a>
                     )}
+                    {p.sociales && (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {p.sociales.map((s) => (
+                          <a key={s.red} href={s.url} target="_blank" rel="noopener" className="rounded-pill bg-sunken px-3.5 py-1.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-acc-soft hover:text-acc-ink">{s.red} ↗</a>
+                        ))}
+                      </div>
+                    )}
                   </div>
                   {p.img && (
                     <figure className="self-start overflow-hidden rounded-m bg-sunken">

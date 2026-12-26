@@ -5,6 +5,7 @@ import { CarreraOnda } from './components/CarreraOnda';
 import { Contadores } from './components/Contadores';
 import { EcoHeroe } from './components/EcoPose';
 import { PROMOCAR_LOGO } from './data/promocarLogo';
+import { KANTAR_LOGO } from './data/kantarLogo';
 import { EcoWidget } from './components/EcoWidget';
 import { OndaHeroe } from './components/OndaHeroe';
 import { Publico } from './components/Publico';
@@ -152,7 +153,7 @@ export default function App() {
                   <img src={PROMOCAR_LOGO} alt="promoCAR" loading="lazy" className="h-9 w-auto" />
                 </span>
                 <span className="flex items-center rounded-pill bg-white px-3 py-1.5 shadow">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/KANTAR_new_logo.jpg" alt="Kantar" loading="lazy" className="h-4 w-auto" />
+                  <img src={KANTAR_LOGO} alt="Kantar" loading="lazy" className="h-4 w-auto" />
                 </span>
               </span>
             </div>

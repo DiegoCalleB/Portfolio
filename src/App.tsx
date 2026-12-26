@@ -169,14 +169,14 @@ export default function App() {
                   ))}
                 </ul>
               </div>
-              <ul className="flex flex-col gap-2.5 self-center text-[15px] leading-snug">
-                {responsabilidad.puntos.map((p, k) => (
-                  <li key={k} className="flex items-start gap-3">
-                    <span aria-hidden className="mt-1 h-4 w-1.5 shrink-0 rounded-pill bg-acc" />
-                    <span className="text-ink-2">{p[lang]}</span>
-                  </li>
+              <div className="grid content-center gap-5 sm:grid-cols-2">
+                {responsabilidad.grupos.map((g) => (
+                  <div key={g.titulo.es}>
+                    <h4 className="text-sm font-semibold uppercase tracking-wide text-acc-ink">{g.titulo[lang]}</h4>
+                    <p className="mt-1.5 text-[15px] leading-relaxed text-ink-2">{g.texto[lang]}</p>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
           </Revelar>
 
@@ -240,7 +240,7 @@ export default function App() {
                         {[0, 1, 2].map((d) => <span key={d} className="size-2 rounded-full bg-ink-3/40" />)}
                         <span className="ml-3 truncate rounded-pill bg-surface px-3 py-0.5 text-[11px] text-ink-3">{p.url?.replace(/^https:\/\/(www\.)?/, '')}</span>
                       </div>
-                      <div className="aspect-[16/10] overflow-hidden max-sm:aspect-[9/12]">
+                      <div className={"aspect-[16/10] overflow-hidden " + (p.anchoMovil ? "" : "max-sm:aspect-[9/12]")}>
                         <picture>
                           {p.imgMovil && <source media="(max-width: 640px)" srcSet={p.imgMovil} />}
                           <img src={p.img} alt={p.nombre} loading="lazy" className="h-full w-full object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.04]" />

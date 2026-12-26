@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { tocarAcorde } from '../lib/sonido';
 
 const CLARO = ['#D86E31', '#E0615C', '#17998C', '#3C7EA8', '#9B5FB5'];
 const OSCURO = ['#E99463', '#F08B84', '#4FC7B8', '#6FB0D9', '#C08FD6'];
@@ -62,7 +61,7 @@ export function OndaHeroe() {
     const local = (e: PointerEvent) => e.clientX - cv.getBoundingClientRect().left;
     const mover = (e: PointerEvent) => { ptr.x = local(e); ptr.vivo = true; };
     const salir = () => { ptr.vivo = false; };
-    const pulsar = (e: PointerEvent) => { pulso.t = performance.now() / 1000; pulso.x = local(e); tocarAcorde(); };
+    const pulsar = (e: PointerEvent) => { pulso.t = performance.now() / 1000; pulso.x = local(e); };
     const visible = () => { if (!document.hidden) arrancar(); };
 
     const ro = new ResizeObserver(ajustar); ro.observe(cv);

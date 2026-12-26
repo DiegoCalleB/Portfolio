@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { casosPromocar, competencias, contacto, formacion, hero, laboratorio, lentes, proyectos, responsabilidad, sobreMi, ticker, trayectoria, type Lang, type PerfilVisita } from './data/perfil';
 import { textos, type Textos } from './data/textos';
-import { CarreraOnda } from './components/CarreraOnda';
 import { Contadores } from './components/Contadores';
 import { PROMOCAR_LOGO } from './data/promocarLogo';
 import { KANTAR_LOGO } from './data/kantarLogo';
 import { EcoWidget } from './components/EcoWidget';
-import { OndaHeroe } from './components/OndaHeroe';
 import { Publico } from './components/Publico';
 import { Revelar } from './components/Revelar';
 import { useIdioma, useTema, type PrefTema } from './lib/ajustes';
@@ -164,10 +162,6 @@ export default function App() {
           </Contenedor>
 
           <Contenedor className="mt-8"><Contadores lang={lang} /></Contenedor>
-          <div className="mt-8">
-            <OndaHeroe />
-            <p className="mt-1 text-center text-xs text-ink-3">{t.onda}</p>
-          </div>
           <Cinta />
         </section>
 
@@ -313,7 +307,6 @@ export default function App() {
         </Seccion>
 
         <Seccion id="trayectoria" modulo="trayectoria" titulo={t.trayectoria.titulo} sub={t.trayectoria.sub}>
-          <Revelar><CarreraOnda lang={lang} pista={t.trayectoria.sub} /></Revelar>
           <ol className="flex flex-col gap-4">
             {trayectoria.map((e, i) => (
               <Revelar key={i}>

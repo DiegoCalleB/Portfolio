@@ -93,11 +93,28 @@ function Cinta() {
   );
 }
 
+/** Demo en vivo incrustada: se carga solo cuando el visitante la abre. */
+function DemoVivo({ id, url, titulo, t, demoAbierta, setDemoAbierta }: { id: string; url: string; titulo: string; t: Textos; demoAbierta: string | null; setDemoAbierta: (v: string | null) => void }) {
+  const abierto = demoAbierta === id;
+  return (
+    <div className="mt-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" onClick={() => setDemoAbierta(abierto ? null : id)} aria-expanded={abierto} className="rounded-pill bg-acc-ink px-4 py-2 text-sm font-semibold text-surface">
+          {abierto ? t.demo.cerrar : `▶ ${t.demo.probar}`}
+        </button>
+        {abierto && <a href={url} target="_blank" rel="noopener" className="rounded-pill bg-sunken px-4 py-2 text-sm font-semibold text-ink-2 hover:text-acc-ink">{t.demo.abrir} ↗</a>}
+      </div>
+      {abierto && <iframe src={url} title={titulo} loading="lazy" allow="autoplay; fullscreen; gamepad" allowFullScreen className="mt-3 aspect-[4/3] w-full rounded-m border border-line bg-sunken sm:aspect-[16/9]" />}
+    </div>
+  );
+}
+
 export default function App() {
   const [lang, setLang] = useIdioma();
   const [tema, setTema] = useTema();
   const [chat, setChat] = useState(false);
   const [filtro, setFiltro] = useState<'todo' | 'app' | 'juego'>('todo');
+  const [demoAbierta, setDemoAbierta] = useState<string | null>(null);
   const irAProyectos = (f: 'todo' | 'app' | 'juego') => { setFiltro(f); document.getElementById('proyectos')?.scrollIntoView({ behavior: 'smooth' }); };
   const activa = useSeccionActiva(SECCIONES);
   const t = textos[lang];
@@ -241,6 +258,11 @@ export default function App() {
                       </div>
                     </figure>
                   )}
+                  {p.demo && (
+                    <div className="lg:col-span-2">
+                      <DemoVivo id={p.id} url={p.demo} titulo={p.nombre} t={t} demoAbierta={demoAbierta} setDemoAbierta={setDemoAbierta} />
+                    </div>
+                  )}
                 </article>
               </Revelar>
             ))}
@@ -258,9 +280,12 @@ export default function App() {
                   {laboratorio.filter((a) => filtro === 'todo' || a.tipo === filtro).map((a) => {
                     const contenido = (<><span className="font-semibold">{a.nombre[lang]}</span><span className="text-ink-2"> · {a.desc[lang]}</span>{a.nota && <span className="mt-1.5 block w-fit rounded-pill bg-acc-soft px-2 py-0.5 text-xs text-acc-ink">{a.nota[lang]}</span>}</>);
                     return (
-                      <li key={a.nombre.es} className="flex items-center gap-3 rounded-m bg-sunken px-4 py-3 text-sm">
-                        {a.imagen ? <img src={a.imagen} alt="" loading="lazy" className="size-11 shrink-0 rounded-m object-cover" /> : <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-m bg-acc-soft text-lg font-bold text-acc-ink">{a.nombre.es.charAt(0)}</span>}
-                        <div>{a.url ? <a href={a.url} target="_blank" rel="noopener" className="hover:text-acc-ink">{contenido} ↗</a> : contenido}</div>
+                      <li key={a.nombre.es} className={`rounded-m bg-sunken px-4 py-3 text-sm ${demoAbierta === a.nombre.es ? 'sm:col-span-2 lg:col-span-3' : ''}`}>
+                        <div className="flex items-center gap-3">
+                          {a.imagen ? <img src={a.imagen} alt="" loading="lazy" className="size-11 shrink-0 rounded-m object-cover" /> : <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-m bg-acc-soft text-lg font-bold text-acc-ink">{a.nombre.es.charAt(0)}</span>}
+                          <div>{a.url ? <a href={a.url} target="_blank" rel="noopener" className="hover:text-acc-ink">{contenido} ↗</a> : contenido}</div>
+                        </div>
+                        {a.demo && <DemoVivo id={a.nombre.es} url={a.demo} titulo={a.nombre[lang]} t={t} demoAbierta={demoAbierta} setDemoAbierta={setDemoAbierta} />}
                       </li>
                     );
                   })}

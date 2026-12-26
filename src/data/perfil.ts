@@ -90,14 +90,16 @@ export const casosPromocar: { titulo: T; problema: T; solucion: T; resultado: T;
   },
 ];
 
+export type PerfilVisita = 'datos' | 'producto' | 'juegos';
+
 export type Proyecto = {
   id: string; nombre: string; url?: string; etiqueta: T; periodo: string;
-  problema: T; solucion: T; resultado: T; stack: string[]; img?: string; imgMovil?: string; anchoMovil?: boolean; demo?: string; sociales?: { red: string; url: string }[];
+  problema: T; solucion: T; resultado: T; stack: string[]; img?: string; imgMovil?: string; anchoMovil?: boolean; demo?: string; perfiles?: PerfilVisita[]; sociales?: { red: string; url: string }[];
 };
 
 export const proyectos: Proyecto[] = [
   {
-    id: 'bandmanager', nombre: 'BandManager.io', url: 'https://bandmanager.io', periodo: '2026',
+    id: 'bandmanager', perfiles: ['producto', 'datos'], nombre: 'BandManager.io', url: 'https://bandmanager.io', periodo: '2026',
     etiqueta: { es: 'Proyecto final del Máster de Desarrollo con IA', en: "Final project, Master's in AI Development" },
     problema: {
       es: 'Las bandas pierden horas buscando salas y festivales y escribiendo correos que nadie contesta.',

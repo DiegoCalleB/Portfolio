@@ -8,6 +8,7 @@ import { EcoWidget } from './components/EcoWidget';
 import { Publico } from './components/Publico';
 import { Revelar } from './components/Revelar';
 import { useIdioma, useTema, type PrefTema } from './lib/ajustes';
+import { esParaTi, lenteDesdeBusqueda } from './lib/lentes';
 import { useSeccionActiva } from './lib/seccion';
 
 const SECCIONES = ['inicio', 'promocar', 'proyectos', 'trayectoria', 'formacion', 'contacto'] as const;
@@ -131,7 +132,7 @@ export default function App() {
   const [chat, setChat] = useState(false);
   const [filtro, setFiltro] = useState<'todo' | 'app' | 'juego'>('todo');
   const [demoAbierta, setDemoAbierta] = useState<string | null>(null);
-  const [lente, setLente] = useState<PerfilVisita | null>(() => { const v = new URLSearchParams(window.location.search).get('ver'); return v === 'datos' || v === 'producto' || v === 'juegos' ? v : null; });
+  const [lente, setLente] = useState<PerfilVisita | null>(() => lenteDesdeBusqueda(window.location.search));
   const [copiado, setCopiado] = useState(false);
   const elegirLente = (v: PerfilVisita | null) => { setLente(v); setCopiado(false); const u = new URL(window.location.href); if (v) u.searchParams.set('ver', v); else u.searchParams.delete('ver'); window.history.replaceState(null, '', u); };
   const copiarVista = async () => { try { await navigator.clipboard.writeText(window.location.href); setCopiado(true); } catch { /* el portapapeles puede no estar disponible */ } };
@@ -245,9 +246,9 @@ export default function App() {
           <div className="flex flex-col gap-6">
             {proyectos.map((p, i) => (
               <Revelar key={p.id}>
-                <article className={`group grid gap-6 rounded-l bg-surface p-5 sm:p-7 ${p.img ? `lg:grid-cols-2 lg:gap-10 ${i % 2 ? 'lg:[&>figure]:order-first' : ''}` : ''} ${lente ? (p.perfiles?.includes(lente) ? 'ring-2 ring-acc' : 'opacity-60') : ''}`}>
+                <article className={`group grid gap-6 rounded-l bg-surface p-5 sm:p-7 ${p.img ? `lg:grid-cols-2 lg:gap-10 ${i % 2 ? 'lg:[&>figure]:order-first' : ''}` : ''} ${lente ? (esParaTi(p.perfiles, lente) ? 'ring-2 ring-acc' : 'opacity-60') : ''}`}>
                   <div>
-                    <p className="text-sm text-ink-3 tnum">{p.periodo} · {p.etiqueta[lang]}{lente && p.perfiles?.includes(lente) && <span className="ml-2 rounded-pill bg-acc-soft px-2 py-0.5 text-xs font-semibold text-acc-ink">{t.lente.paraTi}</span>}</p>
+                    <p className="text-sm text-ink-3 tnum">{p.periodo} · {p.etiqueta[lang]}{esParaTi(p.perfiles, lente) && <span className="ml-2 rounded-pill bg-acc-soft px-2 py-0.5 text-xs font-semibold text-acc-ink">{t.lente.paraTi}</span>}</p>
                     <h3 className="mt-1 text-2xl font-semibold tracking-tight">{p.nombre}</h3>
                     <dl className={`mt-5 flex flex-col gap-4 text-[15px] leading-relaxed ${p.img ? '' : 'sm:grid sm:grid-cols-3 sm:gap-6'}`}>
                       {([['problema', p.problema], ['solucion', p.solucion], ['resultado', p.resultado]] as const).map(([k, v]) => (
@@ -309,7 +310,7 @@ export default function App() {
                   {laboratorio.filter((a) => filtro === 'todo' || a.tipo === filtro).map((a) => {
                     const contenido = (<><span className="font-semibold">{a.nombre[lang]}</span><span className="text-ink-2"> · {a.desc[lang]}</span>{a.nota && <span className="mt-1.5 block w-fit rounded-pill bg-acc-soft px-2 py-0.5 text-xs text-acc-ink">{a.nota[lang]}</span>}</>);
                     return (
-                      <li key={a.nombre.es} className={`rounded-m bg-sunken px-4 py-3 text-sm ${demoAbierta === a.nombre.es ? 'sm:col-span-2 lg:col-span-3' : ''} ${lente ? (a.perfiles?.includes(lente) ? 'ring-2 ring-acc' : 'opacity-60') : ''}`}>
+                      <li key={a.nombre.es} className={`rounded-m bg-sunken px-4 py-3 text-sm ${demoAbierta === a.nombre.es ? 'sm:col-span-2 lg:col-span-3' : ''} ${lente ? (esParaTi(a.perfiles, lente) ? 'ring-2 ring-acc' : 'opacity-60') : ''}`}>
                         <div className="flex items-center gap-3">
                           {a.imagen ? <img src={a.imagen} alt="" loading="lazy" className="size-11 shrink-0 rounded-m object-cover" /> : <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-m bg-acc-soft text-lg font-bold text-acc-ink">{a.nombre.es.charAt(0)}</span>}
                           <div>{a.url ? <a href={a.url} target="_blank" rel="noopener" className="hover:text-acc-ink">{contenido} ↗</a> : contenido}</div>

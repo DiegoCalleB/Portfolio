@@ -83,6 +83,9 @@ describe('competencias y cinta', () => {
 });
 
 describe('contacto y contadores', () => {
+  it('el LinkedIn enlazado es el perfil de Diego', () => {
+    expect(contacto.linkedin).toBe('https://www.linkedin.com/in/diego-de-la-calle-berzal/');
+  });
   it('los CV cuelgan de /cv/ y el email es un email', () => {
     expect(contacto.cv.es.startsWith('/cv/')).toBe(true);
     expect(contacto.cv.es.endsWith('.pdf')).toBe(true);

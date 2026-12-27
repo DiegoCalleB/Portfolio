@@ -23,6 +23,12 @@ const BotonCV = ({ lang, t, suave }: { lang: Lang; t: Textos; suave?: boolean })
   </a>
 );
 
+const BotonLinkedIn = ({ t }: { t: Textos }) => (
+  <a href={contacto.linkedin} target="_blank" rel="noopener" className="inline-flex items-center rounded-pill bg-sunken px-5 py-2.5 text-[15px] font-semibold transition-colors hover:bg-acc-soft hover:text-acc-ink">
+    {t.contacto.linkedin} ↗
+  </a>
+);
+
 function Cabecera({ t, lang, setLang, tema, setTema, activa }: { t: Textos; lang: Lang; setLang: (l: Lang) => void; tema: PrefTema; setTema: (p: PrefTema) => void; activa: string }) {
   const barra = useRef<HTMLSpanElement>(null);
   const siguiente: Record<PrefTema, PrefTema> = { system: 'light', light: 'dark', dark: 'system' };
@@ -155,6 +161,7 @@ export default function App() {
               <p className="entra mt-5 max-w-xl text-lg leading-relaxed text-ink-2 [animation-delay:160ms]">{hero.bajada[lang]}</p>
               <div className="entra mt-7 flex flex-wrap gap-3 [animation-delay:240ms]">
                 <BotonCV lang={lang} t={t} />
+                <BotonLinkedIn t={t} />
                 <button type="button" onClick={() => setChat(true)} className="rounded-pill bg-sunken px-5 py-2.5 text-[15px] font-semibold hover:bg-acc-soft hover:text-acc-ink">{t.preguntar}</button>
                 <a href="#contacto" className="rounded-pill px-3 py-2.5 text-[15px] font-semibold text-ink-2 hover:text-acc-ink">{t.escribeme}</a>
               </div>

@@ -52,7 +52,7 @@ describe('respuestaLocal', () => {
   it('responde sobre un proyecto concreto sin red ni claves', () => {
     const r = respuestaLocal([{ role: 'user', text: '¿Qué es BandManager?' }], 'es');
     expect(r).toContain('BandManager.io');
-    expect(r).toContain('8.300');
+    expect(r).toContain('8.500');
   });
   it('encuentra la barbería aunque la pregunten sin acentos', () => {
     expect(respuestaLocal([{ role: 'user', text: 'cuentame del estilista de barberias' }], 'es')).toContain('Estilista IA para barberías');

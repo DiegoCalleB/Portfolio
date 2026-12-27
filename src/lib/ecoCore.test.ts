@@ -70,4 +70,32 @@ describe('respuestaLocal', () => {
     expect(r).toContain('Diego');
     expect(r).toContain('Pregúntame');
   });
+  it('el resumen sin encaje también nombra a Diego en inglés', () => {
+    const r = respuestaLocal([{ role: 'user', text: 'What is his favourite colour?' }], 'en');
+    expect(r).toContain('Diego');
+    expect(r).toContain('Ask me about his projects');
+  });
+  it('Eco habla de Diego en tercera persona, nunca con la voz de la portada', () => {
+    const sinEncaje = respuestaLocal([{ role: 'user', text: '¿Cuál es su color favorito?' }], 'es');
+    expect(sinEncaje).not.toContain('Dirijo Data & AI');
+    const experiencia = respuestaLocal([{ role: 'user', text: '¿Cuál es su experiencia en promoCAR?' }], 'es');
+    expect(experiencia).toContain('SQL Server');
+    expect(experiencia).not.toContain('Dirijo Data & AI');
+    const enIngles = respuestaLocal([{ role: 'user', text: 'Tell me about his job' }], 'en');
+    expect(enIngles).not.toContain('I lead Data & AI');
+  });
+  it('sin pregunta del visitante, devuelve el resumen sin romperse', () => {
+    expect(respuestaLocal([], 'es')).toContain('Diego');
+    expect(respuestaLocal([], 'en')).toContain('Diego');
+  });
+  it('da el contacto en español y cuenta la formación', () => {
+    expect(respuestaLocal([{ role: 'user', text: '¿Cómo puedo contactar con Diego?' }], 'es')).toContain('diego.delacalleb@gmail.com');
+    expect(respuestaLocal([{ role: 'user', text: '¿Qué estudios tiene?' }], 'es')).toContain('The Big School');
+  });
+  it('las competencias nombran Azure Content Understanding', () => {
+    expect(respuestaLocal([{ role: 'user', text: '¿Qué tecnologías domina?' }], 'es')).toContain('Azure Content Understanding');
+  });
+  it('encuentra Línea Mágica por su nombre', () => {
+    expect(respuestaLocal([{ role: 'user', text: '¿Qué es Línea Mágica?' }], 'es')).toContain('Línea Mágica');
+  });
 });

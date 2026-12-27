@@ -105,16 +105,16 @@ export const proyectos: Proyecto[] = [
     id: 'bandmanager', perfiles: ['producto', 'datos'], nombre: 'BandManager.io', url: 'https://bandmanager.io', demo: 'https://bandmanager.io/demo', periodo: '2026',
     etiqueta: { es: 'Proyecto final del Máster de Desarrollo con IA', en: "Final project, Master's in AI Development" },
     problema: {
-      es: 'Las bandas pierden horas buscando salas y festivales y escribiendo correos que nadie contesta.',
-      en: 'Bands lose hours hunting for venues and festivals and writing emails nobody answers.',
+      es: 'Una banda se mueve entre hojas de cálculo, mensajes sueltos y correos que nadie contesta: buscar salas, preparar el dossier, cerrar fechas, cobrar y promocionar cada concierto acaba repartido en diez sitios distintos.',
+      en: 'A band runs on spreadsheets, scattered messages and emails nobody answers: finding venues, preparing the press kit, closing dates, getting paid and promoting every show ends up spread across ten different places.',
     },
     solucion: {
-      es: 'Agentes de IA que descubren salas, redactan el correo y leen las respuestas. El artista aprueba antes de enviar. Un juez LLM puntúa cada borrador (aprueba con 85/100) y detecta datos inventados; un sistema RAG con pgvector reutiliza los correos que mejor han funcionado.',
-      en: 'AI agents that discover venues, draft the email and read the replies. The artist approves before anything is sent. An LLM judge scores every draft (pass at 85/100) and flags fabricated data; a RAG system with pgvector reuses the best-performing emails.',
+      es: 'Una plataforma para llevar la banda entera —directorio de salas y festivales, EPK web, setlists, agenda de conciertos y giras, fans, acuerdos y pagos— con el booking delegado en agentes de IA: descubren salas, redactan el correo y leen las respuestas, y el artista aprueba antes de enviar. Un juez LLM puntúa cada borrador (aprueba con 85/100) y detecta datos inventados; un sistema RAG con pgvector reutiliza los correos que mejor han funcionado. Y un creador y programador de reels mantiene vivas las redes de la banda.',
+      en: 'One platform to run the whole band — a directory of venues and festivals, web EPK, setlists, concert and tour calendar, fans, deals and payments — with booking delegated to AI agents: they discover venues, draft the email and read the replies, and the artist approves before anything is sent. An LLM judge scores every draft (pass at 85/100) and flags fabricated data; a RAG system with pgvector reuses the best-performing emails. And a reels creator and scheduler keeps the band\u2019s socials alive.',
     },
     resultado: {
-      es: 'El directorio suma más de 8.300 recintos de música en directo con su fiabilidad a la vista, y el booking con IA ya está publicado y en uso con los primeros artistas. Seguridad desde el diseño (OWASP Top 10 y OWASP para LLM): aislamiento por banda con RLS, defensa contra prompt injection, protección SSRF y escaneo de secretos en CI.',
-      en: 'The directory lists 8,300+ live-music venues with visible reliability data, and the AI booking is live and in use with its first artists. Security by design (OWASP Top 10 and OWASP for LLMs): per-band isolation with RLS, prompt-injection defense, SSRF protection and secret scanning in CI.',
+      es: 'El directorio público suma más de 8.500 recintos de música en directo en España, cada uno con su nivel de fiabilidad a la vista y su asistente Eco respondiendo dudas desde los datos reales de la ficha. El booking con IA está publicado y en uso con los primeros artistas, y el producto entero se puede recorrer en su demo pública, sin registro. Seguridad desde el diseño (OWASP Top 10 y OWASP para LLM): aislamiento por banda con RLS, defensa contra prompt injection, protección SSRF y escaneo de secretos en CI.',
+      en: 'The public directory lists 8,500+ live-music venues across Spain, each with its reliability level on display and its own Eco assistant answering questions from the venue\u2019s real data. The AI booking is live and in use with its first artists, and the whole product can be explored in its public demo, no sign-up needed. Security by design (OWASP Top 10 and OWASP for LLMs): per-band isolation with RLS, prompt-injection defense, SSRF protection and secret scanning in CI.',
     },
     stack: ['TypeScript', 'React 19', 'Express', 'Supabase', 'pgvector', 'Gemini', 'Replicate', 'fal.ai', 'Stripe', 'Railway', 'GitHub Actions'],
     img: '/img/bandmanager.webp', imgMovil: '/img/bandmanager-movil.webp',
@@ -250,8 +250,8 @@ export const lentes: Record<PerfilVisita, { etiqueta: T; texto: T }> = {
   datos: {
     etiqueta: { es: 'Datos e IA', en: 'Data & AI' },
     texto: {
-      es: 'Has venido por los datos: dirijo Data & AI en promoCAR (Kantar) para 20 mercados, y fuera construyo con la misma vara de medir — el directorio de BandsManager ordena más de 8.300 recintos con su fiabilidad a la vista, y en Línea Mágica cada decisión sale de medir el embudo.',
-      en: 'You came for the data: I lead Data & AI at promoCAR (Kantar) across 20 markets, and I build to the same standard outside work — the BandsManager directory ranks 8,300+ venues with their reliability on display, and every decision at Línea Mágica comes from measuring the funnel.',
+      es: 'Has venido por los datos: dirijo Data & AI en promoCAR (Kantar) para 20 mercados, y fuera construyo con la misma vara de medir — el directorio de BandsManager ordena más de 8.500 recintos con su fiabilidad a la vista, y en Línea Mágica cada decisión sale de medir el embudo.',
+      en: 'You came for the data: I lead Data & AI at promoCAR (Kantar) across 20 markets, and I build to the same standard outside work — the BandsManager directory ranks 8,500+ venues with their reliability on display, and every decision at Línea Mágica comes from measuring the funnel.',
     },
   },
   producto: {

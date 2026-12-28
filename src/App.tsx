@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { formatearCifra, obtenerStatsMagica, sustituirCifras, type StatsMagica } from './lib/cifras';
 import { FOTO_DIEGO } from './data/fotoDiego';
 import { casosPromocar, competencias, contacto, formacion, hero, laboratorio, proyectos, responsabilidad, sobreMi, ticker, trayectoria, type Lang } from './data/perfil';
 import { textos, type Textos } from './data/textos';
@@ -135,6 +136,8 @@ export default function App() {
   const [chat, setChat] = useState(false);
   const [filtro, setFiltro] = useState<'todo' | 'app' | 'juego'>('todo');
   const [demoAbierta, setDemoAbierta] = useState<string | null>(null);
+  const [stats, setStats] = useState<StatsMagica | null>(null);
+  useEffect(() => { let vivo = true; obtenerStatsMagica().then((s) => { if (vivo) setStats(s); }); return () => { vivo = false; }; }, []);
   const irAProyectos = (f: 'todo' | 'app' | 'juego') => { setFiltro(f); document.getElementById('proyectos')?.scrollIntoView({ behavior: 'smooth' }); };
   const activa = useSeccionActiva(SECCIONES);
   const t = textos[lang];
@@ -216,7 +219,7 @@ export default function App() {
                     {([['problema', c.problema], ['solucion', c.solucion], ['resultado', c.resultado]] as const).map(([k, v]) => (
                       <div key={k}>
                         <dt className="text-sm font-semibold text-acc-ink">{k === 'solucion' ? t.promocar.solucion : t.proyectos[k]}</dt>
-                        <dd className="mt-0.5 text-ink-2">{v[lang]}</dd>
+                        <dd className="mt-0.5 text-ink-2">{sustituirCifras(v[lang], stats, lang)}</dd>
                       </div>
                     ))}
                   </dl>
@@ -248,10 +251,19 @@ export default function App() {
                       {([['problema', p.problema], ['solucion', p.solucion], ['resultado', p.resultado]] as const).map(([k, v]) => (
                         <div key={k}>
                           <dt className="text-sm font-semibold text-acc-ink">{t.proyectos[k]}</dt>
-                          <dd className="mt-0.5 text-ink-2">{v[lang]}</dd>
+                          <dd className="mt-0.5 text-ink-2">{sustituirCifras(v[lang], stats, lang)}</dd>
                         </div>
                       ))}
                     </dl>
+                    {p.id === 'lineamagica' && stats && (
+                      <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-ink-2">
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-acc-ink"><span aria-hidden className="size-2 animate-pulse rounded-full bg-emerald-500" />{t.proyectos.vivo.titulo}</span>
+                        <span><strong className="tnum font-semibold text-ink">{formatearCifra(stats.portales, lang)}</strong> {t.proyectos.vivo.portales}</span>
+                        <span><strong className="tnum font-semibold text-ink">{formatearCifra(stats.peques, lang)}</strong> {t.proyectos.vivo.peques}</span>
+                        <span><strong className="tnum font-semibold text-ink">{formatearCifra(stats.tiktok, lang)}</strong> {t.proyectos.vivo.tiktok}</span>
+                        <span><strong className="tnum font-semibold text-ink">{formatearCifra(stats.instagram, lang)}</strong> {t.proyectos.vivo.instagram}</span>
+                      </p>
+                    )}
                     <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Stack">
                       {p.stack.map((s) => <li key={s} className="rounded-pill bg-sunken px-2.5 py-1 text-xs text-ink-2">{s}</li>)}
                     </ul>
@@ -359,7 +371,7 @@ export default function App() {
                   <li key={f.titulo.es} className="rounded-m bg-surface px-5 py-4">
                     <p className="font-semibold">{f.titulo[lang]}</p>
                     <p className="text-sm text-ink-2">{f.centro} · {f.cuando[lang]}</p>
-                    {f.detalle && <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{f.detalle[lang]}</p>}
+                    {f.detalle && <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{sustituirCifras(f.detalle[lang], stats, lang)}</p>}
                   </li>
                 ))}
                 <li className="rounded-m bg-surface px-5 py-4 text-sm">

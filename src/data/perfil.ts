@@ -101,7 +101,7 @@ export type PerfilVisita = 'datos' | 'producto' | 'juegos';
 
 export type Proyecto = {
   id: string; nombre: string; url?: string; etiqueta: T; periodo: string;
-  problema: T; solucion: T; resultado: T; stack: string[]; img?: string; imgMovil?: string; anchoMovil?: boolean; demo?: string; repo?: string; perfiles?: PerfilVisita[]; sociales?: { red: string; url: string }[];
+  problema: T; solucion: T; resultado: T; stack: string[]; img?: string; imgMovil?: string; anchoMovil?: boolean; demo?: string; repo?: string; permisos?: string; perfiles?: PerfilVisita[]; sociales?: { red: string; url: string }[];
 };
 
 export const proyectos: Proyecto[] = [
@@ -139,10 +139,10 @@ export const proyectos: Proyecto[] = [
       en: '640+ portals created in the Three Kings campaign and 470+ children talking live with their characters. Pricing is simple: the first two characters are free and the third is a one-off €3.99 pass, paid via Stripe; this Christmas it also launched the Tooth Mouse annual pass. Privacy by design: no sign-up, first name only. I run the marketing myself, end to end: content made to be shared, nine features across eight family-leisure outlets and listings, a community on TikTok (782 followers) and Instagram (11,600 views in 30 days) and very little paid-media spend. Even ChatGPT has started bringing families in: its first portal arrived right in the middle of Christmas.',
     },
     stack: ['Next.js', 'Stripe', 'Railway'],
-    img: IMG_LINEA, imgMovil: IMG_LINEA, anchoMovil: true, demo: 'https://www.lineamagica.es/embed/voz', perfiles: ['producto'], sociales: [{ red: 'Instagram', url: 'https://www.instagram.com/lineamagica.es' }, { red: 'TikTok', url: 'https://www.tiktok.com/@lnea.mgica' }],
+    img: IMG_LINEA, imgMovil: IMG_LINEA, anchoMovil: true, demo: 'https://www.lineamagica.es/embed/voz', permisos: 'autoplay; fullscreen; gamepad; microphone', perfiles: ['producto'], sociales: [{ red: 'Instagram', url: 'https://www.instagram.com/lineamagica.es' }, { red: 'TikTok', url: 'https://www.tiktok.com/@lnea.mgica' }],
   },
   {
-    id: 'barberia', nombre: 'Estilista IA para barberías', url: 'https://barberia-seubast.vercel.app', demo: 'https://barberia-seubast.vercel.app', perfiles: ['producto'], img: IMG_BARBERIA, periodo: '2026',
+    id: 'barberia', nombre: 'Estilista IA para barberías', url: 'https://barberia-seubast.vercel.app', demo: 'https://barberia-seubast.vercel.app', permisos: 'autoplay; fullscreen; gamepad; camera', perfiles: ['producto'], img: IMG_BARBERIA, periodo: '2026',
     etiqueta: { es: 'Demo B2B en producción', en: 'Live B2B demo' },
     problema: {
       es: 'Quien quiere un cambio de look no sabe qué pedir ni cómo le va a quedar, y la barbería pierde esa reserva.',
@@ -161,7 +161,7 @@ export const proyectos: Proyecto[] = [
 ];
 
 /** Laboratorio. */
-export const laboratorio: { nombre: T; desc: T; url?: string; nota?: T; tipo: 'app' | 'juego'; imagen?: string; demo?: string; repo?: string; perfiles?: PerfilVisita[] }[] = [
+export const laboratorio: { nombre: T; desc: T; url?: string; nota?: T; tipo: 'app' | 'juego'; imagen?: string; demo?: string; repo?: string; permisos?: string; perfiles?: PerfilVisita[] }[] = [
   { nombre: { es: "Silvestre's Restaurants", en: "Silvestre's Restaurants" }, desc: { es: 'Gestión de restaurantes con IA: albaranes y escandallos.', en: 'AI restaurant management: delivery notes and recipe costing.' }, url: 'https://restaurantes-silvestre.up.railway.app', demo: 'https://restaurantes-silvestre.up.railway.app', tipo: 'app', perfiles: ['producto'], imagen: IMG_REST },
   { nombre: { es: 'Gestión Familiar (¡Hecho!)', en: 'Family Management (¡Hecho!)' }, desc: { es: 'Menús semanales, tareas y agenda para organizar la casa en familia.', en: 'Weekly menus, tasks and a shared calendar to run the home as a family.' }, nota: { es: 'Sin acceso público: es la app real de mi familia', en: "No public access: it's my family's real app" } , tipo: 'app' , perfiles: ['producto'], imagen: IMG_HECHO },
   { nombre: { es: 'Scroll Challenge', en: 'Scroll Challenge' }, desc: { es: 'Juego de precisión con scroll: hasta 20 jugadores en un solo móvil.', en: 'Scroll-precision game: up to 20 players on a single phone.' }, url: 'https://play.google.com/store/apps/details?id=com.scrollchallenge.game', repo: 'https://github.com/DiegoCalleB/Scroll-Challenge', nota: { es: 'En Google Play', en: 'On Google Play' } , tipo: 'juego' , perfiles: ['juegos'], imagen: IMG_SCROLL },

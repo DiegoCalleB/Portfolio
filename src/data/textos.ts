@@ -4,11 +4,10 @@ export const textos = {
   es: {
     nav: { promocar: 'Profesional', proyectos: 'Proyectos', trayectoria: 'Trayectoria', formacion: 'Formación', contacto: 'Contacto' },
     tema: { light: 'Claro', dark: 'Oscuro', system: 'Sistema' },
-    sonido: { si: '♪ Sí', no: '♪ No', titulo: 'Sonido al descargar el CV' },
     preguntar: 'Pregunta a Diego 24/7',
+    saltar: 'Saltar al contenido',
     demo: { probar: 'Probar aquí', cerrar: 'Cerrar la demo', abrir: 'Abrir en su sitio', grande: 'Pantalla completa' },
     selector: { titulo: 'Ir a', promocar: 'Profesional', apps: 'Mis apps', juegos: 'Mis juegos', todo: 'Todo' },
-    onda: 'Toca la onda o pasa el puntero por ella',
     guia: {
       hola: '¡Hola! Soy Diego 24/7. Pregúntame lo que quieras: lo sé todo de mí 😄', sub: 'Agente de IA de Diego', abrir: 'Abrir el chat con Diego 24/7', cerrar: 'Cerrar el chat',
       frases: {
@@ -42,11 +41,10 @@ export const textos = {
   en: {
     nav: { promocar: 'Professional', proyectos: 'Projects', trayectoria: 'Career', formacion: 'Education', contacto: 'Contact' },
     tema: { light: 'Light', dark: 'Dark', system: 'System' },
-    sonido: { si: '♪ On', no: '♪ Off', titulo: 'Sound when downloading the CV' },
     preguntar: 'Ask Diego 24/7',
+    saltar: 'Skip to content',
     demo: { probar: 'Try it here', cerrar: 'Close the demo', abrir: 'Open on its site', grande: 'Full screen' },
     selector: { titulo: 'Go to', promocar: 'Professional', apps: 'My apps', juegos: 'My games', todo: 'All' },
-    onda: 'Tap the wave, or hover over it',
     guia: {
       hola: "Hi! I'm Diego 24/7. Ask me anything: I know everything about myself 😄", sub: "Diego's AI agent", abrir: 'Open the chat with Diego 24/7', cerrar: 'Close the chat',
       frases: {

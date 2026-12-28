@@ -46,6 +46,8 @@ html { scroll-behavior: smooth; }
 body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--acc-soft); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 6px; }
+.saltar-contenido { position: absolute; left: -9999px; top: 0; z-index: 60; border-radius: 999px; background: var(--acc-ink); color: var(--surface); padding: .6rem 1.1rem; font-weight: 600; font-size: .9rem; }
+.saltar-contenido:focus-visible { left: 12px; top: 12px; }
 .tnum { font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: reduce) {

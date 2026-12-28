@@ -21,7 +21,7 @@ export const textos = {
       },
     },
 
-    escribeme: 'Escríbeme',
+
     eco: {
       saludo: '¡Hola! Soy Eco, el murciélago de BandManager. Pregúntame lo que quieras sobre Diego: proyectos, experiencia, formación…',
       placeholder: 'Pregúntale a Eco sobre Diego',
@@ -60,7 +60,7 @@ export const textos = {
       },
     },
 
-    escribeme: 'Get in touch',
+
     eco: {
       saludo: "Hi! I'm Eco, BandManager's bat. Ask me anything about Diego: projects, experience, education…",
       placeholder: 'Ask Eco about Diego',

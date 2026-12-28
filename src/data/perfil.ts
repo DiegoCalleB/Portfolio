@@ -11,7 +11,6 @@ type T = Record<Lang, string>;
 
 export const contacto = {
   nombre: 'Diego de la Calle Berzal',
-  email: 'diego.delacalleb@gmail.com',
   linkedin: 'https://www.linkedin.com/in/diego-de-la-calle-berzal/',
   ciudad: { es: 'Madrid, España', en: 'Madrid, Spain' } as T,
 };
@@ -228,7 +227,7 @@ export function fichaParaEco(): string {
   const lineas = [
     `Nombre: ${contacto.nombre}. Ciudad: ${contacto.ciudad[l]}. Cargo: ${hero.cargo[l]}.`,
     `Resumen: ${hero.titular[l]} ${hero.bajada[l]}`,
-    `Contacto público: email ${contacto.email}, LinkedIn ${contacto.linkedin}.`,
+    `Contacto público: LinkedIn ${contacto.linkedin}.`,
     `Responsabilidad en promoCAR: ${responsabilidad.titulo[l]}. ${responsabilidad.intro[l]} Módulos: ${responsabilidad.modulos.join(', ')}. ${responsabilidad.puntos.map((p) => p[l]).join('; ')}.`,
     'Casos destacados en promoCAR:',
     ...casosPromocar.map((c) => `- ${c.titulo[l]}: ${c.problema[l]} ${c.solucion[l]} ${c.resultado[l]}`),

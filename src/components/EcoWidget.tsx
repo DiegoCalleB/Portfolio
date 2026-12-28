@@ -11,7 +11,7 @@ const SOMBRA = 'shadow-[0_10px_30px_-10px_rgba(16,18,22,.35)]';
  * El chat de Eco como widget clásico: botón flotante abajo a la derecha que abre un panel.
  * Con el panel cerrado, Eco comenta cada sección al pasar y la conversación se conserva.
  */
-export function EcoWidget({ abierto, setAbierto, seccion, t, lang }: { abierto: boolean; setAbierto: (a: boolean) => void; seccion: string; t: Textos; lang: Lang }) {
+export function EcoWidget({ abierto, setAbierto, seccion, t, lang, oculto }: { abierto: boolean; setAbierto: (a: boolean) => void; seccion: string; t: Textos; lang: Lang; oculto?: boolean }) {
   const [dicho, setDicho] = useState<string | null>(null);
   const [visto, setVisto] = useState(false);
   const [poseChat, setPoseChat] = useState<Pose>('pillo');
@@ -36,7 +36,7 @@ export function EcoWidget({ abierto, setAbierto, seccion, t, lang }: { abierto: 
     <>
       <div
         role="dialog" aria-label="Eco" inert={!abierto}
-        className={`fixed bottom-[5.25rem] right-3 z-40 flex h-[min(34rem,calc(100dvh-7.5rem))] w-[min(24rem,calc(100vw-1.5rem))] origin-bottom-right flex-col rounded-l bg-surface transition-all duration-300 sm:bottom-28 sm:right-5 ${SOMBRA} ${abierto ? 'scale-100 opacity-100' : 'pointer-events-none scale-90 opacity-0'}`}
+        className={`fixed bottom-[5.25rem] right-3 z-40 flex h-[min(34rem,calc(100dvh-7.5rem))] w-[min(24rem,calc(100vw-1.5rem))] origin-bottom-right flex-col rounded-l bg-surface transition-all duration-300 sm:bottom-28 sm:right-5 ${SOMBRA} ${oculto ? 'pointer-events-none opacity-0' : abierto ? 'scale-100 opacity-100' : 'pointer-events-none scale-90 opacity-0'}`}
       >
         <div className="flex items-center gap-3 px-4 pb-2 pt-4 sm:px-5">
           <EcoPose pose={poseChat} className="size-11" />
@@ -49,7 +49,7 @@ export function EcoWidget({ abierto, setAbierto, seccion, t, lang }: { abierto: 
         <EcoChat t={t.eco} lang={lang} onPose={setPoseChat} />
       </div>
 
-      <div className="fixed bottom-3 right-3 z-40 sm:bottom-5 sm:right-5">
+      <div className={`fixed bottom-3 right-3 z-40 transition-opacity duration-300 sm:bottom-5 sm:right-5 ${oculto ? 'pointer-events-none opacity-0' : ''}`}>
         <p aria-hidden className={`absolute bottom-2 right-full mr-3 w-max max-w-[min(15rem,60vw)] rounded-m bg-surface px-3.5 py-2 text-sm leading-snug text-ink transition-all duration-300 max-sm:bottom-full max-sm:right-0 max-sm:mb-3 max-sm:mr-0 max-sm:translate-x-0 ${SOMBRA} ${seccion !== 'inicio' ? 'max-sm:hidden' : ''} ${dicho && !abierto ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-2 opacity-0'}`}>{dicho}</p>
         <button
           type="button" onClick={() => setAbierto(!abierto)} aria-expanded={abierto} aria-label={abierto ? t.guia.cerrar : t.guia.abrir}

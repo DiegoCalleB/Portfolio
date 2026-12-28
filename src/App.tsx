@@ -44,7 +44,7 @@ function Cabecera({ t, lang, setLang, tema, setTema, activa }: { t: Textos; lang
       <Contenedor className="flex items-center gap-2 sm:gap-3">
         <a href="#inicio" className="mr-auto text-[15px] font-semibold tracking-tight">Diego de la Calle</a>
         <nav className="hidden gap-1 md:flex">
-          {(['promocar', 'proyectos', 'trayectoria', 'formacion', 'contacto'] as const).map((k) => (
+          {(['proyectos', 'trayectoria', 'formacion', 'promocar', 'contacto'] as const).map((k) => (
             <a key={k} href={`#${k}`} className={`rounded-pill px-3 py-1.5 text-sm transition-colors ${activa === k ? 'bg-acc-soft text-acc-ink' : 'text-ink-2 hover:bg-sunken hover:text-ink'}`}>{t.nav[k]}</a>
           ))}
         </nav>
@@ -163,9 +163,9 @@ export default function App() {
               </div>
               <nav aria-label={t.selector.titulo} className="entra mt-6 flex flex-wrap items-center gap-2 [animation-delay:320ms]">
                 <span className="text-sm text-ink-3">{t.selector.titulo}:</span>
-                <a href="#promocar" className="rounded-pill bg-sunken px-3.5 py-1.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-acc-soft hover:text-acc-ink">{t.selector.promocar}</a>
                 <button type="button" onClick={() => irAProyectos('app')} className="rounded-pill bg-sunken px-3.5 py-1.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-acc-soft hover:text-acc-ink">{t.selector.apps}</button>
                 <button type="button" onClick={() => irAProyectos('juego')} className="rounded-pill bg-sunken px-3.5 py-1.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-acc-soft hover:text-acc-ink">{t.selector.juegos}</button>
+                <a href="#promocar" className="rounded-pill bg-sunken px-3.5 py-1.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-acc-soft hover:text-acc-ink">{t.selector.promocar}</a>
               </nav>
             </div>
           </Contenedor>
@@ -173,64 +173,6 @@ export default function App() {
           <Contenedor className="mt-8"><Contadores lang={lang} /></Contenedor>
           <Cinta />
         </section>
-
-        <Seccion id="promocar" modulo="trayectoria" titulo={t.promocar.titulo} sub={t.promocar.sub}>
-          <Revelar className="mb-4">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="flex h-14 items-center rounded-m bg-white px-4 shadow-sm">
-                <img src={PROMOCAR_LOGO} alt="promoCAR" loading="lazy" className="h-9 w-auto" />
-              </span>
-              <span className="flex h-14 items-center rounded-m bg-white px-4 shadow-sm">
-                <img src={KANTAR_LOGO} alt="Kantar" loading="lazy" className="h-7 w-auto" />
-              </span>
-            </div>
-          </Revelar>
-          <Revelar className="mb-4">
-            <div className={`grid gap-6 rounded-l bg-surface p-5 sm:p-7 lg:grid-cols-[1.1fr_1fr] lg:gap-10`}>
-              <div>
-                <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{responsabilidad.titulo[lang]}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{responsabilidad.intro[lang]}</p>
-                <p className="mt-5 text-sm font-semibold text-acc-ink">{t.promocar.modulos}</p>
-                <ul className="mt-2 flex flex-wrap gap-2">
-                  {responsabilidad.modulos.map((m, k) => (
-                    <li key={m} className="flex items-center gap-2 rounded-pill bg-sunken px-3.5 py-1.5 text-sm font-semibold">
-                      <span aria-hidden className="h-4 w-1.5 rounded-pill" style={{ background: `var(--mod-${k + 1})` }} />{m}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="grid content-center gap-5 sm:grid-cols-2">
-                {responsabilidad.grupos.map((g) => (
-                  <div key={g.titulo.es}>
-                    <h4 className="text-sm font-semibold uppercase tracking-wide text-acc-ink">{g.titulo[lang]}</h4>
-                    <p className="mt-1.5 text-[15px] leading-relaxed text-ink-2">{g.texto[lang]}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Revelar>
-
-          <div className="grid gap-4 lg:grid-cols-3">
-            {casosPromocar.map((c, i) => (
-              <Revelar key={c.titulo.es} retraso={i * 100} className="h-full">
-                <article className="flex h-full flex-col rounded-l bg-surface p-5 transition-transform duration-300 hover:-translate-y-1 sm:p-6">
-                  <h3 className="text-lg font-semibold tracking-tight">{c.titulo[lang]}</h3>
-                  <dl className="mt-4 flex flex-1 flex-col gap-3 text-[15px] leading-relaxed">
-                    {([['problema', c.problema], ['solucion', c.solucion], ['resultado', c.resultado]] as const).map(([k, v]) => (
-                      <div key={k}>
-                        <dt className="text-sm font-semibold text-acc-ink">{k === 'solucion' ? t.promocar.solucion : t.proyectos[k]}</dt>
-                        <dd className="mt-0.5 text-ink-2">{sustituirCifras(v[lang], stats, lang)}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Stack">
-                    {c.stack.map((x) => <li key={x} className="rounded-pill bg-sunken px-2.5 py-1 text-xs text-ink-2">{x}</li>)}
-                  </ul>
-                </article>
-              </Revelar>
-            ))}
-          </div>
-        </Seccion>
 
         <Seccion id="proyectos" modulo="proyectos" titulo={t.proyectos.titulo} sub={t.proyectos.sub}>
           <div className="flex flex-col gap-6">
@@ -391,6 +333,64 @@ export default function App() {
               </div>
             </div>
           </Revelar>
+        </Seccion>
+
+        <Seccion id="promocar" modulo="trayectoria" titulo={t.promocar.titulo} sub={t.promocar.sub}>
+          <Revelar className="mb-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="flex h-14 items-center rounded-m bg-white px-4 shadow-sm">
+                <img src={PROMOCAR_LOGO} alt="promoCAR" loading="lazy" className="h-9 w-auto" />
+              </span>
+              <span className="flex h-14 items-center rounded-m bg-white px-4 shadow-sm">
+                <img src={KANTAR_LOGO} alt="Kantar" loading="lazy" className="h-7 w-auto" />
+              </span>
+            </div>
+          </Revelar>
+          <Revelar className="mb-4">
+            <div className={`grid gap-6 rounded-l bg-surface p-5 sm:p-7 lg:grid-cols-[1.1fr_1fr] lg:gap-10`}>
+              <div>
+                <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{responsabilidad.titulo[lang]}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{responsabilidad.intro[lang]}</p>
+                <p className="mt-5 text-sm font-semibold text-acc-ink">{t.promocar.modulos}</p>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {responsabilidad.modulos.map((m, k) => (
+                    <li key={m} className="flex items-center gap-2 rounded-pill bg-sunken px-3.5 py-1.5 text-sm font-semibold">
+                      <span aria-hidden className="h-4 w-1.5 rounded-pill" style={{ background: `var(--mod-${k + 1})` }} />{m}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="grid content-center gap-5 sm:grid-cols-2">
+                {responsabilidad.grupos.map((g) => (
+                  <div key={g.titulo.es}>
+                    <h4 className="text-sm font-semibold uppercase tracking-wide text-acc-ink">{g.titulo[lang]}</h4>
+                    <p className="mt-1.5 text-[15px] leading-relaxed text-ink-2">{g.texto[lang]}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Revelar>
+
+          <div className="grid gap-4 lg:grid-cols-3">
+            {casosPromocar.map((c, i) => (
+              <Revelar key={c.titulo.es} retraso={i * 100} className="h-full">
+                <article className="flex h-full flex-col rounded-l bg-surface p-5 transition-transform duration-300 hover:-translate-y-1 sm:p-6">
+                  <h3 className="text-lg font-semibold tracking-tight">{c.titulo[lang]}</h3>
+                  <dl className="mt-4 flex flex-1 flex-col gap-3 text-[15px] leading-relaxed">
+                    {([['problema', c.problema], ['solucion', c.solucion], ['resultado', c.resultado]] as const).map(([k, v]) => (
+                      <div key={k}>
+                        <dt className="text-sm font-semibold text-acc-ink">{k === 'solucion' ? t.promocar.solucion : t.proyectos[k]}</dt>
+                        <dd className="mt-0.5 text-ink-2">{sustituirCifras(v[lang], stats, lang)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Stack">
+                    {c.stack.map((x) => <li key={x} className="rounded-pill bg-sunken px-2.5 py-1 text-xs text-ink-2">{x}</li>)}
+                  </ul>
+                </article>
+              </Revelar>
+            ))}
+          </div>
         </Seccion>
 
         <Seccion id="contacto" titulo={t.contacto.titulo} sub={t.contacto.sub}>

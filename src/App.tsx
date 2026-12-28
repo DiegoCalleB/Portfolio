@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { FOTO_DIEGO } from './data/fotoDiego';
 import { casosPromocar, competencias, contacto, formacion, hero, laboratorio, proyectos, responsabilidad, sobreMi, ticker, trayectoria, type Lang } from './data/perfil';
 import { textos, type Textos } from './data/textos';
 import { Contadores } from './components/Contadores';
@@ -143,6 +144,7 @@ export default function App() {
         <section id="inicio" className="pb-6 pt-4 sm:pt-10">
           <Contenedor className="grid max-w-3xl grid-cols-1 items-center gap-2">
             <div>
+              <img src={FOTO_DIEGO} alt="Diego de la Calle Berzal" className="entra mb-5 size-24 rounded-full border border-line object-cover sm:size-28" />
               <p className="entra text-sm font-medium text-acc-ink">{hero.cargo[lang]}</p>
               <h1 className="entra mt-3 text-[2rem] font-semibold leading-[1.06] tracking-tight [animation-delay:80ms] [overflow-wrap:anywhere] min-[400px]:text-4xl sm:text-5xl lg:text-6xl">
                 {antes}<span className="text-acc">{hero.destacado[lang]}</span>{despues}

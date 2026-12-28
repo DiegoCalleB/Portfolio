@@ -100,24 +100,21 @@ function DemoVivo({ id, url, titulo, t, demoAbierta, setDemoAbierta }: { id: str
   return (
     <div className="mt-4">
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" onClick={() => setDemoAbierta(abierto ? null : id)} aria-expanded={abierto} className="rounded-pill bg-acc-ink px-4 py-2 text-sm font-semibold text-surface">
+        <button type="button" onClick={() => { if (abierto) setGrande(false); setDemoAbierta(abierto ? null : id); }} aria-expanded={abierto} className="rounded-pill bg-acc-ink px-4 py-2 text-sm font-semibold text-surface">
           {abierto ? t.demo.cerrar : `▶ ${t.demo.probar}`}
         </button>
         {abierto && <button type="button" onClick={() => setGrande(true)} className="rounded-pill bg-sunken px-4 py-2 text-sm font-semibold text-ink-2 hover:text-acc-ink">⛶ {t.demo.grande}</button>}
         {abierto && <a href={url} target="_blank" rel="noopener" className="rounded-pill bg-sunken px-4 py-2 text-sm font-semibold text-ink-2 hover:text-acc-ink">{t.demo.abrir} ↗</a>}
       </div>
-      {abierto && !grande && (
-        <div className="relative left-1/2 mt-3 flex h-[86svh] min-h-[560px] w-[100vw] max-w-[100vw] -translate-x-1/2 overflow-hidden border-y border-line bg-sunken sm:rounded-m sm:border-x lg:left-0 lg:w-full lg:translate-x-0">
-          {marco}
-        </div>
-      )}
-      {abierto && grande && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-black/90 p-3 sm:p-5" role="dialog" aria-modal="true" aria-label={titulo}>
-          <div className="mb-2 flex items-center justify-between gap-3">
-            <p className="truncate text-sm font-semibold text-white">{titulo}</p>
-            <button type="button" onClick={() => setGrande(false)} className="rounded-pill bg-white px-4 py-2 text-sm font-semibold text-black">✕ {t.demo.cerrar}</button>
-          </div>
-          <div className="flex min-h-0 flex-1 overflow-hidden rounded-m bg-sunken">
+      {abierto && (
+        <div className={grande ? 'fixed inset-0 z-50 flex flex-col bg-black/90 p-3 sm:p-5' : 'relative left-1/2 mt-3 flex h-[86svh] min-h-[560px] w-[100vw] max-w-[100vw] -translate-x-1/2 flex-col overflow-hidden border-y border-line bg-sunken sm:rounded-m sm:border-x lg:left-0 lg:w-full lg:translate-x-0'} role={grande ? 'dialog' : undefined} aria-modal={grande || undefined} aria-label={grande ? titulo : undefined}>
+          {grande && (
+            <div className="mb-2 flex items-center justify-between gap-3">
+              <p className="truncate text-sm font-semibold text-white">{titulo}</p>
+              <button type="button" onClick={() => setGrande(false)} className="rounded-pill bg-white px-4 py-2 text-sm font-semibold text-black">✕ {t.demo.cerrar}</button>
+            </div>
+          )}
+          <div key="marco" className="flex min-h-0 flex-1 overflow-hidden bg-sunken sm:rounded-m">
             {marco}
           </div>
         </div>

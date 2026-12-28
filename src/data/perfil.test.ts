@@ -171,6 +171,12 @@ describe('las dos apps rescatadas: ESPEJO y MyAIronCoach', () => {
 });
 
 describe('cada producto con su logo y su marca (norma de Diego)', () => {
+  it('solo BandManager lleva el logo animado en vídeo, y apunta a su webm', () => {
+    for (const p of proyectos) {
+      if (p.id === 'bandmanager') expect(p.logoVideo).toBe('/bandmanager-login-animation.webm');
+      else expect(p.logoVideo, p.id).toBeUndefined();
+    }
+  });
   it('los tres proyectos principales llevan logo', () => {
     for (const p of proyectos) expect(p.logo, p.id).toBeTruthy();
   });

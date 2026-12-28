@@ -4,6 +4,7 @@
  */
 import { IMG_CUEVA, IMG_DRAWRACE, IMG_HECHO, IMG_REST, IMG_SCROLL } from './imagenes';
 import { IMG_LINEA } from './imagenLinea';
+import { LOGO_BANDMANAGER, LOGO_LINEA, ICONO_BARBERIA, ICONO_SIXSEVEN, ICONO_ESPEJO, ICONO_COACH, ICONO_MUEBLES, ICONO_PERO } from './logos';
 import { IMG_BARBERIA } from './imagenBarberia';
 
 export type Lang = 'es' | 'en';
@@ -101,12 +102,12 @@ export type PerfilVisita = 'datos' | 'producto' | 'juegos';
 
 export type Proyecto = {
   id: string; nombre: string; url?: string; etiqueta: T; periodo: string;
-  problema: T; solucion: T; resultado: T; stack: string[]; img?: string; imgMovil?: string; anchoMovil?: boolean; demo?: string; repo?: string; permisos?: string; perfiles?: PerfilVisita[]; sociales?: { red: string; url: string }[];
+  problema: T; solucion: T; resultado: T; stack: string[]; img?: string; imgMovil?: string; anchoMovil?: boolean; demo?: string; repo?: string; permisos?: string; logo?: string; perfiles?: PerfilVisita[]; sociales?: { red: string; url: string }[];
 };
 
 export const proyectos: Proyecto[] = [
   {
-    id: 'bandmanager', perfiles: ['producto', 'datos'], nombre: 'BandManager.io', url: 'https://bandmanager.io', demo: 'https://bandmanager.io/demo', periodo: '2026',
+    id: 'bandmanager', perfiles: ['producto', 'datos'], nombre: 'BandManager.io', logo: LOGO_BANDMANAGER, url: 'https://bandmanager.io', demo: 'https://bandmanager.io/demo', periodo: '2026',
     etiqueta: { es: 'Proyecto final del Máster de Desarrollo con IA', en: "Final project, Master's in AI Development" },
     problema: {
       es: 'Una banda se mueve entre hojas de cálculo, mensajes sueltos y correos que nadie contesta: buscar salas, preparar el dossier, cerrar fechas, cobrar y promocionar cada concierto acaba repartido en diez sitios distintos.',
@@ -124,7 +125,7 @@ export const proyectos: Proyecto[] = [
     img: '/img/bandmanager.webp', imgMovil: '/img/bandmanager-movil.webp',
   },
   {
-    id: 'lineamagica', nombre: 'Línea Mágica', url: 'https://www.lineamagica.es', repo: 'https://github.com/DiegoCalleB/Juicio-navide-o', periodo: '2026',
+    id: 'lineamagica', nombre: 'Línea Mágica', logo: LOGO_LINEA, url: 'https://www.lineamagica.es', repo: 'https://github.com/DiegoCalleB/Juicio-navide-o', periodo: '2026',
     etiqueta: { es: 'Producto publicado · España y Latinoamérica', en: 'Live product · Spain and Latin America' },
     problema: {
       es: 'La magia de la Navidad dura poco y las cartas no contestan.',
@@ -142,7 +143,7 @@ export const proyectos: Proyecto[] = [
     img: IMG_LINEA, imgMovil: IMG_LINEA, anchoMovil: true, demo: 'https://www.lineamagica.es/embed/voz', permisos: 'autoplay; fullscreen; gamepad; microphone', perfiles: ['producto'], sociales: [{ red: 'Instagram', url: 'https://www.instagram.com/lineamagica.es' }, { red: 'TikTok', url: 'https://www.tiktok.com/@lnea.mgica' }],
   },
   {
-    id: 'barberia', nombre: 'Estilista IA para barberías', url: 'https://barberia-seubast.vercel.app', demo: 'https://barberia-seubast.vercel.app', permisos: 'autoplay; fullscreen; gamepad; camera', perfiles: ['producto'], img: IMG_BARBERIA, periodo: '2026',
+    id: 'barberia', nombre: 'Estilista IA para barberías', logo: ICONO_BARBERIA, url: 'https://barberia-seubast.vercel.app', demo: 'https://barberia-seubast.vercel.app', permisos: 'autoplay; fullscreen; gamepad; camera', perfiles: ['producto'], img: IMG_BARBERIA, periodo: '2026',
     etiqueta: { es: 'Demo B2B en producción', en: 'Live B2B demo' },
     problema: {
       es: 'Quien quiere un cambio de look no sabe qué pedir ni cómo le va a quedar, y la barbería pierde esa reserva.',
@@ -163,15 +164,15 @@ export const proyectos: Proyecto[] = [
 /** Laboratorio. */
 export const laboratorio: { nombre: T; desc: T; url?: string; nota?: T; tipo: 'app' | 'juego'; imagen?: string; demo?: string; repo?: string; permisos?: string; perfiles?: PerfilVisita[] }[] = [
   { nombre: { es: "Silvestre's Restaurants", en: "Silvestre's Restaurants" }, desc: { es: 'Gestión de restaurantes con IA: albaranes y escandallos.', en: 'AI restaurant management: delivery notes and recipe costing.' }, url: 'https://restaurantes-silvestre.up.railway.app', demo: 'https://restaurantes-silvestre.up.railway.app', tipo: 'app', perfiles: ['producto'], imagen: IMG_REST },
-  { nombre: { es: 'ESPEJO', en: 'ESPEJO' }, desc: { es: 'Mi proyecto fin de máster de desarrollo con IA: un armario digital que analiza cada prenda con visión artificial (tipo, color, tejido, temporada) y monta looks con lo que ya tienes en casa.', en: 'My final project for the AI development master’s: a digital wardrobe that analyses each garment with computer vision (type, colour, fabric, season) and builds outfits from what you already own.' }, nota: { es: 'Sin despliegue público', en: 'No public deployment' }, tipo: 'app', repo: 'https://github.com/DiegoCalleB/Armario_virtual', perfiles: ['producto'] },
-  { nombre: { es: 'MyAIronCoach', en: 'MyAIronCoach' }, desc: { es: 'Fotografías tu tabla de entrenamiento en papel y la IA la convierte en un plan guiado con temporizador, ejercicio a ejercicio.', en: 'You photograph your paper workout sheet and AI turns it into a guided plan with a timer, exercise by exercise.' }, nota: { es: 'Sin despliegue público', en: 'No public deployment' }, tipo: 'app', repo: 'https://github.com/DiegoCalleB/MyAIronCoach', perfiles: ['producto'] },
+  { nombre: { es: 'ESPEJO', en: 'ESPEJO' }, imagen: ICONO_ESPEJO, desc: { es: 'Mi proyecto fin de máster de desarrollo con IA: un armario digital que analiza cada prenda con visión artificial (tipo, color, tejido, temporada) y monta looks con lo que ya tienes en casa.', en: 'My final project for the AI development master’s: a digital wardrobe that analyses each garment with computer vision (type, colour, fabric, season) and builds outfits from what you already own.' }, nota: { es: 'Sin despliegue público', en: 'No public deployment' }, tipo: 'app', repo: 'https://github.com/DiegoCalleB/Armario_virtual', perfiles: ['producto'] },
+  { nombre: { es: 'MyAIronCoach', en: 'MyAIronCoach' }, imagen: ICONO_COACH, desc: { es: 'Fotografías tu tabla de entrenamiento en papel y la IA la convierte en un plan guiado con temporizador, ejercicio a ejercicio.', en: 'You photograph your paper workout sheet and AI turns it into a guided plan with a timer, exercise by exercise.' }, nota: { es: 'Sin despliegue público', en: 'No public deployment' }, tipo: 'app', repo: 'https://github.com/DiegoCalleB/MyAIronCoach', perfiles: ['producto'] },
   { nombre: { es: 'Gestión Familiar (¡Hecho!)', en: 'Family Management (¡Hecho!)' }, desc: { es: 'Menús semanales, tareas y agenda para organizar la casa en familia.', en: 'Weekly menus, tasks and a shared calendar to run the home as a family.' }, nota: { es: 'Sin acceso público: es la app real de mi familia', en: "No public access: it's my family's real app" } , tipo: 'app' , perfiles: ['producto'], imagen: IMG_HECHO },
   { nombre: { es: 'Scroll Challenge', en: 'Scroll Challenge' }, desc: { es: 'Juego de precisión con scroll: hasta 20 jugadores en un solo móvil.', en: 'Scroll-precision game: up to 20 players on a single phone.' }, url: 'https://play.google.com/store/apps/details?id=com.scrollchallenge.game', repo: 'https://github.com/DiegoCalleB/Scroll-Challenge', nota: { es: 'En Google Play', en: 'On Google Play' } , tipo: 'juego' , perfiles: ['juegos'], imagen: IMG_SCROLL },
-  { nombre: { es: 'Six Seven', en: 'Six Seven' }, desc: { es: 'Juego competitivo de reflejos con muerte súbita por 2 puntos de ventaja y modo multijugador arcade.', en: 'Competitive reflex game with sudden death at a 2-point lead and an arcade multiplayer mode.' }, url: 'https://untitled-835493640922.europe-west1.run.app', demo: 'https://untitled-835493640922.europe-west1.run.app', repo: 'https://github.com/DiegoCalleB/SixSeven', nota: { es: 'Jugable en la web · Rumbo a Google Play', en: 'Playable on the web · On its way to Google Play' }, tipo: 'juego', perfiles: ['juegos'] },
+  { nombre: { es: 'Six Seven', en: 'Six Seven' }, desc: { es: 'Juego competitivo de reflejos con muerte súbita por 2 puntos de ventaja y modo multijugador arcade.', en: 'Competitive reflex game with sudden death at a 2-point lead and an arcade multiplayer mode.' }, url: 'https://untitled-835493640922.europe-west1.run.app', demo: 'https://untitled-835493640922.europe-west1.run.app', repo: 'https://github.com/DiegoCalleB/SixSeven', imagen: ICONO_SIXSEVEN, nota: { es: 'Jugable en la web · Rumbo a Google Play', en: 'Playable on the web · On its way to Google Play' }, tipo: 'juego', perfiles: ['juegos'] },
   { nombre: { es: 'La Cueva', en: 'La Cueva' }, desc: { es: 'Juego de sonido: vuelas a ciegas y te guías solo por el oído.', en: 'A sound game: you fly blind and navigate by ear alone.' }, url: 'https://la-cueva-production.up.railway.app', demo: 'https://la-cueva-production.up.railway.app', nota: { es: 'Jugable en la web', en: 'Playable on the web' } , tipo: 'juego' , perfiles: ['juegos'], imagen: IMG_CUEVA },
-  { nombre: { es: 'Muebles 3D', en: '3D Furniture' }, desc: { es: 'Guía interactiva en 3D para montar muebles paso a paso.', en: 'Interactive 3D guide to assemble furniture step by step.' } , tipo: 'app', perfiles: ['producto'] },
+  { nombre: { es: 'Muebles 3D', en: '3D Furniture' }, imagen: ICONO_MUEBLES, desc: { es: 'Guía interactiva en 3D para montar muebles paso a paso.', en: 'Interactive 3D guide to assemble furniture step by step.' } , tipo: 'app', perfiles: ['producto'] },
   { nombre: { es: 'Draw Race', en: 'Draw Race' }, desc: { es: 'Juego de carreras en el que dibujas la trayectoria y la velocidad de tu coche para competir en circuitos.', en: 'Racing game where you draw your car\'s path and speed to compete on tracks.' }, url: 'https://draw-race.up.railway.app', demo: 'https://draw-race.up.railway.app', repo: 'https://github.com/DiegoCalleB/Sketch-speedway', nota: { es: 'Jugable en la web', en: 'Playable on the web' } , tipo: 'juego' , perfiles: ['juegos'], imagen: IMG_DRAWRACE },
-  { nombre: { es: '¿Pero qué dices?', en: '¿Pero qué dices?' }, desc: { es: 'Juego de sobremesa navideña: grabas tu voz, la inviertes e intentas hablar al revés.', en: 'Christmas party game: you record your voice, reverse it and try to speak backwards.' }, url: 'https://github.com/DiegoCalleB/-Pero-qu-dices-' , tipo: 'juego', perfiles: ['juegos'] },
+  { nombre: { es: '¿Pero qué dices?', en: '¿Pero qué dices?' }, imagen: ICONO_PERO, desc: { es: 'Juego de sobremesa navideña: grabas tu voz, la inviertes e intentas hablar al revés.', en: 'Christmas party game: you record your voice, reverse it and try to speak backwards.' }, url: 'https://github.com/DiegoCalleB/-Pero-qu-dices-' , tipo: 'juego', perfiles: ['juegos'] },
 ];
 
 /** `anos` alimenta la Onda (altura de cada barra = años reales en la etapa). */

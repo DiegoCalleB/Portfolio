@@ -235,8 +235,13 @@ export default function App() {
               <Revelar key={p.id}>
                 <article className={`group grid gap-6 rounded-l bg-surface p-5 sm:p-7 ${p.img ? `lg:grid-cols-2 lg:gap-10 ${i % 2 ? 'lg:[&>figure]:order-first' : ''}` : ''}`}>
                   <div>
-                    <p className="text-sm text-ink-3 tnum">{p.periodo} · {p.etiqueta[lang]}</p>
-                    <h3 className="mt-1 text-2xl font-semibold tracking-tight">{p.nombre}</h3>
+                    <div className="flex items-center gap-3.5">
+                      {p.logo && <img src={p.logo} alt="" aria-hidden className="size-12 shrink-0 rounded-m object-cover" />}
+                      <div>
+                        <p className="text-sm text-ink-3 tnum">{p.periodo} · {p.etiqueta[lang]}</p>
+                        <h3 className="mt-0.5 text-2xl font-semibold tracking-tight">{p.nombre}</h3>
+                      </div>
+                    </div>
                     <dl className={`mt-5 flex flex-col gap-4 text-[15px] leading-relaxed ${p.img ? '' : 'sm:grid sm:grid-cols-3 sm:gap-6'}`}>
                       {([['problema', p.problema], ['solucion', p.solucion], ['resultado', p.resultado]] as const).map(([k, v]) => (
                         <div key={k}>

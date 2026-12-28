@@ -23,8 +23,8 @@ export const hero = {
     en: '18 years automating real business. Now, with AI agents.',
   } as T,
   bajada: {
-    es: 'Lidero Data & AI en promoCAR (Kantar Insights), donde sigo programando, y fuera del trabajo construyo productos con IA de principio a fin.',
-    en: 'I lead Data & AI at promoCAR (Kantar Insights), where I still code, and outside work I build AI products end to end.',
+    es: 'Lidero Data & AI en promoCAR (Kantar Insights), donde sigo programando. Todo lo demás que ves en esta página lo he construido yo solo, con agentes de IA como equipo: diseño, código, textos y publicación.',
+    en: 'I lead Data & AI at promoCAR (Kantar Insights), where I still code. Everything else on this page I built on my own, with AI agents as my team: design, code, copy and shipping.',
   } as T,
   destacado: { es: 'con agentes de IA.', en: 'with AI agents.' } as T,
 };

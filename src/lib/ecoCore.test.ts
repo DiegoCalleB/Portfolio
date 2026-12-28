@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { crearLimitador, instruccionesEco, limpiarConversacion, LIMITES, recortarAFrase, respuestaLocal } from './ecoCore';
+import { hero } from '../data/perfil';
 
 describe('limpiarConversacion', () => {
   it('acepta una conversación válida que termina en pregunta', () => {
@@ -99,5 +100,21 @@ describe('respuestaLocal', () => {
   });
   it('encuentra Línea Mágica por su nombre', () => {
     expect(respuestaLocal([{ role: 'user', text: '¿Qué es Línea Mágica?' }], 'es')).toContain('Línea Mágica');
+  });
+});
+
+describe('el mensaje «yo solo con agentes de IA»', () => {
+  it('la portada lo dice en la bajada', () => {
+    expect(hero.bajada.es).toContain('yo solo');
+    expect(hero.bajada.es).toContain('agentes de IA como equipo');
+    expect(hero.bajada.en).toContain('on my own');
+  });
+  it('Diego 24/7 lo responde cuando le preguntan si lo hizo solo', () => {
+    const r = respuestaLocal([{ role: 'user', text: '¿Lo has hecho todo tú solo?' }], 'es');
+    expect(r).toContain('yo solo');
+    expect(r).toContain('agentes de IA');
+    const rEn = respuestaLocal([{ role: 'user', text: 'Did you build all of this on your own?' }], 'en');
+    expect(rEn).toContain('on my own');
+    expect(rEn).toContain('AI agents as my team');
   });
 });

@@ -76,8 +76,8 @@ function bloques(): Bloque[] {
   const lista: Bloque[] = [
     {
       claves: ['contacto', 'contactar', 'email', 'correo', 'linkedin', 'cv', 'curriculum', 'escribirle', 'contact', 'email', 'reach'],
-      es: `Puedes escribir a Diego a ${contacto.email} o contactarle por LinkedIn (${contacto.linkedin}). Vive en ${contacto.ciudad.es} y su CV se descarga desde esta misma web.`,
-      en: `You can email Diego at ${contacto.email} or reach him on LinkedIn (${contacto.linkedin}). He is based in ${contacto.ciudad.en} and his CV can be downloaded from this site.`,
+      es: `Puedes escribir a Diego a ${contacto.email} o contactarle por LinkedIn (${contacto.linkedin}). Vive en ${contacto.ciudad.es}.`,
+      en: `You can email Diego at ${contacto.email} or reach him on LinkedIn (${contacto.linkedin}). He is based in ${contacto.ciudad.en}.`,
     },
     {
       claves: ['formacion', 'estudios', 'master', 'estudio', 'certificado', 'titulo', 'education', 'degree', 'study'],

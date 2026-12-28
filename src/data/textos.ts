@@ -20,7 +20,7 @@ export const textos = {
         contacto: '¿Hablamos? Yo ya estoy afinado.',
       },
     },
-    cv: 'Descargar CV',
+
     escribeme: 'Escríbeme',
     eco: {
       saludo: '¡Hola! Soy Eco, el murciélago de BandManager. Pregúntame lo que quieras sobre Diego: proyectos, experiencia, formación…',
@@ -59,7 +59,7 @@ export const textos = {
         contacto: "Shall we talk? I'm already tuned.",
       },
     },
-    cv: 'Download CV',
+
     escribeme: 'Get in touch',
     eco: {
       saludo: "Hi! I'm Eco, BandManager's bat. Ask me anything about Diego: projects, experience, education…",

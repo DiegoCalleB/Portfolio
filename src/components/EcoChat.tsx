@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '../data/perfil';
 import type { Textos } from '../data/textos';
 import { respuestaLocal, type Msg } from '../lib/ecoCore';
+import { obtenerStatsMagica, type StatsMagica } from '../lib/cifras';
 import { FOTO_DIEGO } from '../data/fotoDiego';
 
 const Avatar = () => <img src={FOTO_DIEGO} alt="" aria-hidden className="size-9 shrink-0 select-none rounded-full object-cover" />;
@@ -12,6 +13,8 @@ export function EcoChat({ t, lang }: { t: Textos['eco']; lang: Lang }) {
   const [texto, setTexto] = useState('');
   const [cargando, setCargando] = useState(false);
   const [aviso, setAviso] = useState<{ texto: string; tipo: 'limite' | 'error' } | null>(null);
+  const [stats, setStats] = useState<StatsMagica | null>(null);
+  useEffect(() => { let vivo = true; obtenerStatsMagica().then((s) => { if (vivo) setStats(s); }); return () => { vivo = false; }; }, []);
   const lista = useRef<HTMLDivElement>(null);
 
   useEffect(() => { lista.current?.scrollTo({ top: lista.current.scrollHeight, behavior: 'smooth' }); }, [msgs, cargando]);
@@ -22,7 +25,7 @@ export function EcoChat({ t, lang }: { t: Textos['eco']; lang: Lang }) {
     setMsgs(nuevos); setTexto(''); setAviso(null); setCargando(true);
     // Diego 24/7 responde en el propio navegador, con los datos de esta web: sin claves, sin servidor y sin coste.
     await new Promise((r) => setTimeout(r, 400));
-    setMsgs([...nuevos, { role: 'eco', text: respuestaLocal(nuevos, lang) }]);
+    setMsgs([...nuevos, { role: 'eco', text: respuestaLocal(nuevos, lang, stats) }]);
     setCargando(false);
   }
 

@@ -1,5 +1,6 @@
 import { casosPromocar, competencias, contacto, formacion, laboratorio, proyectos, responsabilidad, sobreMi, trayectoria, type Lang } from '../data/perfil.js';
 import { fichaParaEco } from '../data/perfil.js';
+import { sustituirCifras, type StatsMagica } from './cifras.js';
 
 export type Msg = { role: 'user' | 'eco'; text: string };
 
@@ -166,15 +167,15 @@ function bloques(): Bloque[] {
 }
 
 /** Responde a la última pregunta del visitante solo con los datos de la web. */
-export function respuestaLocal(msgs: Msg[], lang: Lang): string {
+export function respuestaLocal(msgs: Msg[], lang: Lang, stats?: StatsMagica | null): string {
   const pregunta = normalizar(msgs.filter((m) => m.role === 'user').pop()?.text ?? '');
   let mejor: Bloque | null = null; let puntos = 0;
   for (const b of bloques()) {
     const n = b.claves.reduce((acc, c) => acc + (coincide(pregunta, c) ? 1 : 0), 0);
     if (n > puntos) { puntos = n; mejor = b; }
   }
-  if (mejor) return lang === 'en' ? mejor.en : mejor.es;
-  return lang === 'en'
+  if (mejor) return sustituirCifras(lang === 'en' ? mejor.en : mejor.es, stats, lang);
+  return sustituirCifras(lang === 'en'
     ? `${resumenDiego.en} Ask me about my projects (${proyectos.map((p) => p.nombre).join(', ')}), my career, education, skills or how to contact me.`
-    : `${resumenDiego.es} Pregúntame por mis proyectos (${proyectos.map((p) => p.nombre).join(', ')}), mi trayectoria, mi formación, mis competencias o cómo contactar conmigo.`;
+    : `${resumenDiego.es} Pregúntame por mis proyectos (${proyectos.map((p) => p.nombre).join(', ')}), mi trayectoria, mi formación, mis competencias o cómo contactar conmigo.`, stats, lang);
 }

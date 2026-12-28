@@ -241,10 +241,19 @@ export default function App() {
                     <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Stack">
                       {p.stack.map((s) => <li key={s} className="rounded-pill bg-sunken px-2.5 py-1 text-xs text-ink-2">{s}</li>)}
                     </ul>
-                    {p.url && (
-                      <a href={p.url} target="_blank" rel="noopener" className="mt-6 inline-flex rounded-pill bg-acc-soft px-4 py-2 text-sm font-semibold text-acc-ink hover:bg-sunken">
-                        {t.proyectos.visitar} {p.url.replace(/^https:\/\/(www\.)?/, '')} ↗
-                      </a>
+                    {(p.url || p.repo) && (
+                      <div className="mt-6 flex flex-wrap gap-2">
+                        {p.url && (
+                          <a href={p.url} target="_blank" rel="noopener" className="inline-flex rounded-pill bg-acc-soft px-4 py-2 text-sm font-semibold text-acc-ink hover:bg-sunken">
+                            {t.proyectos.visitar} {p.url.replace(/^https:\/\/(www\.)?/, '')} ↗
+                          </a>
+                        )}
+                        {p.repo && (
+                          <a href={p.repo} target="_blank" rel="noopener" className="inline-flex rounded-pill bg-sunken px-4 py-2 text-sm font-semibold text-ink-2 transition-colors hover:bg-acc-soft hover:text-acc-ink">
+                            {t.proyectos.repo} ↗
+                          </a>
+                        )}
+                      </div>
                     )}
                     {p.sociales && (
                       <div className="mt-3 flex flex-wrap gap-2">
@@ -295,6 +304,7 @@ export default function App() {
                           {a.imagen ? <img src={a.imagen} alt="" loading="lazy" className="size-11 shrink-0 rounded-m object-cover" /> : <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-m bg-acc-soft text-lg font-bold text-acc-ink">{a.nombre.es.charAt(0)}</span>}
                           <div>{a.url ? <a href={a.url} target="_blank" rel="noopener" className="hover:text-acc-ink">{contenido} ↗</a> : contenido}</div>
                         </div>
+                        {a.repo && <p className="mt-2"><a href={a.repo} target="_blank" rel="noopener" className="rounded-pill bg-surface px-2.5 py-1 text-xs font-semibold text-ink-2 transition-colors hover:bg-acc-soft hover:text-acc-ink">{t.proyectos.repo} ↗</a></p>}
                         {a.demo && <DemoVivo id={a.nombre.es} url={a.demo} titulo={a.nombre[lang]} t={t} demoAbierta={demoAbierta} setDemoAbierta={setDemoAbierta} />}
                       </li>
                     );
@@ -368,7 +378,7 @@ export default function App() {
       <Publico />
       <EcoWidget abierto={chat} setAbierto={setChat} seccion={activa} t={t} lang={lang} oculto={demoAbierta !== null} />
       <footer className="pb-16 sm:pb-20">
-        <Contenedor><p className="text-sm text-ink-3">{t.pie}</p></Contenedor>
+        <Contenedor><p className="text-sm text-ink-3">{t.pie} <a href="https://github.com/DiegoCalleB/Portfolio" target="_blank" rel="noopener" className="font-semibold text-ink-2 hover:text-acc-ink">{t.proyectos.repo} ↗</a></p></Contenedor>
       </footer>
     </>
   );

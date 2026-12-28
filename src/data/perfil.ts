@@ -101,7 +101,7 @@ export type PerfilVisita = 'datos' | 'producto' | 'juegos';
 
 export type Proyecto = {
   id: string; nombre: string; url?: string; etiqueta: T; periodo: string;
-  problema: T; solucion: T; resultado: T; stack: string[]; img?: string; imgMovil?: string; anchoMovil?: boolean; demo?: string; perfiles?: PerfilVisita[]; sociales?: { red: string; url: string }[];
+  problema: T; solucion: T; resultado: T; stack: string[]; img?: string; imgMovil?: string; anchoMovil?: boolean; demo?: string; repo?: string; perfiles?: PerfilVisita[]; sociales?: { red: string; url: string }[];
 };
 
 export const proyectos: Proyecto[] = [
@@ -124,7 +124,7 @@ export const proyectos: Proyecto[] = [
     img: '/img/bandmanager.webp', imgMovil: '/img/bandmanager-movil.webp',
   },
   {
-    id: 'lineamagica', nombre: 'Línea Mágica', url: 'https://www.lineamagica.es', periodo: '2026',
+    id: 'lineamagica', nombre: 'Línea Mágica', url: 'https://www.lineamagica.es', repo: 'https://github.com/DiegoCalleB/Juicio-navide-o', periodo: '2026',
     etiqueta: { es: 'Producto publicado · España y Latinoamérica', en: 'Live product · Spain and Latin America' },
     problema: {
       es: 'La magia de la Navidad dura poco y las cartas no contestan.',
@@ -161,14 +161,14 @@ export const proyectos: Proyecto[] = [
 ];
 
 /** Laboratorio. */
-export const laboratorio: { nombre: T; desc: T; url?: string; nota?: T; tipo: 'app' | 'juego'; imagen?: string; demo?: string; perfiles?: PerfilVisita[] }[] = [
+export const laboratorio: { nombre: T; desc: T; url?: string; nota?: T; tipo: 'app' | 'juego'; imagen?: string; demo?: string; repo?: string; perfiles?: PerfilVisita[] }[] = [
   { nombre: { es: "Silvestre's Restaurants", en: "Silvestre's Restaurants" }, desc: { es: 'Gestión de restaurantes con IA: albaranes y escandallos.', en: 'AI restaurant management: delivery notes and recipe costing.' }, url: 'https://restaurantes-silvestre.up.railway.app', demo: 'https://restaurantes-silvestre.up.railway.app', tipo: 'app', perfiles: ['producto'], imagen: IMG_REST },
   { nombre: { es: 'Gestión Familiar (¡Hecho!)', en: 'Family Management (¡Hecho!)' }, desc: { es: 'Menús semanales, tareas y agenda para organizar la casa en familia.', en: 'Weekly menus, tasks and a shared calendar to run the home as a family.' }, nota: { es: 'Sin acceso público: es la app real de mi familia', en: "No public access: it's my family's real app" } , tipo: 'app' , perfiles: ['producto'], imagen: IMG_HECHO },
-  { nombre: { es: 'Scroll Challenge', en: 'Scroll Challenge' }, desc: { es: 'Juego de precisión con scroll: hasta 20 jugadores en un solo móvil.', en: 'Scroll-precision game: up to 20 players on a single phone.' }, url: 'https://play.google.com/store/apps/details?id=com.scrollchallenge.game', nota: { es: 'En Google Play', en: 'On Google Play' } , tipo: 'juego' , perfiles: ['juegos'], imagen: IMG_SCROLL },
-  { nombre: { es: 'Six Seven', en: 'Six Seven' }, desc: { es: 'Juego competitivo de reflejos con muerte súbita por 2 puntos de ventaja y modo multijugador arcade.', en: 'Competitive reflex game with sudden death at a 2-point lead and an arcade multiplayer mode.' }, url: 'https://untitled-835493640922.europe-west1.run.app', demo: 'https://untitled-835493640922.europe-west1.run.app', nota: { es: 'Jugable en la web · Rumbo a Google Play', en: 'Playable on the web · On its way to Google Play' }, tipo: 'juego', perfiles: ['juegos'] },
+  { nombre: { es: 'Scroll Challenge', en: 'Scroll Challenge' }, desc: { es: 'Juego de precisión con scroll: hasta 20 jugadores en un solo móvil.', en: 'Scroll-precision game: up to 20 players on a single phone.' }, url: 'https://play.google.com/store/apps/details?id=com.scrollchallenge.game', repo: 'https://github.com/DiegoCalleB/Scroll-Challenge', nota: { es: 'En Google Play', en: 'On Google Play' } , tipo: 'juego' , perfiles: ['juegos'], imagen: IMG_SCROLL },
+  { nombre: { es: 'Six Seven', en: 'Six Seven' }, desc: { es: 'Juego competitivo de reflejos con muerte súbita por 2 puntos de ventaja y modo multijugador arcade.', en: 'Competitive reflex game with sudden death at a 2-point lead and an arcade multiplayer mode.' }, url: 'https://untitled-835493640922.europe-west1.run.app', demo: 'https://untitled-835493640922.europe-west1.run.app', repo: 'https://github.com/DiegoCalleB/SixSeven', nota: { es: 'Jugable en la web · Rumbo a Google Play', en: 'Playable on the web · On its way to Google Play' }, tipo: 'juego', perfiles: ['juegos'] },
   { nombre: { es: 'La Cueva', en: 'La Cueva' }, desc: { es: 'Juego de sonido: vuelas a ciegas y te guías solo por el oído.', en: 'A sound game: you fly blind and navigate by ear alone.' }, url: 'https://la-cueva-production.up.railway.app', demo: 'https://la-cueva-production.up.railway.app', nota: { es: 'Jugable en la web', en: 'Playable on the web' } , tipo: 'juego' , perfiles: ['juegos'], imagen: IMG_CUEVA },
   { nombre: { es: 'Muebles 3D', en: '3D Furniture' }, desc: { es: 'Guía interactiva en 3D para montar muebles paso a paso.', en: 'Interactive 3D guide to assemble furniture step by step.' } , tipo: 'app', perfiles: ['producto'] },
-  { nombre: { es: 'Draw Race', en: 'Draw Race' }, desc: { es: 'Juego de carreras en el que dibujas la trayectoria y la velocidad de tu coche para competir en circuitos.', en: 'Racing game where you draw your car\'s path and speed to compete on tracks.' }, url: 'https://draw-race.up.railway.app', demo: 'https://draw-race.up.railway.app', nota: { es: 'Jugable en la web', en: 'Playable on the web' } , tipo: 'juego' , perfiles: ['juegos'], imagen: IMG_DRAWRACE },
+  { nombre: { es: 'Draw Race', en: 'Draw Race' }, desc: { es: 'Juego de carreras en el que dibujas la trayectoria y la velocidad de tu coche para competir en circuitos.', en: 'Racing game where you draw your car\'s path and speed to compete on tracks.' }, url: 'https://draw-race.up.railway.app', demo: 'https://draw-race.up.railway.app', repo: 'https://github.com/DiegoCalleB/Sketch-speedway', nota: { es: 'Jugable en la web', en: 'Playable on the web' } , tipo: 'juego' , perfiles: ['juegos'], imagen: IMG_DRAWRACE },
   { nombre: { es: '¿Pero qué dices?', en: '¿Pero qué dices?' }, desc: { es: 'Juego de sobremesa navideña: grabas tu voz, la inviertes e intentas hablar al revés.', en: 'Christmas party game: you record your voice, reverse it and try to speak backwards.' }, url: 'https://github.com/DiegoCalleB/-Pero-qu-dices-' , tipo: 'juego', perfiles: ['juegos'] },
 ];
 

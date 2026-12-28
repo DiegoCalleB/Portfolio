@@ -68,12 +68,17 @@ type Bloque = { claves: string[]; es: string; en: string };
 
 /** Resumen en primera persona: Diego 24/7 habla como Diego, con sus datos. */
 const resumenDiego = {
-  es: 'Soy Diego 24/7, el agente de IA de Diego. Llevo 18 años automatizando negocio real, ahora con agentes de IA. Lidero Data & AI en promoCAR (Kantar Insights), donde sigo programando, y fuera de la oficina construyo productos con IA de principio a fin.',
-  en: "I'm Diego 24/7, Diego's AI agent. I have spent 18 years automating real business, now with AI agents. I lead Data & AI at promoCAR (Kantar Insights), where I still code, and outside the office I build AI products end to end.",
+  es: 'Soy Diego 24/7, el agente de IA de Diego. Llevo 18 años automatizando negocio real, ahora con agentes de IA. Lidero Data & AI en promoCAR (Kantar Insights), donde sigo programando, y fuera de la oficina construyo productos con IA de principio a fin. Todo lo que ves en esta página lo he hecho yo solo, dirigiendo agentes de IA.',
+  en: "I'm Diego 24/7, Diego's AI agent. I have spent 18 years automating real business, now with AI agents. I lead Data & AI at promoCAR (Kantar Insights), where I still code, and outside the office I build AI products end to end. Everything on this page I built on my own, directing AI agents.",
 };
 
 function bloques(): Bloque[] {
   const lista: Bloque[] = [
+    {
+      claves: ['solo', 'equipo', 'team', 'alone', 'on your own', 'sin equipo', 'quien lo ha hecho', 'who built', 'who made', 'como lo haces', 'tu metodo', 'agentes de ia', 'ai agents'],
+      es: 'Todo lo que ves en esta página lo he hecho yo solo. No tengo equipo ni encargo nada fuera: trabajo con agentes de IA como si fueran mi equipo. Yo decido qué se hace, pongo el criterio y reviso cada entrega; los agentes escriben código, investigan y prueban conmigo. Así han salido BandManager.io, Línea Mágica y todo el laboratorio, compaginándolo con mi trabajo en promoCAR.',
+      en: 'Everything on this page I built on my own. I have no team and I outsource nothing: I work with AI agents as my team. I decide what gets built, set the bar and review every delivery; the agents write code, research and test alongside me. That is how BandManager.io, Línea Mágica and the whole lab got built, alongside my job at promoCAR.',
+    },
     {
       claves: ['contacto', 'contactar', 'email', 'correo', 'linkedin', 'cv', 'curriculum', 'escribirle', 'contact', 'email', 'reach'],
       es: `Si quieres hablar con el Diego de verdad, estoy en LinkedIn (${contacto.linkedin}). Vivo en ${contacto.ciudad.es}.`,

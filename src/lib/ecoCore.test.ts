@@ -62,6 +62,34 @@ describe('respuestaLocal', () => {
     expect(respuestaLocal([{ role: 'user', text: '¿Cómo usa la IA con seguridad?' }], 'es')).toContain('OWASP');
     expect(respuestaLocal([{ role: 'user', text: 'How does he use AI safely?' }], 'en')).toContain('OWASP');
   });
+  it('los bots de scraping tienen su respuesta, y «trabajo» ya no salta a aficiones', () => {
+    const r = respuestaLocal([{ role: 'user', text: '¿Los bots de scraping son totalmente automáticos o hay trabajo manual?' }], 'es');
+    expect(r).toContain('Playwright');
+    expect(r).not.toContain('Aficiones');
+    expect(respuestaLocal([{ role: 'user', text: 'Are the scraping bots fully automatic?' }], 'en')).toContain('Playwright');
+  });
+  it('los módulos de promoCAR tienen su respuesta', () => {
+    const r = respuestaLocal([{ role: 'user', text: '¿Qué módulos o sistemas llevas en promoCAR?' }], 'es');
+    expect(r).toContain('Monitor');
+    expect(r).toContain('Leaser');
+  });
+  it('equipo, reporte y presupuesto: respuesta propia y prudente', () => {
+    const r = respuestaLocal([{ role: 'user', text: '¿A quién reportas? ¿Qué equipo y presupuesto tienes?' }], 'es');
+    expect(r).toContain('lidero el área de datos e IA');
+    expect(r).toContain('No comparto cifras de presupuesto');
+    expect(r).not.toContain('sin trabajo manual');
+    expect(r).not.toContain('todas las bases de datos');
+  });
+  it('clientes y mercados: más de 20 mercados y nombres confidenciales', () => {
+    const r = respuestaLocal([{ role: 'user', text: '¿Para qué clientes y mercados trabajas?' }], 'es');
+    expect(r).toContain('más de 20 mercados');
+    expect(r).toContain('confidenciales');
+    expect(respuestaLocal([{ role: 'user', text: 'Which clients and markets do you work for?' }], 'en')).toContain('20+ markets');
+  });
+  it('las preguntas de siempre siguen cayendo en su bloque', () => {
+    expect(respuestaLocal([{ role: 'user', text: '¿Qué idiomas hablas y qué aficiones tienes?' }], 'es')).toContain('Idiomas');
+    expect(respuestaLocal([{ role: 'user', text: '¿Lo has hecho todo tú solo?' }], 'es')).toContain('yo solo');
+  });
   it('da el contacto y responde en inglés', () => {
     const r = respuestaLocal([{ role: 'user', text: 'How can I contact Diego?' }], 'en');
     expect(r).toContain('linkedin.com/in/diego-de-la-calle-berzal');

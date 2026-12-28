@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Las demos abiertas ocupan todo el ancho de la ventana en móvil; que eso nunca cree scroll horizontal. */
+html, body { overflow-x: clip; }
+
 /* Espectro (identidad de BandManager): cero bordes, color por sección, el resto es gris. */
 :root {
   --bg: #F6F7F9; --surface: #FFFFFF; --sunken: #E8EBEF;

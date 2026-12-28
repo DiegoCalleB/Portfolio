@@ -335,6 +335,7 @@ export default function App() {
                   <li key={f.titulo.es} className="rounded-m bg-surface px-5 py-4">
                     <p className="font-semibold">{f.titulo[lang]}</p>
                     <p className="text-sm text-ink-2">{f.centro} · {f.cuando[lang]}</p>
+                    {f.detalle && <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{f.detalle[lang]}</p>}
                   </li>
                 ))}
                 <li className="rounded-m bg-surface px-5 py-4 text-sm">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { competencias, contacto, contadores, fichaParaEco, laboratorio, proyectos, responsabilidad, ticker, type PerfilVisita } from './perfil';
+import { competencias, contacto, contadores, fichaParaEco, formacion, laboratorio, proyectos, responsabilidad, ticker, type PerfilVisita } from './perfil';
 
 const PERFILES: PerfilVisita[] = ['datos', 'producto', 'juegos'];
 const esHttps = (u?: string) => u === undefined || u.startsWith('https://');
@@ -97,5 +97,18 @@ describe('fichaParaEco', () => {
     expect(ficha).not.toMatch(/\+34/);
     expect(ficha).not.toMatch(/\b\d{9}\b/);
     expect(ficha).not.toContain('660');
+  });
+});
+
+describe('formación con su aplicación práctica', () => {
+  it('el máster de desarrollo cuenta que su proyecto final fue BandManager', () => {
+    const f = formacion.find((x) => x.titulo.es.includes('Desarrollo'));
+    expect(f?.detalle?.es).toContain('BandManager.io');
+  });
+  it('el máster de marketing cuenta lo aplicado y conseguido en Línea Mágica', () => {
+    const f = formacion.find((x) => x.titulo.es.includes('Marketing'));
+    expect(f?.detalle?.es).toContain('Línea Mágica');
+    expect(f?.detalle?.es).toContain('SEO');
+    expect(f?.detalle?.es).toContain('nueve publicaciones en ocho medios');
   });
 });

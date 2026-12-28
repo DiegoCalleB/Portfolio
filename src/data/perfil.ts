@@ -209,9 +209,9 @@ export const trayectoria: Etapa[] = [
   },
 ];
 
-export const formacion: { titulo: T; centro: string; cuando: T }[] = [
-  { titulo: { es: 'Máster de Desarrollo con IA', en: "Master's in AI Development" }, centro: 'The Big School', cuando: { es: 'Certificado, noviembre de 2026', en: 'Certificate, November 2026' } },
-  { titulo: { es: 'Máster de Marketing Digital con IA', en: "Master's in Digital Marketing with AI" }, centro: 'The Big School', cuando: { es: 'En curso', en: 'In progress' } },
+export const formacion: { titulo: T; centro: string; cuando: T; detalle?: T }[] = [
+  { titulo: { es: 'Máster de Desarrollo con IA', en: "Master's in AI Development" }, centro: 'The Big School', cuando: { es: 'Certificado, noviembre de 2026', en: 'Certificate, November 2026' }, detalle: { es: 'Mi proyecto final fue BandManager.io: la plataforma completa, con su booking con IA, construida y publicada.', en: 'My final project was BandManager.io: the full platform, with its AI booking, built and live.' } },
+  { titulo: { es: 'Máster de Marketing Digital con IA', en: "Master's in Digital Marketing with AI" }, centro: 'The Big School', cuando: { es: 'En curso', en: 'In progress' }, detalle: { es: 'Lo estoy aplicando sobre la marcha en Línea Mágica: SEO, GEO, redes sociales, campañas de pago medidas y relaciones con medios. Resultado por ahora: nueve publicaciones en ocho medios y agendas, 782 seguidores en TikTok y el primer portal llegado desde ChatGPT.', en: "I'm applying it as I go on Línea Mágica: SEO, GEO, social media, measured paid campaigns and media relations. So far: nine features across eight outlets and listings, 782 TikTok followers and the first portal arriving from ChatGPT." } },
   { titulo: { es: 'Técnico Superior en Desarrollo de Aplicaciones Informáticas', en: 'Higher Technical Diploma in Software Development' }, centro: 'IES Barajas, Madrid', cuando: { es: '2005 – 2007', en: '2005 – 2007' } },
 ];
 
@@ -243,7 +243,7 @@ export function fichaParaEco(): string {
     ...proyectos.map((p) => `- ${p.nombre} (${p.url}, ${p.etiqueta[l]}): ${p.problema[l]} ${p.solucion[l]} ${p.resultado[l]} Stack: ${p.stack.join(', ')}.`),
     `- Laboratorio de apps con IA: ${laboratorio.map((a) => `${a.nombre[l]} (${a.desc[l]}${a.nota ? ' ' + a.nota[l] : ''})`).join('; ')}.`,
     'Formación:',
-    ...formacion.map((f) => `- ${f.titulo[l]}, ${f.centro} (${f.cuando[l]}).`),
+    ...formacion.map((f) => `- ${f.titulo[l]}, ${f.centro} (${f.cuando[l]}).${f.detalle ? ' ' + f.detalle[l] : ''}`),
     `Competencias: ${competencias.map((c) => `${c.grupo[l]}: ${c.items.join(', ')}`).join('. ')}.`,
     `Idiomas: ${sobreMi.idiomas[l]}. Aficiones: ${sobreMi.aficiones[l]}`,
   ];

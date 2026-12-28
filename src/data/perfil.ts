@@ -31,7 +31,6 @@ export const hero = {
 export const contadores: { valor: number; mas?: boolean; etiqueta: T }[] = [
   { valor: 17, etiqueta: { es: 'años en promoCAR', en: 'years at promoCAR' } },
   { valor: 20, mas: true, etiqueta: { es: 'mercados de mystery shopping', en: 'mystery-shopping markets' } },
-  { valor: 6, etiqueta: { es: 'apps migradas de Access a Python', en: 'apps migrated from Access to Python' } },
   { valor: 8, etiqueta: { es: 'proyectos propios en producción', en: 'personal projects in production' } },
 ];
 
@@ -55,11 +54,11 @@ export const responsabilidad = {
     { es: 'Coordinación de las empresas externas: control, decisiones y soluciones', en: 'Coordination of external firms: control, decisions and solutions' },
     { es: 'Incidencias de todo tipo, internas y de cliente', en: 'Incidents of every kind, internal and client-facing' },
     { es: 'Cruce y matching de datos procedentes de fuentes distintas', en: 'Matching and reconciling data from different sources' },
-    { es: 'Extracción automática (web scraping) de la información promocional de las webs de las marcas de coches', en: "Automated extraction (web scraping) of the promotional information published on car brands' websites" },
+    { es: 'Bots de web scraping que extraen automáticamente la información promocional de las webs de las marcas de coches', en: "Web-scraping bots that automatically extract the promotional information published on car brands' websites" },
     { es: 'Comprensión de documentos con Azure Content Understanding y agentes de IA aplicados a los procesos de la empresa', en: 'Document understanding with Azure Content Understanding, and AI agents applied to company processes' },
   ] as T[],
   grupos: [
-    { titulo: { es: 'Desarrollo', en: 'Development' }, texto: { es: 'La mayoría de las aplicaciones y webs de la empresa, internas y de cliente, del análisis al despliegue, y la extracción automática de la información promocional de las webs de las marcas de coches.', en: "Most of the company's applications and websites, internal and client-facing, from analysis to deployment, plus automated extraction of promotional information from car brands' websites." } },
+    { titulo: { es: 'Desarrollo', en: 'Development' }, texto: { es: 'La mayoría de las aplicaciones y webs de la empresa, internas y de cliente, del análisis al despliegue, y los bots de web scraping que vigilan las webs de las marcas de coches y extraen su información promocional.', en: "Most of the company's applications and websites, internal and client-facing, from analysis to deployment, plus the web-scraping bots that watch car brands' websites and extract their promotional information." } },
     { titulo: { es: 'Datos', en: 'Data' }, texto: { es: 'Todas las bases de datos SQL Server del negocio, el cruce y matching de datos de fuentes distintas, e informes y cuadros de mando para clientes.', en: "All of the business's SQL Server databases, matching and reconciling data from different sources, plus client reports and dashboards." } },
     { titulo: { es: 'Criterio técnico', en: 'Technical judgment' }, texto: { es: 'Las decisiones técnicas importantes y la solución de los problemas que surgen en el día a día.', en: 'The important technical decisions, and solutions to the problems that come up day to day.' } },
     { titulo: { es: 'Coordinación', en: 'Coordination' }, texto: { es: 'Coordinación de las empresas externas —control, decisiones y soluciones— e incidencias de todo tipo, internas y de cliente.', en: 'Coordination of external firms — control, decisions and solutions — and incidents of every kind, internal and client-facing.' } },
@@ -71,9 +70,16 @@ export const casosPromocar: { titulo: T; problema: T; solucion: T; resultado: T;
   {
     titulo: { es: 'De Access a Python con IA', en: 'From Access to Python with AI' },
     problema: { es: 'Aplicaciones críticas en Access y VBA: lentas de ejecutar y arriesgadas de cambiar.', en: 'Critical apps in Access and VBA: slow to run and risky to change.' },
-    solucion: { es: 'Migración de 6 aplicaciones a Python (pandas, FastAPI, openpyxl) con Claude Code y tests unitarios.', en: 'Migrated 6 applications to Python (pandas, FastAPI, openpyxl) with Claude Code and unit tests.' },
+    solucion: { es: 'Migración de aplicaciones críticas a Python (pandas, FastAPI, openpyxl) con Claude Code y tests unitarios.', en: 'Migrated critical applications to Python (pandas, FastAPI, openpyxl) with Claude Code and unit tests.' },
     resultado: { es: 'Procesos de varias horas que ahora tardan minutos, y cambios más rápidos y seguros.', en: 'Processes that took hours now take minutes, and changes are faster and safer.' },
     stack: ['Python', 'pandas', 'FastAPI', 'Claude Code'],
+  },
+  {
+    titulo: { es: 'Bots de web scraping promocional', en: 'Promotional web-scraping bots' },
+    problema: { es: 'Las marcas de coches publican sus promociones en sus webs y las cambian sin avisar: revisarlas a mano, marca a marca, es inviable.', en: "Car brands publish their promotions on their websites and change them without notice: checking them by hand, brand by brand, is unworkable." },
+    solucion: { es: 'Bots que recorren automáticamente las webs de las marcas y extraen las promociones, los descuentos y la financiación, con procesos ETL que lo dejan en las bases de datos de la empresa.', en: "Bots that automatically crawl the brands' websites and extract promotions, discounts and financing, with ETL processes that land everything in the company's databases." },
+    resultado: { es: 'La información promocional de la competencia, siempre al día y sin trabajo manual.', en: "Competitors' promotional information, always up to date and with no manual work." },
+    stack: ['Python', 'Playwright', 'Web scraping', 'ETL', 'SQL Server'],
   },
   {
     titulo: { es: 'Inteligencia de mercado en más de 20 mercados', en: 'Market intelligence across 20+ markets' },
@@ -175,7 +181,7 @@ export const trayectoria: Etapa[] = [
     cargo: { es: 'Head of Data & AI · Analista programador full stack', en: 'Head of Data & AI · Full-stack analyst programmer' },
     puntos: [
       { es: 'Defino e implanto la estrategia de IA de la empresa, aplicándola solo donde aporta valor.', en: "I define and roll out the company's AI strategy, applying it only where it adds value." },
-      { es: 'Migración de 6 aplicaciones de Access y VBA a Python (pandas, FastAPI, openpyxl) con Claude Code: procesos de varias horas que ahora tardan minutos y cambios más seguros gracias a los tests unitarios.', en: 'Migrated 6 Access and VBA applications to Python (pandas, FastAPI, openpyxl) with Claude Code: processes that took hours now take minutes, and changes are safer thanks to unit tests.' },
+      { es: 'Migración de aplicaciones de Access y VBA a Python (pandas, FastAPI, openpyxl) con Claude Code: procesos de varias horas que ahora tardan minutos y cambios más seguros gracias a los tests unitarios.', en: 'Migrated Access and VBA applications to Python (pandas, FastAPI, openpyxl) with Claude Code: processes that took hours now take minutes, and changes are safer thanks to unit tests.' },
       { es: 'APIs de LLM (Claude y OpenAI) para generar contenido, enriquecer y validar datos. OCR e IA documental (Azure AI) para extraer datos de ofertas de concesionarios.', en: 'LLM APIs (Claude and OpenAI) to generate content, enrich and validate data. OCR and document AI (Azure AI) to extract data from dealer offers.' },
     ],
   },

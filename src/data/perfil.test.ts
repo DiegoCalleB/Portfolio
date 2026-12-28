@@ -144,6 +144,15 @@ describe('permisos de las demos: cada una pide solo lo que necesita', () => {
   });
 });
 
+describe('Línea Mágica nombra a ElevenLabs (sus voces son el producto)', () => {
+  it('la tarjeta lo dice en la solución y en el stack, en los dos idiomas', () => {
+    const lm = proyectos.find((p) => p.id === 'lineamagica');
+    expect(lm?.solucion.es).toContain('ElevenLabs');
+    expect(lm?.solucion.en).toContain('ElevenLabs');
+    expect(lm?.stack).toContain('ElevenLabs');
+  });
+});
+
 describe('las dos apps rescatadas: ESPEJO y MyAIronCoach', () => {
   it('están en el laboratorio con su repo público y la nota honesta de sin despliegue', () => {
     const espejo = laboratorio.find((a) => a.nombre.es === 'ESPEJO');

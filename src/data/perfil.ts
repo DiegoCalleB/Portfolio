@@ -102,12 +102,12 @@ export type PerfilVisita = 'datos' | 'producto' | 'juegos';
 
 export type Proyecto = {
   id: string; nombre: string; url?: string; etiqueta: T; periodo: string;
-  problema: T; solucion: T; resultado: T; stack: string[]; img?: string; imgMovil?: string; anchoMovil?: boolean; demo?: string; repo?: string; permisos?: string; logo?: string; perfiles?: PerfilVisita[]; sociales?: { red: string; url: string }[];
+  problema: T; solucion: T; resultado: T; stack: string[]; img?: string; imgMovil?: string; anchoMovil?: boolean; demo?: string; repo?: string; permisos?: string; logo?: string; logoVideo?: string; perfiles?: PerfilVisita[]; sociales?: { red: string; url: string }[];
 };
 
 export const proyectos: Proyecto[] = [
   {
-    id: 'bandmanager', perfiles: ['producto', 'datos'], nombre: 'BandManager.io', logo: LOGO_BANDMANAGER, url: 'https://bandmanager.io', demo: 'https://bandmanager.io/demo', periodo: '2026',
+    id: 'bandmanager', perfiles: ['producto', 'datos'], nombre: 'BandManager.io', logo: LOGO_BANDMANAGER, logoVideo: '/bandmanager-login-animation.webm', url: 'https://bandmanager.io', demo: 'https://bandmanager.io/demo', periodo: '2026',
     etiqueta: { es: 'Proyecto final del Máster de Desarrollo con IA', en: "Final project, Master's in AI Development" },
     problema: {
       es: 'Una banda se mueve entre hojas de cálculo, mensajes sueltos y correos que nadie contesta: buscar salas, preparar el dossier, cerrar fechas, cobrar y promocionar cada concierto acaba repartido en diez sitios distintos.',

@@ -236,7 +236,9 @@ export default function App() {
                 <article className={`group grid gap-6 rounded-l bg-surface p-5 sm:p-7 ${p.img ? `lg:grid-cols-2 lg:gap-10 ${i % 2 ? 'lg:[&>figure]:order-first' : ''}` : ''}`}>
                   <div>
                     <div className="flex items-center gap-3.5">
-                      {p.logo && <img src={p.logo} alt="" aria-hidden className="size-12 shrink-0 rounded-m object-cover" />}
+                      {p.logoVideo
+                        ? <video src={p.logoVideo} poster={p.logo} autoPlay muted loop playsInline aria-hidden className="size-12 shrink-0 rounded-m object-cover" />
+                        : p.logo && <img src={p.logo} alt="" aria-hidden className="size-12 shrink-0 rounded-m object-cover" />}
                       <div>
                         <p className="text-sm text-ink-3 tnum">{p.periodo} · {p.etiqueta[lang]}</p>
                         <h3 className="mt-0.5 text-2xl font-semibold tracking-tight">{p.nombre}</h3>

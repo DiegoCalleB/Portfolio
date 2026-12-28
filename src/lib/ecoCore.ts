@@ -64,6 +64,16 @@ export function recortarAFrase(texto: string): string {
  */
 const normalizar = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
+/**
+ * Coincidencia por palabra completa o frase, nunca por subcadena: con `includes`,
+ * «bajo» (el instrumento) saltaba dentro de «trabajo» y una pregunta de promoCAR
+ * acababa respondida con idiomas y aficiones.
+ */
+const coincide = (pregunta: string, clave: string): boolean => {
+  const c = normalizar(clave).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^a-z0-9])${c}([^a-z0-9]|$)`).test(pregunta);
+};
+
 type Bloque = { claves: string[]; es: string; en: string };
 
 /** Resumen en primera persona: Diego 24/7 habla como Diego, con sus datos. */
@@ -75,9 +85,29 @@ const resumenDiego = {
 function bloques(): Bloque[] {
   const lista: Bloque[] = [
     {
-      claves: ['solo', 'equipo', 'team', 'alone', 'on your own', 'sin equipo', 'quien lo ha hecho', 'who built', 'who made', 'como lo haces', 'tu metodo', 'agentes de ia', 'ai agents'],
+      claves: ['solo', 'alone', 'on your own', 'sin equipo', 'quien lo ha hecho', 'who built', 'who made', 'como lo haces', 'tu metodo', 'agentes de ia', 'ai agents'],
       es: 'Todo lo que ves en esta página lo he hecho yo solo. No tengo equipo ni encargo nada fuera: trabajo con agentes de IA como si fueran mi equipo. Yo decido qué se hace, pongo el criterio y reviso cada entrega; los agentes escriben código, investigan y prueban conmigo. Así han salido BandManager.io, Línea Mágica y todo el laboratorio, compaginándolo con mi trabajo en promoCAR.',
       en: 'Everything on this page I built on my own. I have no team and I outsource nothing: I work with AI agents as my team. I decide what gets built, set the bar and review every delivery; the agents write code, research and test alongside me. That is how BandManager.io, Línea Mágica and the whole lab got built, alongside my job at promoCAR.',
+    },
+    {
+      claves: ['bot', 'bots', 'scraping', 'webscraping', 'web scraping', 'playwright', 'automatico', 'automatica', 'automaticos', 'automaticas', 'automatic', 'automated', 'manual', 'sin intervencion', 'recorren', 'extraen', 'extraer'],
+      es: 'En promoCAR tengo bots de web scraping (Python y Playwright) que recorren solos las webs de las marcas de coches y extraen promociones, descuentos y financiación; un proceso ETL lo deja en las bases de datos de la empresa. La recogida es automática y programada; mi parte es diseñarlos, supervisarlos y adaptarlos cuando una marca cambia su web, que es cuando hay que tocarlos.',
+      en: "At promoCAR I run web-scraping bots (Python and Playwright) that crawl car brands' websites on their own and extract promotions, discounts and financing; an ETL process lands it in the company's databases. Collection is automated and scheduled; my part is designing them, supervising them and adapting them when a brand changes its site, which is when they need attention.",
+    },
+    {
+      claves: ['modulo', 'modulos', 'module', 'modules', 'monitor', 'analyzer', 'shopper', 'leaser', 'sistemas', 'systems'],
+      es: `En promoCAR soy el responsable técnico del desarrollo: del análisis al despliegue, en back y en front. Los sistemas que llevo son ${responsabilidad.modulos.join(', ')}, la plataforma de inteligencia de mercado y promociones para los grupos de automoción. Además coordino a las empresas externas que participan en algunos desarrollos.`,
+      en: `At promoCAR I'm the technical owner of development: from analysis to deployment, back end and front end. The systems I run are ${responsabilidad.modulos.join(', ')}, the market and promotion intelligence platform for automotive groups. I also coordinate the external firms involved in some developments.`,
+    },
+    {
+      claves: ['equipo', 'team', 'presupuesto', 'budget', 'reporta', 'reportas', 'reporto', 'jefe', 'boss', 'reports to', 'a quien reporta', 'a tu cargo', 'cuanta gente', 'cuantas personas', 'diriges', 'direct reports'],
+      es: 'En promoCAR lidero el área de datos e IA: el desarrollo, los datos y las decisiones técnicas pasan por mí, y coordino a las empresas externas cuando un proyecto lo necesita. No comparto cifras de presupuesto en público; la parte técnica y de herramientas de mi área la defino yo. Y fuera del trabajo no tengo equipo: construyo solo, con agentes de IA.',
+      en: "At promoCAR I lead the Data & AI area: development, data and technical decisions go through me, and I coordinate external firms when a project needs them. I don't share budget figures publicly; I do define the tooling and technical side of my area. Outside work I have no team: I build solo, with AI agents.",
+    },
+    {
+      claves: ['cliente', 'clientes', 'client', 'clients', 'mercado', 'mercados', 'market', 'markets', 'marcas', 'brands', 'brand', 'automocion', 'automotive', 'concesionarios', 'dealerships'],
+      es: 'promoCAR trabaja para las marcas y los grupos de automoción: sigo sus promociones, descuentos y financiación en más de 20 mercados y lo convierto en cuadros de mando y aplicaciones que usan los equipos comerciales. Los nombres de cliente son confidenciales y no los publico; lo que sí enseño aquí es el trabajo: matching de datos, scraping, ETL e IA documental.',
+      en: "promoCAR works for car brands and automotive groups: I track their promotions, discounts and financing across 20+ markets and turn it into dashboards and apps used by commercial teams. Client names are confidential and I don't publish them; what I do show here is the work: data matching, scraping, ETL and document AI.",
     },
     {
       claves: ['contacto', 'contactar', 'email', 'correo', 'linkedin', 'cv', 'curriculum', 'escribirle', 'contact', 'email', 'reach'],
@@ -140,7 +170,7 @@ export function respuestaLocal(msgs: Msg[], lang: Lang): string {
   const pregunta = normalizar(msgs.filter((m) => m.role === 'user').pop()?.text ?? '');
   let mejor: Bloque | null = null; let puntos = 0;
   for (const b of bloques()) {
-    const n = b.claves.reduce((acc, c) => acc + (pregunta.includes(normalizar(c)) ? 1 : 0), 0);
+    const n = b.claves.reduce((acc, c) => acc + (coincide(pregunta, c) ? 1 : 0), 0);
     if (n > puntos) { puntos = n; mejor = b; }
   }
   if (mejor) return lang === 'en' ? mejor.en : mejor.es;

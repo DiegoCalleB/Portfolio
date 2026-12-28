@@ -2,13 +2,12 @@ import type { Lang } from './perfil';
 
 export const textos = {
   es: {
-    nav: { promocar: 'promoCAR', proyectos: 'Proyectos', trayectoria: 'Trayectoria', formacion: 'Formación', contacto: 'Contacto' },
+    nav: { promocar: 'Profesional', proyectos: 'Proyectos', trayectoria: 'Trayectoria', formacion: 'Formación', contacto: 'Contacto' },
     tema: { light: 'Claro', dark: 'Oscuro', system: 'Sistema' },
     sonido: { si: '♪ Sí', no: '♪ No', titulo: 'Sonido al descargar el CV' },
     preguntar: 'Pregúntale a Eco',
     demo: { probar: 'Probar aquí', cerrar: 'Cerrar la demo', abrir: 'Abrir en su sitio', grande: 'Pantalla completa' },
-    selector: { titulo: 'Ir a', promocar: 'promoCAR', apps: 'Mis apps', juegos: 'Mis juegos', todo: 'Todo' },
-    lente: { titulo: '¿Qué te interesa?', todo: 'Todo', paraTi: 'Para ti', copiar: 'Copiar el enlace de esta vista', copiado: '¡Enlace copiado!' },
+    selector: { titulo: 'Ir a', promocar: 'Profesional', apps: 'Mis apps', juegos: 'Mis juegos', todo: 'Todo' },
     onda: 'Toca la onda o pasa el puntero por ella',
     guia: {
       hola: '¡Hola! Soy Eco. Pregúntame lo que quieras sobre Diego.', sub: 'Asistente del portfolio', abrir: 'Abrir el chat con Eco', cerrar: 'Cerrar el chat',
@@ -41,13 +40,12 @@ export const textos = {
     pie: 'Hecho a mano con React, Tailwind y Claude Code. Diseño Espectro, el de BandManager.',
   },
   en: {
-    nav: { promocar: 'promoCAR', proyectos: 'Projects', trayectoria: 'Career', formacion: 'Education', contacto: 'Contact' },
+    nav: { promocar: 'Professional', proyectos: 'Projects', trayectoria: 'Career', formacion: 'Education', contacto: 'Contact' },
     tema: { light: 'Light', dark: 'Dark', system: 'System' },
     sonido: { si: '♪ On', no: '♪ Off', titulo: 'Sound when downloading the CV' },
     preguntar: 'Ask Eco',
     demo: { probar: 'Try it here', cerrar: 'Close the demo', abrir: 'Open on its site', grande: 'Full screen' },
-    selector: { titulo: 'Go to', promocar: 'promoCAR', apps: 'My apps', juegos: 'My games', todo: 'All' },
-    lente: { titulo: 'What are you interested in?', todo: 'Everything', paraTi: 'For you', copiar: 'Copy the link to this view', copiado: 'Link copied!' },
+    selector: { titulo: 'Go to', promocar: 'Professional', apps: 'My apps', juegos: 'My games', todo: 'All' },
     onda: 'Tap the wave, or hover over it',
     guia: {
       hola: "Hi! I'm Eco. Ask me anything about Diego.", sub: 'Portfolio assistant', abrir: 'Open the chat with Eco', cerrar: 'Close the chat',

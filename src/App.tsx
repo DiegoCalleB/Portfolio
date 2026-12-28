@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { casosPromocar, competencias, contacto, formacion, hero, laboratorio, lentes, proyectos, responsabilidad, sobreMi, ticker, trayectoria, type Lang, type PerfilVisita } from './data/perfil';
+import { casosPromocar, competencias, contacto, formacion, hero, laboratorio, proyectos, responsabilidad, sobreMi, ticker, trayectoria, type Lang } from './data/perfil';
 import { textos, type Textos } from './data/textos';
 import { Contadores } from './components/Contadores';
 import { PROMOCAR_LOGO } from './data/promocarLogo';
@@ -8,7 +8,6 @@ import { EcoWidget } from './components/EcoWidget';
 import { Publico } from './components/Publico';
 import { Revelar } from './components/Revelar';
 import { useIdioma, useTema, type PrefTema } from './lib/ajustes';
-import { esParaTi, lenteDesdeBusqueda } from './lib/lentes';
 import { useSeccionActiva } from './lib/seccion';
 
 const SECCIONES = ['inicio', 'promocar', 'proyectos', 'trayectoria', 'formacion', 'contacto'] as const;
@@ -132,10 +131,6 @@ export default function App() {
   const [chat, setChat] = useState(false);
   const [filtro, setFiltro] = useState<'todo' | 'app' | 'juego'>('todo');
   const [demoAbierta, setDemoAbierta] = useState<string | null>(null);
-  const [lente, setLente] = useState<PerfilVisita | null>(() => lenteDesdeBusqueda(window.location.search));
-  const [copiado, setCopiado] = useState(false);
-  const elegirLente = (v: PerfilVisita | null) => { setLente(v); setCopiado(false); const u = new URL(window.location.href); if (v) u.searchParams.set('ver', v); else u.searchParams.delete('ver'); window.history.replaceState(null, '', u); };
-  const copiarVista = async () => { try { await navigator.clipboard.writeText(window.location.href); setCopiado(true); } catch { /* el portapapeles puede no estar disponible */ } };
   const irAProyectos = (f: 'todo' | 'app' | 'juego') => { setFiltro(f); document.getElementById('proyectos')?.scrollIntoView({ behavior: 'smooth' }); };
   const activa = useSeccionActiva(SECCIONES);
   const t = textos[lang];
@@ -163,19 +158,6 @@ export default function App() {
                 <button type="button" onClick={() => irAProyectos('app')} className="rounded-pill bg-sunken px-3.5 py-1.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-acc-soft hover:text-acc-ink">{t.selector.apps}</button>
                 <button type="button" onClick={() => irAProyectos('juego')} className="rounded-pill bg-sunken px-3.5 py-1.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-acc-soft hover:text-acc-ink">{t.selector.juegos}</button>
               </nav>
-              <div className="entra mt-4 flex flex-wrap items-center gap-2 [animation-delay:400ms]" role="group" aria-label={t.lente.titulo}>
-                <span className="text-sm text-ink-3">{t.lente.titulo}</span>
-                {(Object.keys(lentes) as PerfilVisita[]).map((k) => (
-                  <button key={k} type="button" onClick={() => elegirLente(lente === k ? null : k)} aria-pressed={lente === k} className={`rounded-pill px-3.5 py-1.5 text-sm font-semibold transition-colors ${lente === k ? 'bg-acc-ink text-surface' : 'bg-sunken text-ink-2 hover:bg-acc-soft hover:text-acc-ink'}`}>{lentes[k].etiqueta[lang]}</button>
-                ))}
-                {lente && <button type="button" onClick={() => elegirLente(null)} className="rounded-pill px-3 py-1.5 text-sm font-semibold text-ink-2 hover:text-acc-ink">{t.lente.todo}</button>}
-              </div>
-              {lente && (
-                <div className="entra mt-4 max-w-xl rounded-l bg-acc-soft p-4 [animation-delay:80ms]">
-                  <p className="text-[15px] leading-relaxed text-ink-2">{lentes[lente].texto[lang]}</p>
-                  <button type="button" onClick={copiarVista} className="mt-3 rounded-pill bg-surface px-3.5 py-1.5 text-sm font-semibold text-acc-ink shadow-sm hover:bg-sunken">{copiado ? t.lente.copiado : t.lente.copiar}</button>
-                </div>
-              )}
             </div>
           </Contenedor>
 
@@ -195,7 +177,7 @@ export default function App() {
             </div>
           </Revelar>
           <Revelar className="mb-4">
-            <div className={`grid gap-6 rounded-l bg-surface p-5 sm:p-7 lg:grid-cols-[1.1fr_1fr] lg:gap-10 ${lente === 'datos' ? 'ring-2 ring-acc' : ''}`}>
+            <div className={`grid gap-6 rounded-l bg-surface p-5 sm:p-7 lg:grid-cols-[1.1fr_1fr] lg:gap-10`}>
               <div>
                 <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{responsabilidad.titulo[lang]}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{responsabilidad.intro[lang]}</p>
@@ -245,9 +227,9 @@ export default function App() {
           <div className="flex flex-col gap-6">
             {proyectos.map((p, i) => (
               <Revelar key={p.id}>
-                <article className={`group grid gap-6 rounded-l bg-surface p-5 sm:p-7 ${p.img ? `lg:grid-cols-2 lg:gap-10 ${i % 2 ? 'lg:[&>figure]:order-first' : ''}` : ''} ${lente ? (esParaTi(p.perfiles, lente) ? 'ring-2 ring-acc' : 'opacity-60') : ''}`}>
+                <article className={`group grid gap-6 rounded-l bg-surface p-5 sm:p-7 ${p.img ? `lg:grid-cols-2 lg:gap-10 ${i % 2 ? 'lg:[&>figure]:order-first' : ''}` : ''}`}>
                   <div>
-                    <p className="text-sm text-ink-3 tnum">{p.periodo} · {p.etiqueta[lang]}{esParaTi(p.perfiles, lente) && <span className="ml-2 rounded-pill bg-acc-soft px-2 py-0.5 text-xs font-semibold text-acc-ink">{t.lente.paraTi}</span>}</p>
+                    <p className="text-sm text-ink-3 tnum">{p.periodo} · {p.etiqueta[lang]}</p>
                     <h3 className="mt-1 text-2xl font-semibold tracking-tight">{p.nombre}</h3>
                     <dl className={`mt-5 flex flex-col gap-4 text-[15px] leading-relaxed ${p.img ? '' : 'sm:grid sm:grid-cols-3 sm:gap-6'}`}>
                       {([['problema', p.problema], ['solucion', p.solucion], ['resultado', p.resultado]] as const).map(([k, v]) => (
@@ -309,7 +291,7 @@ export default function App() {
                   {laboratorio.filter((a) => filtro === 'todo' || a.tipo === filtro).map((a) => {
                     const contenido = (<><span className="font-semibold">{a.nombre[lang]}</span><span className="text-ink-2"> · {a.desc[lang]}</span>{a.nota && <span className="mt-1.5 block w-fit rounded-pill bg-acc-soft px-2 py-0.5 text-xs text-acc-ink">{a.nota[lang]}</span>}</>);
                     return (
-                      <li key={a.nombre.es} className={`min-w-0 rounded-m bg-sunken px-4 py-3 text-sm ${demoAbierta === a.nombre.es ? 'sm:col-span-2 lg:col-span-3' : ''} ${lente ? (esParaTi(a.perfiles, lente) ? 'ring-2 ring-acc' : 'opacity-60') : ''}`}>
+                      <li key={a.nombre.es} className={`min-w-0 rounded-m bg-sunken px-4 py-3 text-sm ${demoAbierta === a.nombre.es ? 'sm:col-span-2 lg:col-span-3' : ''}`}>
                         <div className="flex items-center gap-3">
                           {a.imagen ? <img src={a.imagen} alt="" loading="lazy" className="size-11 shrink-0 rounded-m object-cover" /> : <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-m bg-acc-soft text-lg font-bold text-acc-ink">{a.nombre.es.charAt(0)}</span>}
                           <div>{a.url ? <a href={a.url} target="_blank" rel="noopener" className="hover:text-acc-ink">{contenido} ↗</a> : contenido}</div>

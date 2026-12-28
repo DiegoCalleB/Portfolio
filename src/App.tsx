@@ -394,7 +394,7 @@ export default function App() {
         </Seccion>
       </main>
       <Publico />
-      <EcoWidget abierto={chat} setAbierto={setChat} seccion={activa} t={t} lang={lang} />
+      <EcoWidget abierto={chat} setAbierto={setChat} seccion={activa} t={t} lang={lang} oculto={demoAbierta !== null} />
       <footer className="pb-16 sm:pb-20">
         <Contenedor><p className="text-sm text-ink-3">{t.pie}</p></Contenedor>
       </footer>

@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '../data/perfil';
 import type { Textos } from '../data/textos';
 import { respuestaLocal, type Msg } from '../lib/ecoCore';
-import type { Pose } from './EcoPose';
+import { FOTO_DIEGO } from '../data/fotoDiego';
 
-const Avatar = () => <img src="/eco-avatar.webp" alt="" aria-hidden width={192} height={192} className="size-9 shrink-0 select-none object-contain" />;
+const Avatar = () => <img src={FOTO_DIEGO} alt="" aria-hidden className="size-9 shrink-0 select-none rounded-full object-cover" />;
 
-/** Cuerpo del chat. La cara de Eco en la cabecera del panel sigue lo que pasa aquí (`onPose`). */
-export function EcoChat({ t, lang, onPose }: { t: Textos['eco']; lang: Lang; onPose: (p: Pose) => void }) {
+/** Cuerpo del chat de Diego 24/7. */
+export function EcoChat({ t, lang }: { t: Textos['eco']; lang: Lang }) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [texto, setTexto] = useState('');
   const [cargando, setCargando] = useState(false);
@@ -15,15 +15,12 @@ export function EcoChat({ t, lang, onPose }: { t: Textos['eco']; lang: Lang; onP
   const lista = useRef<HTMLDivElement>(null);
 
   useEffect(() => { lista.current?.scrollTo({ top: lista.current.scrollHeight, behavior: 'smooth' }); }, [msgs, cargando]);
-  const pose: Pose = cargando || msgs.length ? 'critico' : 'pillo';
-  useEffect(() => { onPose(pose); }, [pose, onPose]);
-
   async function preguntar(pregunta: string) {
     const q = pregunta.trim();
     if (!q || cargando) return;
     const nuevos: Msg[] = [...msgs, { role: 'user', text: q }];
     setMsgs(nuevos); setTexto(''); setAviso(null); setCargando(true);
-    // Eco responde en el propio navegador, con los datos de esta web: sin claves, sin servidor y sin coste.
+    // Diego 24/7 responde en el propio navegador, con los datos de esta web: sin claves, sin servidor y sin coste.
     await new Promise((r) => setTimeout(r, 400));
     setMsgs([...nuevos, { role: 'eco', text: respuestaLocal(nuevos, lang) }]);
     setCargando(false);

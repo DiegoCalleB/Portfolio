@@ -86,12 +86,9 @@ describe('contacto y contadores', () => {
   it('el LinkedIn enlazado es el perfil de Diego', () => {
     expect(contacto.linkedin).toBe('https://www.linkedin.com/in/diego-de-la-calle-berzal/');
   });
-  it('los CV cuelgan de /cv/ y el email es un email', () => {
-    expect(contacto.cv.es.startsWith('/cv/')).toBe(true);
-    expect(contacto.cv.es.endsWith('.pdf')).toBe(true);
-    expect(contacto.cv.en.startsWith('/cv/')).toBe(true);
-    expect(contacto.cv.en.endsWith('.pdf')).toBe(true);
+  it('el email es un email y no se ofrece descarga de CV (decisión de Diego, 28 dic)', () => {
     expect(contacto.email).toContain('@');
+    expect('cv' in contacto).toBe(false);
   });
   it('contadores positivos y etiquetados en los dos idiomas', () => {
     for (const c of contadores) {

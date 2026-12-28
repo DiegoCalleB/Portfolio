@@ -130,3 +130,16 @@ describe('enlaces a repos de GitHub (norma de Diego: solo públicos y sin datos 
     }
   });
 });
+
+describe('permisos de las demos: cada una pide solo lo que necesita', () => {
+  it('solo la demo de Línea Mágica puede usar el micrófono', () => {
+    const conMicro = proyectos.filter((p) => p.permisos?.includes('microphone')).map((p) => p.id);
+    expect(conMicro).toEqual(['lineamagica']);
+    expect(laboratorio.some((a) => a.permisos?.includes('microphone'))).toBe(false);
+  });
+  it('solo la demo de la barbería puede usar la cámara', () => {
+    const conCamara = proyectos.filter((p) => p.permisos?.includes('camera')).map((p) => p.id);
+    expect(conCamara).toEqual(['barberia']);
+    expect(laboratorio.some((a) => a.permisos?.includes('camera'))).toBe(false);
+  });
+});

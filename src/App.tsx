@@ -93,10 +93,16 @@ function Cinta() {
 }
 
 /** Demo en vivo incrustada: se carga solo cuando el visitante la abre. */
-function DemoVivo({ id, url, titulo, t, demoAbierta, setDemoAbierta }: { id: string; url: string; titulo: string; t: Textos; demoAbierta: string | null; setDemoAbierta: (v: string | null) => void }) {
+function DemoVivo({ id, url, titulo, t, demoAbierta, setDemoAbierta, permisos }: { id: string; url: string; titulo: string; t: Textos; demoAbierta: string | null; setDemoAbierta: (v: string | null) => void; permisos?: string }) {
   const abierto = demoAbierta === id;
   const [grande, setGrande] = useState(false);
-  const marco = <iframe src={url} title={titulo} loading="lazy" allow="autoplay; fullscreen; gamepad; camera; microphone" allowFullScreen className="h-full w-full flex-1 border-0 bg-sunken" />;
+  useEffect(() => {
+    if (!grande) return;
+    const alTeclear = (e: KeyboardEvent) => { if (e.key === 'Escape') setGrande(false); };
+    addEventListener('keydown', alTeclear);
+    return () => removeEventListener('keydown', alTeclear);
+  }, [grande]);
+  const marco = <iframe src={url} title={titulo} loading="lazy" allow={permisos ?? 'autoplay; fullscreen; gamepad'} allowFullScreen className="h-full w-full flex-1 border-0 bg-sunken" />;
   return (
     <div className="mt-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -136,8 +142,9 @@ export default function App() {
 
   return (
     <>
+      <a href="#contenido" className="saltar-contenido">{t.saltar}</a>
       <Cabecera t={t} lang={lang} setLang={setLang} tema={tema} setTema={setTema} activa={activa} />
-      <main>
+      <main id="contenido">
         <section id="inicio" className="pb-6 pt-4 sm:pt-10">
           <Contenedor className="grid max-w-3xl grid-cols-1 items-center gap-2">
             <div>
@@ -279,7 +286,7 @@ export default function App() {
                   )}
                   {p.demo && (
                     <div className="lg:col-span-2">
-                      <DemoVivo id={p.id} url={p.demo} titulo={p.nombre} t={t} demoAbierta={demoAbierta} setDemoAbierta={setDemoAbierta} />
+                      <DemoVivo id={p.id} url={p.demo} titulo={p.nombre} t={t} demoAbierta={demoAbierta} setDemoAbierta={setDemoAbierta} permisos={p.permisos} />
                     </div>
                   )}
                 </article>
@@ -305,7 +312,7 @@ export default function App() {
                           <div>{a.url ? <a href={a.url} target="_blank" rel="noopener" className="hover:text-acc-ink">{contenido} ↗</a> : contenido}</div>
                         </div>
                         {a.repo && <p className="mt-2"><a href={a.repo} target="_blank" rel="noopener" className="rounded-pill bg-surface px-2.5 py-1 text-xs font-semibold text-ink-2 transition-colors hover:bg-acc-soft hover:text-acc-ink">{t.proyectos.repo} ↗</a></p>}
-                        {a.demo && <DemoVivo id={a.nombre.es} url={a.demo} titulo={a.nombre[lang]} t={t} demoAbierta={demoAbierta} setDemoAbierta={setDemoAbierta} />}
+                        {a.demo && <DemoVivo id={a.nombre.es} url={a.demo} titulo={a.nombre[lang]} t={t} demoAbierta={demoAbierta} setDemoAbierta={setDemoAbierta} permisos={a.permisos} />}
                       </li>
                     );
                   })}

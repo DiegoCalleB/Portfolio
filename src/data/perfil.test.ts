@@ -160,3 +160,12 @@ describe('las dos apps rescatadas: ESPEJO y MyAIronCoach', () => {
     expect(espejo?.desc.es).toContain('fin de máster');
   });
 });
+
+describe('cada producto con su logo y su marca (norma de Diego)', () => {
+  it('los tres proyectos principales llevan logo', () => {
+    for (const p of proyectos) expect(p.logo, p.id).toBeTruthy();
+  });
+  it('ninguna tarjeta del laboratorio queda con la letra genérica: todas tienen imagen', () => {
+    for (const a of laboratorio) expect(a.imagen, a.nombre.es).toBeTruthy();
+  });
+});

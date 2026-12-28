@@ -112,3 +112,21 @@ describe('formación con su aplicación práctica', () => {
     expect(f?.detalle?.es).toContain('nueve publicaciones en ocho medios');
   });
 });
+
+describe('enlaces a repos de GitHub (norma de Diego: solo públicos y sin datos sensibles)', () => {
+  const conRepo = [...proyectos.filter((p) => p.repo).map((p) => p.repo!), ...laboratorio.filter((a) => a.repo).map((a) => a.repo!)];
+  it('todos los repos enlazados son de su cuenta de GitHub', () => {
+    expect(conRepo.length).toBeGreaterThan(0);
+    for (const r of conRepo) expect(r).toMatch(/^https:\/\/github\.com\/DiegoCalleB\/[\w-]+$/);
+  });
+  it('Línea Mágica enlaza a su repo público', () => {
+    expect(proyectos.find((p) => p.id === 'lineamagica')?.repo).toContain('Juicio-navide-o');
+  });
+  it('sin repo donde hay datos sensibles o de terceros: barbería, Restaurantes, ¡Hecho! y La Cueva', () => {
+    expect(proyectos.find((p) => p.id === 'barberia')?.repo).toBeUndefined();
+    expect(proyectos.find((p) => p.id === 'bandmanager')?.repo).toBeUndefined();
+    for (const n of ['Restaurants', 'Gestión Familiar (¡Hecho!)', 'La Cueva', 'Muebles 3D']) {
+      expect(laboratorio.find((a) => a.nombre.es.includes(n))?.repo).toBeUndefined();
+    }
+  });
+});

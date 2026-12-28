@@ -22,7 +22,7 @@ export const hero = {
     en: '18 years automating real business. Now, with AI agents.',
   } as T,
   bajada: {
-    es: 'Dirijo Data & AI en promoCAR (Kantar Insights), donde sigo programando, y fuera de la oficina construyo productos con IA de principio a fin.',
+    es: 'Lidero Data & AI en promoCAR (Kantar Insights), donde sigo programando, y fuera de la oficina construyo productos con IA de principio a fin.',
     en: 'I lead Data & AI at promoCAR (Kantar Insights), where I still code, and outside the office I build AI products end to end.',
   } as T,
   destacado: { es: 'con agentes de IA.', en: 'with AI agents.' } as T,
@@ -254,7 +254,7 @@ export const lentes: Record<PerfilVisita, { etiqueta: T; texto: T }> = {
   datos: {
     etiqueta: { es: 'Datos e IA', en: 'Data & AI' },
     texto: {
-      es: 'Has venido por los datos: dirijo Data & AI en promoCAR (Kantar) para 20 mercados, y fuera construyo con la misma vara de medir — el directorio de BandsManager ordena más de 8.500 recintos con su fiabilidad a la vista, y en Línea Mágica cada decisión sale de medir el embudo.',
+      es: 'Has venido por los datos: lidero Data & AI en promoCAR (Kantar) para 20 mercados, y fuera construyo con la misma vara de medir — el directorio de BandsManager ordena más de 8.500 recintos con su fiabilidad a la vista, y en Línea Mágica cada decisión sale de medir el embudo.',
       en: 'You came for the data: I lead Data & AI at promoCAR (Kantar) across 20 markets, and I build to the same standard outside work — the BandsManager directory ranks 8,500+ venues with their reliability on display, and every decision at Línea Mágica comes from measuring the funnel.',
     },
   },

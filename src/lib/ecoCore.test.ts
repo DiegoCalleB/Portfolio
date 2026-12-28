@@ -74,16 +74,17 @@ describe('respuestaLocal', () => {
   it('el resumen sin encaje también nombra a Diego en inglés', () => {
     const r = respuestaLocal([{ role: 'user', text: 'What is his favourite colour?' }], 'en');
     expect(r).toContain('Diego');
-    expect(r).toContain('Ask me about his projects');
+    expect(r).toContain('Ask me about my projects');
   });
-  it('Eco habla de Diego en tercera persona, nunca con la voz de la portada', () => {
-    const sinEncaje = respuestaLocal([{ role: 'user', text: '¿Cuál es su color favorito?' }], 'es');
-    expect(sinEncaje).not.toContain('Dirijo Data & AI');
-    const experiencia = respuestaLocal([{ role: 'user', text: '¿Cuál es su experiencia en promoCAR?' }], 'es');
+  it('Diego 24/7 habla en primera persona, como Diego, y se presenta como su agente', () => {
+    const sinEncaje = respuestaLocal([{ role: 'user', text: '¿Cuál es tu color favorito?' }], 'es');
+    expect(sinEncaje).toContain('Diego 24/7');
+    expect(sinEncaje).toContain('Pregúntame por mis proyectos');
+    const experiencia = respuestaLocal([{ role: 'user', text: '¿Cuál es tu experiencia en promoCAR?' }], 'es');
     expect(experiencia).toContain('SQL Server');
-    expect(experiencia).not.toContain('Dirijo Data & AI');
-    const enIngles = respuestaLocal([{ role: 'user', text: 'Tell me about his job' }], 'en');
-    expect(enIngles).not.toContain('I lead Data & AI');
+    expect(experiencia).toContain('Lidero Data & AI');
+    const enIngles = respuestaLocal([{ role: 'user', text: 'Tell me about your job' }], 'en');
+    expect(enIngles).toContain('I lead Data & AI');
   });
   it('sin pregunta del visitante, devuelve el resumen sin romperse', () => {
     expect(respuestaLocal([], 'es')).toContain('Diego');

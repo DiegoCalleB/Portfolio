@@ -2,19 +2,16 @@ import { useEffect, useState } from 'react';
 import type { Lang } from '../data/perfil';
 import type { Textos } from '../data/textos';
 import { EcoChat } from './EcoChat';
-import { EcoPose, type Pose } from './EcoPose';
-
-const POSE_SECCION: Record<string, Pose> = { inicio: 'pillo', promocar: 'critico', proyectos: 'pillo', trayectoria: 'critico', formacion: 'pillo', contacto: 'pillo' };
+import { FOTO_DIEGO } from '../data/fotoDiego';
 const SOMBRA = 'shadow-[0_10px_30px_-10px_rgba(16,18,22,.35)]';
 
 /**
- * El chat de Eco como widget clásico: botón flotante abajo a la derecha que abre un panel.
- * Con el panel cerrado, Eco comenta cada sección al pasar y la conversación se conserva.
+ * El chat de Diego 24/7 como widget clásico: botón flotante con la foto de Diego que abre un panel.
+ * Con el panel cerrado, comenta cada sección al pasar y la conversación se conserva.
  */
 export function EcoWidget({ abierto, setAbierto, seccion, t, lang, oculto }: { abierto: boolean; setAbierto: (a: boolean) => void; seccion: string; t: Textos; lang: Lang; oculto?: boolean }) {
   const [dicho, setDicho] = useState<string | null>(null);
   const [visto, setVisto] = useState(false);
-  const [poseChat, setPoseChat] = useState<Pose>('pillo');
 
   useEffect(() => {
     if (abierto) { setVisto(true); setDicho(null); setTimeout(() => document.getElementById('eco-input')?.focus({ preventScroll: true }), 250); return; }
@@ -35,18 +32,18 @@ export function EcoWidget({ abierto, setAbierto, seccion, t, lang, oculto }: { a
   return (
     <>
       <div
-        role="dialog" aria-label="Eco" inert={!abierto}
+        role="dialog" aria-label="Diego 24/7" inert={!abierto}
         className={`fixed bottom-[5.25rem] right-3 z-40 flex h-[min(34rem,calc(100dvh-7.5rem))] w-[min(24rem,calc(100vw-1.5rem))] origin-bottom-right flex-col rounded-l bg-surface transition-all duration-300 sm:bottom-28 sm:right-5 ${SOMBRA} ${oculto ? 'pointer-events-none opacity-0' : abierto ? 'scale-100 opacity-100' : 'pointer-events-none scale-90 opacity-0'}`}
       >
         <div className="flex items-center gap-3 px-4 pb-2 pt-4 sm:px-5">
-          <EcoPose pose={poseChat} className="size-11" />
+          <img src={FOTO_DIEGO} alt="" aria-hidden className="size-11 shrink-0 rounded-full border border-line object-cover" />
           <div className="mr-auto leading-tight">
-            <p className="font-semibold">Eco</p>
+            <p className="font-semibold">Diego 24/7</p>
             <p className="text-xs text-ink-3">{t.guia.sub}</p>
           </div>
           <button type="button" onClick={() => setAbierto(false)} aria-label={t.guia.cerrar} className="rounded-pill bg-sunken px-3 py-1.5 text-sm text-ink-2 hover:bg-acc-soft hover:text-acc-ink">✕</button>
         </div>
-        <EcoChat t={t.eco} lang={lang} onPose={setPoseChat} />
+        <EcoChat t={t.eco} lang={lang} />
       </div>
 
       <div className={`fixed bottom-3 right-3 z-40 transition-opacity duration-300 sm:bottom-5 sm:right-5 ${oculto ? 'pointer-events-none opacity-0' : ''}`}>
@@ -59,7 +56,7 @@ export function EcoWidget({ abierto, setAbierto, seccion, t, lang, oculto }: { a
             <span className="grid size-full place-items-center rounded-full bg-acc-ink text-xl text-surface">✕</span>
           ) : (
             <>
-              <span className="absolute -inset-x-1 -bottom-1 -top-4 block"><EcoPose pose={POSE_SECCION[seccion] ?? 'pillo'} className="size-full" /></span>
+              <img src={FOTO_DIEGO} alt="" aria-hidden className="size-full rounded-full object-cover" />
               {!visto && <span aria-hidden className="absolute right-0 top-0 size-3.5 rounded-full bg-acc-ink" />}
             </>
           )}

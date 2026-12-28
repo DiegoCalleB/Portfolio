@@ -143,3 +143,20 @@ describe('permisos de las demos: cada una pide solo lo que necesita', () => {
     expect(laboratorio.some((a) => a.permisos?.includes('camera'))).toBe(false);
   });
 });
+
+describe('las dos apps rescatadas: ESPEJO y MyAIronCoach', () => {
+  it('están en el laboratorio con su repo público y la nota honesta de sin despliegue', () => {
+    const espejo = laboratorio.find((a) => a.nombre.es === 'ESPEJO');
+    const coach = laboratorio.find((a) => a.nombre.es === 'MyAIronCoach');
+    expect(espejo?.repo).toContain('Armario_virtual');
+    expect(coach?.repo).toContain('MyAIronCoach');
+    expect(espejo?.nota?.es).toBe('Sin despliegue público');
+    expect(coach?.nota?.es).toBe('Sin despliegue público');
+    expect(espejo?.demo).toBeUndefined();
+    expect(coach?.demo).toBeUndefined();
+  });
+  it('ESPEJO se cuenta como lo que es: el fin de máster de desarrollo con IA', () => {
+    const espejo = laboratorio.find((a) => a.nombre.es === 'ESPEJO');
+    expect(espejo?.desc.es).toContain('fin de máster');
+  });
+});

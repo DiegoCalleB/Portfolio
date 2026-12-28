@@ -113,7 +113,7 @@ function DemoVivo({ id, url, titulo, t, demoAbierta, setDemoAbierta }: { id: str
         {abierto && <a href={url} target="_blank" rel="noopener" className="rounded-pill bg-sunken px-4 py-2 text-sm font-semibold text-ink-2 hover:text-acc-ink">{t.demo.abrir} ↗</a>}
       </div>
       {abierto && !grande && (
-        <div className="mt-3 flex h-[78svh] min-h-[540px] overflow-hidden rounded-m border border-line bg-sunken">
+        <div className="relative left-1/2 mt-3 flex h-[86svh] min-h-[560px] w-[100vw] max-w-[100vw] -translate-x-1/2 overflow-hidden border-y border-line bg-sunken sm:rounded-m sm:border-x lg:left-0 lg:w-full lg:translate-x-0">
           {marco}
         </div>
       )}

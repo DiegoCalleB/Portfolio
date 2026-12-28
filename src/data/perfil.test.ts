@@ -86,9 +86,9 @@ describe('contacto y contadores', () => {
   it('el LinkedIn enlazado es el perfil de Diego', () => {
     expect(contacto.linkedin).toBe('https://www.linkedin.com/in/diego-de-la-calle-berzal/');
   });
-  it('el email es un email y no se ofrece descarga de CV (decisión de Diego, 28 dic)', () => {
-    expect(contacto.email).toContain('@');
+  it('sin email ni descarga de CV en el contacto (decisión de Diego, 28 dic)', () => {
     expect('cv' in contacto).toBe(false);
+    expect('email' in contacto).toBe(false);
   });
   it('contadores positivos y etiquetados en los dos idiomas', () => {
     for (const c of contadores) {
@@ -102,7 +102,8 @@ describe('contacto y contadores', () => {
 describe('fichaParaEco', () => {
   it('lleva el contacto público y ningún teléfono', () => {
     const ficha = fichaParaEco();
-    expect(ficha).toContain(contacto.email);
+    expect(ficha).toContain(contacto.linkedin);
+    expect(ficha).not.toContain('gmail');
     expect(ficha).toContain('BandManager.io');
     expect(ficha).not.toMatch(/\+34/);
     expect(ficha).not.toMatch(/\b\d{9}\b/);

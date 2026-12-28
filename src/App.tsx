@@ -156,7 +156,6 @@ export default function App() {
               <div className="entra mt-7 flex flex-wrap gap-3 [animation-delay:240ms]">
                 <BotonLinkedIn t={t} />
                 <button type="button" onClick={() => setChat(true)} className="rounded-pill bg-sunken px-5 py-2.5 text-[15px] font-semibold hover:bg-acc-soft hover:text-acc-ink">{t.preguntar}</button>
-                <a href="#contacto" className="rounded-pill px-3 py-2.5 text-[15px] font-semibold text-ink-2 hover:text-acc-ink">{t.escribeme}</a>
               </div>
               <nav aria-label={t.selector.titulo} className="entra mt-6 flex flex-wrap items-center gap-2 [animation-delay:320ms]">
                 <span className="text-sm text-ink-3">{t.selector.titulo}:</span>
@@ -379,8 +378,7 @@ export default function App() {
         <Seccion id="contacto" titulo={t.contacto.titulo} sub={t.contacto.sub}>
           <Revelar>
             <div className="flex flex-wrap gap-3">
-              <a href={`mailto:${contacto.email}`} className="rounded-pill bg-acc-ink px-5 py-2.5 text-[15px] font-semibold text-surface">{t.contacto.email}</a>
-              <a href={contacto.linkedin} target="_blank" rel="noopener" className="rounded-pill bg-sunken px-5 py-2.5 text-[15px] font-semibold hover:bg-acc-soft hover:text-acc-ink">{t.contacto.linkedin} ↗</a>
+              <a href={contacto.linkedin} target="_blank" rel="noopener" className="rounded-pill bg-acc-ink px-5 py-2.5 text-[15px] font-semibold text-surface hover:bg-acc-soft hover:text-acc-ink">{t.contacto.linkedin} ↗</a>
             </div>
           </Revelar>
         </Seccion>

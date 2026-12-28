@@ -63,7 +63,8 @@ describe('respuestaLocal', () => {
   });
   it('da el contacto y responde en inglés', () => {
     const r = respuestaLocal([{ role: 'user', text: 'How can I contact Diego?' }], 'en');
-    expect(r).toContain('diego.delacalleb@gmail.com');
+    expect(r).toContain('linkedin.com/in/diego-de-la-calle-berzal');
+    expect(r).not.toContain('gmail');
   });
   it('ante una pregunta sin encaje, devuelve el resumen y temas posibles', () => {
     const r = respuestaLocal([{ role: 'user', text: '¿Cuál es su color favorito?' }], 'es');
@@ -89,7 +90,7 @@ describe('respuestaLocal', () => {
     expect(respuestaLocal([], 'en')).toContain('Diego');
   });
   it('da el contacto en español y cuenta la formación', () => {
-    expect(respuestaLocal([{ role: 'user', text: '¿Cómo puedo contactar con Diego?' }], 'es')).toContain('diego.delacalleb@gmail.com');
+    expect(respuestaLocal([{ role: 'user', text: '¿Cómo puedo contactar con Diego?' }], 'es')).toContain('linkedin.com/in/diego-de-la-calle-berzal');
     expect(respuestaLocal([{ role: 'user', text: '¿Qué estudios tiene?' }], 'es')).toContain('The Big School');
   });
   it('las competencias nombran Azure Content Understanding', () => {

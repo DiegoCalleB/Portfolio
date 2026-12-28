@@ -22,8 +22,8 @@ export const hero = {
     en: '18 years automating real business. Now, with AI agents.',
   } as T,
   bajada: {
-    es: 'Lidero Data & AI en promoCAR (Kantar Insights), donde sigo programando, y fuera de la oficina construyo productos con IA de principio a fin.',
-    en: 'I lead Data & AI at promoCAR (Kantar Insights), where I still code, and outside the office I build AI products end to end.',
+    es: 'Lidero Data & AI en promoCAR (Kantar Insights), donde sigo programando, y fuera del trabajo construyo productos con IA de principio a fin.',
+    en: 'I lead Data & AI at promoCAR (Kantar Insights), where I still code, and outside work I build AI products end to end.',
   } as T,
   destacado: { es: 'con agentes de IA.', en: 'with AI agents.' } as T,
 };
@@ -113,12 +113,12 @@ export const proyectos: Proyecto[] = [
       en: 'A band runs on spreadsheets, scattered messages and emails nobody answers: finding venues, preparing the press kit, closing dates, getting paid and promoting every show ends up spread across ten different places.',
     },
     solucion: {
-      es: 'Una plataforma para llevar la banda entera —directorio de salas y festivales, EPK web, setlists, agenda de conciertos y giras, fans, acuerdos y pagos— con el booking delegado en agentes de IA: descubren salas, redactan el correo y leen las respuestas, y el artista aprueba antes de enviar. Un juez LLM puntúa cada borrador (aprueba con 85/100) y detecta datos inventados; un sistema RAG con pgvector reutiliza los correos que mejor han funcionado. Y un creador y programador de reels mantiene vivas las redes de la banda.',
-      en: 'One platform to run the whole band — a directory of venues and festivals, web EPK, setlists, concert and tour calendar, fans, deals and payments — with booking delegated to AI agents: they discover venues, draft the email and read the replies, and the artist approves before anything is sent. An LLM judge scores every draft (pass at 85/100) and flags fabricated data; a RAG system with pgvector reuses the best-performing emails. And a reels creator and scheduler keeps the band\u2019s socials alive.',
+      es: 'Una plataforma para llevar la banda entera: directorio de salas y festivales, EPK web, setlists, agenda de conciertos y giras, fans, acuerdos y pagos. El booking lo hacen agentes de IA: buscan salas, redactan el correo y leen las respuestas, y el artista aprueba antes de enviar. Un juez LLM puntúa cada borrador (aprueba con 85/100) y caza los datos inventados, y un sistema RAG con pgvector reutiliza los correos que mejor han funcionado. También trae un creador y programador de reels para las redes de la banda.',
+      en: 'One platform to run the whole band: a directory of venues and festivals, web EPK, setlists, concert and tour calendar, fans, deals and payments. AI agents handle the booking: they find venues, draft the email and read the replies, and the artist approves before anything is sent. An LLM judge scores every draft (pass at 85/100) and catches fabricated data, and a RAG system with pgvector reuses the emails that worked best. It also includes a reels creator and scheduler for the band\u2019s socials.',
     },
     resultado: {
-      es: 'El directorio público suma más de 8.500 recintos de música en directo en España, cada uno con su nivel de fiabilidad a la vista y su asistente Eco respondiendo dudas desde los datos reales de la ficha. El booking con IA está publicado y en uso con los primeros artistas, y el producto entero se puede recorrer en su demo pública, sin registro. Seguridad desde el diseño (OWASP Top 10 y OWASP para LLM): aislamiento por banda con RLS, defensa contra prompt injection, protección SSRF y escaneo de secretos en CI.',
-      en: 'The public directory lists 8,500+ live-music venues across Spain, each with its reliability level on display and its own Eco assistant answering questions from the venue\u2019s real data. The AI booking is live and in use with its first artists, and the whole product can be explored in its public demo, no sign-up needed. Security by design (OWASP Top 10 and OWASP for LLMs): per-band isolation with RLS, prompt-injection defense, SSRF protection and secret scanning in CI.',
+      es: 'El directorio público suma más de 8.500 recintos de música en directo en España, cada uno con su nivel de fiabilidad a la vista y su asistente Eco, que responde dudas con los datos reales de la ficha. El booking con IA está publicado y lo están usando los primeros artistas, y todo el producto se puede recorrer en su demo pública, sin registrarse. La seguridad va desde el diseño (OWASP Top 10 y OWASP para LLM): aislamiento por banda con RLS, defensa contra prompt injection, protección SSRF y escaneo de secretos en CI.',
+      en: 'The public directory lists 8,500+ live-music venues across Spain, each with its reliability level on display and its own Eco assistant, which answers questions from the venue\u2019s real data. The AI booking is live and its first artists are using it, and the whole product can be explored in its public demo, no sign-up needed. Security is built in from the design (OWASP Top 10 and OWASP for LLMs): per-band isolation with RLS, prompt-injection defense, SSRF protection and secret scanning in CI.',
     },
     stack: ['TypeScript', 'React 19', 'Express', 'Supabase', 'pgvector', 'Gemini', 'Replicate', 'fal.ai', 'Stripe', 'Railway', 'GitHub Actions'],
     img: '/img/bandmanager.webp', imgMovil: '/img/bandmanager-movil.webp',
@@ -135,8 +135,8 @@ export const proyectos: Proyecto[] = [
       en: 'A web app where parents reply live from their phone as Santa Claus, the Three Wise Men, the Tooth Mouse or a mischievous elf — plus regional figures such as Olentzero, the Tió de Nadal and the Apalpador — in a private chat with their child.',
     },
     resultado: {
-      es: 'Más de 640 portales creados en la campaña de Reyes y más de 470 peques hablando en directo con sus seres. Precio simple: los dos primeros seres son gratis y el tercero es un pase único de 3,99 €, con pagos por Stripe; estas Navidades ha estrenado además el Pase anual del Ratoncito Pérez. Privacidad desde el diseño: sin registro y solo el nombre de pila. Y marketing hecho por mí de principio a fin: estrategia de contenidos pensada para compartirse, nueve publicaciones en ocho medios y agendas de ocio familiar, comunidad propia en TikTok (782 seguidores) e Instagram (11.600 visualizaciones en 30 días), con una inversión en medios pagados mínima — y hasta ChatGPT ha empezado a traer familias: su primer portal llegó en plena Navidad.',
-      en: '640+ portals created in the Three Kings campaign and 470+ children talking live with their characters. Simple pricing: the first two characters are free and the third is a one-off €3.99 pass, paid via Stripe; this Christmas it also launched the Tooth Mouse annual pass. Privacy by design: no sign-up, first name only. And marketing run by me end to end: a content strategy built to be shared, nine features across eight family-leisure outlets and listings, my own community on TikTok (782 followers) and Instagram (11,600 views in 30 days), with minimal paid-media spend — and even ChatGPT has started bringing families in: its first portal arrived right in the middle of Christmas.',
+      es: 'Más de 640 portales creados en la campaña de Reyes y más de 470 peques hablando en directo con sus seres. El precio es simple: los dos primeros seres son gratis y el tercero es un pase único de 3,99 €, con pagos por Stripe; estas Navidades ha estrenado además el Pase anual del Ratoncito Pérez. Privacidad desde el diseño: sin registro y solo el nombre de pila. El marketing lo hago yo de principio a fin: contenidos pensados para compartirse, nueve publicaciones en ocho medios y agendas de ocio familiar, comunidad en TikTok (782 seguidores) e Instagram (11.600 visualizaciones en 30 días) y muy poco gasto en medios pagados. Hasta ChatGPT ha empezado a traer familias: su primer portal llegó en plena Navidad.',
+      en: '640+ portals created in the Three Kings campaign and 470+ children talking live with their characters. Pricing is simple: the first two characters are free and the third is a one-off €3.99 pass, paid via Stripe; this Christmas it also launched the Tooth Mouse annual pass. Privacy by design: no sign-up, first name only. I run the marketing myself, end to end: content made to be shared, nine features across eight family-leisure outlets and listings, a community on TikTok (782 followers) and Instagram (11,600 views in 30 days) and very little paid-media spend. Even ChatGPT has started bringing families in: its first portal arrived right in the middle of Christmas.',
     },
     stack: ['Next.js', 'Stripe', 'Railway'],
     img: IMG_LINEA, imgMovil: IMG_LINEA, anchoMovil: true, demo: 'https://www.lineamagica.es/embed/voz', perfiles: ['producto'], sociales: [{ red: 'Instagram', url: 'https://www.instagram.com/lineamagica.es' }, { red: 'TikTok', url: 'https://www.tiktok.com/@lnea.mgica' }],
@@ -254,22 +254,22 @@ export const lentes: Record<PerfilVisita, { etiqueta: T; texto: T }> = {
   datos: {
     etiqueta: { es: 'Datos e IA', en: 'Data & AI' },
     texto: {
-      es: 'Has venido por los datos: lidero Data & AI en promoCAR (Kantar) para más de 20 mercados, y fuera construyo con la misma vara de medir — el directorio de BandsManager ordena más de 8.500 recintos con su fiabilidad a la vista, y en Línea Mágica cada decisión sale de medir el embudo.',
-      en: 'You came for the data: I lead Data & AI at promoCAR (Kantar) across 20 markets, and I build to the same standard outside work — the BandsManager directory ranks 8,500+ venues with their reliability on display, and every decision at Línea Mágica comes from measuring the funnel.',
+      es: 'Lidero Data & AI en promoCAR (Kantar) para más de 20 mercados, y en mis proyectos mido igual: el directorio de BandsManager ordena más de 8.500 recintos con la fiabilidad de cada uno a la vista, y en Línea Mágica decido mirando los números del embudo.',
+      en: 'I lead Data & AI at promoCAR (Kantar) across 20+ markets, and I measure my own projects the same way: the BandsManager directory ranks 8,500+ venues with each one\u2019s reliability on display, and at Línea Mágica I decide by looking at the funnel numbers.',
     },
   },
   producto: {
     etiqueta: { es: 'Producto', en: 'Product' },
     texto: {
-      es: 'Has venido por el producto: diseño, construyo y lanzo productos completos en solitario, con usuarios reales y pagos por Stripe — Línea Mágica, BandsManager y un estilista con IA para barberías. Varios se prueban aquí mismo, sin salir de la página.',
-      en: 'You came for the product: I design, build and ship complete products solo, with real users and Stripe payments — Línea Mágica, BandsManager and an AI stylist for barbershops. Several can be tried right here, without leaving the page.',
+      es: 'Diseño, construyo y lanzo productos completos yo solo, con usuarios reales y pagos por Stripe: Línea Mágica, BandsManager y un estilista con IA para barberías. Varios se pueden probar aquí mismo, sin salir de la página.',
+      en: 'I design, build and ship complete products on my own, with real users and Stripe payments: Línea Mágica, BandsManager and an AI stylist for barbershops. Several can be tried right here, without leaving the page.',
     },
   },
   juegos: {
     etiqueta: { es: 'Juegos', en: 'Games' },
     texto: {
-      es: 'Has venido por los juegos: publico en Google Play y prototipo sin parar. La Cueva, Six Seven y Draw Race se juegan aquí mismo, dentro de esta página; Scroll Challenge ya está en la tienda y Six Seven va camino de ella.',
-      en: 'You came for the games: I publish on Google Play and prototype non-stop. La Cueva, Six Seven and Draw Race are playable right here, inside this page; Scroll Challenge is already on the store and Six Seven is on its way there.',
+      es: 'Publico juegos en Google Play y no paro de prototipar. La Cueva, Six Seven y Draw Race se juegan aquí mismo, dentro de esta página; Scroll Challenge ya está en la tienda y Six Seven va de camino.',
+      en: 'I publish games on Google Play and keep prototyping. La Cueva, Six Seven and Draw Race are playable right here, inside this page; Scroll Challenge is already on the store and Six Seven is on its way.',
     },
   },
 };

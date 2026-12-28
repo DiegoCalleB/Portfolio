@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { competencias, contacto, contadores, fichaParaEco, laboratorio, lentes, proyectos, responsabilidad, ticker, type PerfilVisita } from './perfil';
+import { competencias, contacto, contadores, fichaParaEco, laboratorio, proyectos, responsabilidad, ticker, type PerfilVisita } from './perfil';
 
 const PERFILES: PerfilVisita[] = ['datos', 'producto', 'juegos'];
 const esHttps = (u?: string) => u === undefined || u.startsWith('https://');
@@ -42,17 +42,6 @@ describe('laboratorio', () => {
   });
 });
 
-describe('vistas por perfil', () => {
-  it('las lentes son exactamente las tres vistas, con etiqueta y texto', () => {
-    expect(Object.keys(lentes).sort()).toEqual([...PERFILES].sort());
-    for (const k of PERFILES) {
-      expect(lentes[k].etiqueta.es.length).toBeGreaterThan(0);
-      expect(lentes[k].etiqueta.en.length).toBeGreaterThan(0);
-      expect(lentes[k].texto.es.length).toBeGreaterThan(0);
-      expect(lentes[k].texto.en.length).toBeGreaterThan(0);
-    }
-  });
-});
 
 describe('promoCAR', () => {
   it('las cuatro áreas de responsabilidad están completas', () => {

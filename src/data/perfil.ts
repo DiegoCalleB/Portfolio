@@ -249,27 +249,3 @@ export function fichaParaEco(): string {
   ];
   return lineas.join('\n');
 }
-
-export const lentes: Record<PerfilVisita, { etiqueta: T; texto: T }> = {
-  datos: {
-    etiqueta: { es: 'Datos e IA', en: 'Data & AI' },
-    texto: {
-      es: 'Lidero Data & AI en promoCAR (Kantar) para más de 20 mercados, y en mis proyectos mido igual: el directorio de BandsManager ordena más de 8.500 recintos con la fiabilidad de cada uno a la vista, y en Línea Mágica decido mirando los números del embudo.',
-      en: 'I lead Data & AI at promoCAR (Kantar) across 20+ markets, and I measure my own projects the same way: the BandsManager directory ranks 8,500+ venues with each one\u2019s reliability on display, and at Línea Mágica I decide by looking at the funnel numbers.',
-    },
-  },
-  producto: {
-    etiqueta: { es: 'Producto', en: 'Product' },
-    texto: {
-      es: 'Diseño, construyo y lanzo productos completos yo solo, con usuarios reales y pagos por Stripe: Línea Mágica, BandsManager y un estilista con IA para barberías. Varios se pueden probar aquí mismo, sin salir de la página.',
-      en: 'I design, build and ship complete products on my own, with real users and Stripe payments: Línea Mágica, BandsManager and an AI stylist for barbershops. Several can be tried right here, without leaving the page.',
-    },
-  },
-  juegos: {
-    etiqueta: { es: 'Juegos', en: 'Games' },
-    texto: {
-      es: 'Publico juegos en Google Play y no paro de prototipar. La Cueva, Six Seven y Draw Race se juegan aquí mismo, dentro de esta página; Scroll Challenge ya está en la tienda y Six Seven va de camino.',
-      en: 'I publish games on Google Play and keep prototyping. La Cueva, Six Seven and Draw Race are playable right here, inside this page; Scroll Challenge is already on the store and Six Seven is on its way.',
-    },
-  },
-};

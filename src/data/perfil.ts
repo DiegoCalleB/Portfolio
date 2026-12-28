@@ -132,14 +132,14 @@ export const proyectos: Proyecto[] = [
       en: "Christmas magic doesn't last and letters never write back.",
     },
     solucion: {
-      es: 'Una web en la que madres y padres contestan en directo desde el móvil como Papá Noel, los Reyes Magos, el Ratoncito Pérez o un elfo travieso —y los seres regionales: Olentzero, Tió de Nadal y Apalpador—, en un chat privado con su peque.',
-      en: 'A web app where parents reply live from their phone as Santa Claus, the Three Wise Men, the Tooth Mouse or a mischievous elf — plus regional figures such as Olentzero, the Tió de Nadal and the Apalpador — in a private chat with their child.',
+      es: 'Una web en la que madres y padres contestan en directo desde el móvil como Papá Noel, los Reyes Magos, el Ratoncito Pérez o un elfo travieso —y los seres regionales: Olentzero, Tió de Nadal y Apalpador—, en un chat privado con su peque. Y cada ser tiene su voz: los mensajes se escuchan con la voz del personaje, generada con ElevenLabs y elegida una a una, también en euskera, catalán y gallego para los seres regionales.',
+      en: 'A web app where parents reply live from their phone as Santa Claus, the Three Wise Men, the Tooth Mouse or a mischievous elf — plus regional figures such as Olentzero, the Tió de Nadal and the Apalpador — in a private chat with their child. And every character has its own voice: messages are heard in the character\'s voice, generated with ElevenLabs and cast one by one, including Basque, Catalan and Galician for the regional figures.',
     },
     resultado: {
       es: 'Más de 640 portales creados en la campaña de Reyes y más de 470 peques hablando en directo con sus seres. El precio es simple: los dos primeros seres son gratis y el tercero es un pase único de 3,99 €, con pagos por Stripe; estas Navidades ha estrenado además el Pase anual del Ratoncito Pérez. Privacidad desde el diseño: sin registro y solo el nombre de pila. El marketing lo hago yo de principio a fin: contenidos pensados para compartirse, nueve publicaciones en ocho medios y agendas de ocio familiar, comunidad en TikTok (782 seguidores) e Instagram (11.600 visualizaciones en 30 días) y muy poco gasto en medios pagados. Hasta ChatGPT ha empezado a traer familias: su primer portal llegó en plena Navidad.',
       en: '640+ portals created in the Three Kings campaign and 470+ children talking live with their characters. Pricing is simple: the first two characters are free and the third is a one-off €3.99 pass, paid via Stripe; this Christmas it also launched the Tooth Mouse annual pass. Privacy by design: no sign-up, first name only. I run the marketing myself, end to end: content made to be shared, nine features across eight family-leisure outlets and listings, a community on TikTok (782 followers) and Instagram (11,600 views in 30 days) and very little paid-media spend. Even ChatGPT has started bringing families in: its first portal arrived right in the middle of Christmas.',
     },
-    stack: ['Next.js', 'Stripe', 'Railway'],
+    stack: ['Next.js', 'ElevenLabs', 'Stripe', 'Railway'],
     img: IMG_LINEA, imgMovil: IMG_LINEA, anchoMovil: true, demo: 'https://www.lineamagica.es/embed/voz', permisos: 'autoplay; fullscreen; gamepad; microphone', perfiles: ['producto'], sociales: [{ red: 'Instagram', url: 'https://www.instagram.com/lineamagica.es' }, { red: 'TikTok', url: 'https://www.tiktok.com/@lnea.mgica' }],
   },
   {

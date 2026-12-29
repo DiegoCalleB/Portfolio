@@ -164,9 +164,11 @@ describe('las dos apps rescatadas: ESPEJO y MyAIronCoach', () => {
     expect(espejo?.demo).toBeUndefined();
     expect(coach?.demo).toBeUndefined();
   });
-  it('ESPEJO se cuenta como lo que es: el fin de máster de desarrollo con IA', () => {
+  it('ESPEJO no se vende como fin de máster: el TFM de Diego fue BandManager (corrección suya)', () => {
     const espejo = laboratorio.find((a) => a.nombre.es === 'ESPEJO');
-    expect(espejo?.desc.es).toContain('fin de máster');
+    expect(espejo?.desc.es).not.toContain('fin de máster');
+    expect(espejo?.desc.en).not.toContain('final project');
+    expect(espejo?.desc.es).toContain('visión artificial');
   });
 });
 

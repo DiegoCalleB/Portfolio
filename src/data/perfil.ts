@@ -102,7 +102,7 @@ export type PerfilVisita = 'datos' | 'producto' | 'juegos';
 
 export type Proyecto = {
   id: string; nombre: string; url?: string; etiqueta: T; periodo: string;
-  problema: T; solucion: T; resultado: T; stack: string[]; img?: string; imgMovil?: string; anchoMovil?: boolean; demo?: string; repo?: string; permisos?: string; logo?: string; logoVideo?: string; perfiles?: PerfilVisita[]; sociales?: { red: string; url: string }[];
+  problema: T; solucion: T; resultado: T; stack: string[]; img?: string; imgMovil?: string; anchoMovil?: boolean; demo?: string; demoDoble?: { padres: string; peque: string }; repo?: string; permisos?: string; logo?: string; logoVideo?: string; perfiles?: PerfilVisita[]; sociales?: { red: string; url: string }[];
 };
 
 export const proyectos: Proyecto[] = [
@@ -140,7 +140,7 @@ export const proyectos: Proyecto[] = [
       en: '{portales}+ portals created in the Three Kings campaign and {peques}+ children talking live with their characters. Pricing is simple: the first two characters are free and the third is a one-off €3.99 pass, paid via Stripe; this Christmas it also launched the Tooth Mouse annual pass. Privacy by design: no sign-up, first name only. I run the marketing myself, end to end: content made to be shared, nine features across eight family-leisure outlets and listings, a community on TikTok ({tiktok} followers) and Instagram (11,600 views in 30 days) and very little paid-media spend. Even ChatGPT has started bringing families in: its first portal arrived right in the middle of Christmas.',
     },
     stack: ['Next.js', 'ElevenLabs', 'Stripe', 'Railway'],
-    img: IMG_LINEA, imgMovil: IMG_LINEA, anchoMovil: true, demo: 'https://www.lineamagica.es/embed/voz', permisos: 'autoplay; fullscreen; gamepad; microphone', perfiles: ['producto'], sociales: [{ red: 'Instagram', url: 'https://www.instagram.com/lineamagica.es' }, { red: 'TikTok', url: 'https://www.tiktok.com/@lnea.mgica' }],
+    img: IMG_LINEA, imgMovil: IMG_LINEA, anchoMovil: true, demoDoble: { padres: 'https://www.lineamagica.es/embed/demo/portfolio/padres', peque: 'https://www.lineamagica.es/embed/demo/portfolio/peque' }, permisos: 'autoplay; fullscreen; gamepad; microphone', perfiles: ['producto'], sociales: [{ red: 'Instagram', url: 'https://www.instagram.com/lineamagica.es' }, { red: 'TikTok', url: 'https://www.tiktok.com/@lnea.mgica' }],
   },
   {
     id: 'barberia', nombre: 'Estilista IA para barberías', logo: ICONO_BARBERIA, url: 'https://barberia-seubast.vercel.app', demo: 'https://barberia-seubast.vercel.app', permisos: 'autoplay; fullscreen; gamepad; camera', perfiles: ['producto'], img: IMG_BARBERIA, periodo: '2026',

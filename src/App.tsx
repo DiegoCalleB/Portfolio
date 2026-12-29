@@ -94,7 +94,7 @@ function Cinta() {
 }
 
 /** Demo en vivo incrustada: se carga solo cuando el visitante la abre. */
-function DemoVivo({ id, url, titulo, t, demoAbierta, setDemoAbierta, permisos }: { id: string; url: string; titulo: string; t: Textos; demoAbierta: string | null; setDemoAbierta: (v: string | null) => void; permisos?: string }) {
+function DemoVivo({ id, url, titulo, t, demoAbierta, setDemoAbierta, permisos, doble }: { id: string; url: string; titulo: string; t: Textos; demoAbierta: string | null; setDemoAbierta: (v: string | null) => void; permisos?: string; doble?: { padres: string; peque: string } }) {
   const abierto = demoAbierta === id;
   const [grande, setGrande] = useState(false);
   useEffect(() => {
@@ -103,7 +103,16 @@ function DemoVivo({ id, url, titulo, t, demoAbierta, setDemoAbierta, permisos }:
     addEventListener('keydown', alTeclear);
     return () => removeEventListener('keydown', alTeclear);
   }, [grande]);
-  const marco = <iframe src={url} title={titulo} loading="lazy" allow={permisos ?? 'autoplay; fullscreen; gamepad'} allowFullScreen className="h-full w-full flex-1 border-0 bg-sunken" />;
+  const marco = doble ? (
+    <div className="flex min-h-0 flex-1 flex-col gap-px bg-line sm:flex-row">
+      {([['padres', doble.padres], ['peque', doble.peque]] as const).map(([k, src]) => (
+        <div key={k} className="flex min-h-0 flex-1 flex-col bg-sunken sm:min-w-0">
+          <p className="border-b border-line bg-surface px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-ink-2">{t.demo[k]}</p>
+          <iframe src={src} title={`${titulo} — ${t.demo[k]}`} loading="lazy" allow={permisos ?? 'autoplay; fullscreen; gamepad'} allowFullScreen className="h-full w-full flex-1 border-0 bg-sunken" />
+        </div>
+      ))}
+    </div>
+  ) : <iframe src={url} title={titulo} loading="lazy" allow={permisos ?? 'autoplay; fullscreen; gamepad'} allowFullScreen className="h-full w-full flex-1 border-0 bg-sunken" />;
   return (
     <div className="mt-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -245,9 +254,9 @@ export default function App() {
                       </div>
                     </figure>
                   )}
-                  {p.demo && (
+                  {(p.demo || p.demoDoble) && (
                     <div className="lg:col-span-2">
-                      <DemoVivo id={p.id} url={p.demo} titulo={p.nombre} t={t} demoAbierta={demoAbierta} setDemoAbierta={setDemoAbierta} permisos={p.permisos} />
+                      <DemoVivo id={p.id} url={p.demo ?? p.url ?? p.demoDoble?.padres ?? ''} titulo={p.nombre} t={t} demoAbierta={demoAbierta} setDemoAbierta={setDemoAbierta} permisos={p.permisos} doble={p.demoDoble} />
                     </div>
                   )}
                 </article>

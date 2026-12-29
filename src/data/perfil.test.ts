@@ -184,3 +184,17 @@ describe('cada producto con su logo y su marca (norma de Diego)', () => {
     for (const a of laboratorio) expect(a.imagen, a.nombre.es).toBeTruthy();
   });
 });
+
+describe('la demo doble de Línea Mágica (panel de padres + pantalla del peque)', () => {
+  it('apunta a las dos vistas oficiales del portal demo compartido', () => {
+    const lm = proyectos.find((p) => p.id === 'lineamagica');
+    expect(lm?.demoDoble).toEqual({
+      padres: 'https://www.lineamagica.es/embed/demo/portfolio/padres',
+      peque: 'https://www.lineamagica.es/embed/demo/portfolio/peque',
+    });
+    expect(lm?.demo).toBeUndefined();
+  });
+  it('es la única demo doble del portfolio', () => {
+    expect(proyectos.filter((p) => p.demoDoble).map((p) => p.id)).toEqual(['lineamagica']);
+  });
+});

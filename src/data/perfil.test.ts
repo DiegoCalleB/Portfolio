@@ -154,9 +154,9 @@ describe('Línea Mágica nombra a ElevenLabs (sus voces son el producto)', () =>
   });
 });
 
-describe('las dos apps rescatadas: ESPEJO y MyAIronCoach', () => {
+describe('las dos apps rescatadas: Armario Virtual y MyAIronCoach', () => {
   it('están en el laboratorio con su repo público y la nota honesta de sin despliegue', () => {
-    const espejo = laboratorio.find((a) => a.nombre.es === 'ESPEJO');
+    const espejo = laboratorio.find((a) => a.nombre.es === 'Armario Virtual');
     const coach = laboratorio.find((a) => a.nombre.es === 'MyAIronCoach');
     expect(espejo?.repo).toContain('Armario_virtual');
     expect(coach?.repo).toContain('MyAIronCoach');
@@ -165,8 +165,8 @@ describe('las dos apps rescatadas: ESPEJO y MyAIronCoach', () => {
     expect(espejo?.demo).toBeUndefined();
     expect(coach?.demo).toBeUndefined();
   });
-  it('ESPEJO no se vende como fin de máster: el TFM de Diego fue BandManager (corrección suya)', () => {
-    const espejo = laboratorio.find((a) => a.nombre.es === 'ESPEJO');
+  it('Armario Virtual no se vende como fin de máster: el TFM de Diego fue BandManager (corrección suya)', () => {
+    const espejo = laboratorio.find((a) => a.nombre.es === 'Armario Virtual');
     expect(espejo?.desc.es).not.toContain('fin de máster');
     expect(espejo?.desc.en).not.toContain('final project');
     expect(espejo?.desc.es).toContain('visión artificial');

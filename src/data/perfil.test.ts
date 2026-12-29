@@ -180,17 +180,14 @@ describe('cada producto con su logo y su marca (norma de Diego)', () => {
       else expect(p.logoVideo, p.id).toBeUndefined();
     }
   });
-  it('logo en los proyectos solo si es su marca real; la Barbería espera la suya (directiva del 29 dic)', () => {
+  it('todos los proyectos llevan imagen: marca real o la visual propia de su producto (exigencia de Diego del 29 dic)', () => {
     for (const p of proyectos) {
-      if (p.id === 'barberia') expect(p.logo, p.id).toBeUndefined();
-      else expect(p.logo, p.id).toBeTruthy();
+      expect(p.logo, p.id).toBeTruthy();
     }
   });
-  it('imagen solo donde hay marca real; sin marca, la letra de reserva (directiva de Diego del 29 dic)', () => {
-    const sinMarca = ['ESPEJO', 'MyAIronCoach', 'Muebles 3D', '¿Pero qué dices?'];
+  it('todas las piezas del laboratorio llevan imagen: marca real, arte del producto o su monograma (exigencia de Diego del 29 dic)', () => {
     for (const a of laboratorio) {
-      if (sinMarca.includes(a.nombre.es)) expect(a.imagen, a.nombre.es).toBeUndefined();
-      else expect(a.imagen, a.nombre.es).toBeTruthy();
+      expect(a.imagen, a.nombre.es).toBeTruthy();
     }
   });
 });

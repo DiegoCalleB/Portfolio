@@ -108,7 +108,7 @@ function DemoVivo({ id, url, titulo, t, demoAbierta, setDemoAbierta, permisos, d
       {([['padres', doble.padres], ['peque', doble.peque]] as const).map(([k, src]) => (
         <div key={k} className="flex min-h-0 flex-1 flex-col bg-sunken sm:min-w-0">
           <p className="border-b border-line bg-surface px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-ink-2">{t.demo[k]}</p>
-          <iframe src={src} title={`${titulo} — ${t.demo[k]}`} loading="lazy" allow={permisos ?? 'autoplay; fullscreen; gamepad'} allowFullScreen className="h-full w-full flex-1 border-0 bg-sunken" />
+          <iframe src={src} title={`${titulo} — ${t.demo[k]}`} allow={permisos ?? 'autoplay; fullscreen; gamepad'} allowFullScreen className="h-full w-full flex-1 border-0 bg-sunken" />
         </div>
       ))}
     </div>

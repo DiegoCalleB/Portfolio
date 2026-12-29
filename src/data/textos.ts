@@ -9,7 +9,7 @@ export const textos = {
     demo: { probar: 'Probar aquí', cerrar: 'Cerrar la demo', abrir: 'Abrir en su sitio', grande: 'Pantalla completa', padres: 'Panel de padres', peque: 'Pantalla del peque' },
     selector: { titulo: 'Ir a', promocar: 'Profesional', apps: 'Mis apps', juegos: 'Mis juegos', todo: 'Todo' },
     guia: {
-      hola: '¡Hola! Soy Diego 24/7. Pregúntame lo que quieras: lo sé todo de mí 😄', sub: 'Agente de IA de Diego', abrir: 'Abrir el chat con Diego 24/7', cerrar: 'Cerrar el chat',
+      hola: '¡Hola! Soy Diego 24/7. Pregúntame lo que quieras: lo sé todo de mí 😄', sub: 'Agente de IA de Diego', abrir: 'Abrir el chat con Diego 24/7', cerrar: 'Cerrar el chat', ampliar: 'Ampliar el chat', reducir: 'Reducir el chat',
       frases: {
         promocar: '17 años en la misma empresa. Oficio… y fidelidad.',
         proyectos: 'Productos de verdad, publicados. Echa un vistazo.',
@@ -46,7 +46,7 @@ export const textos = {
     demo: { probar: 'Try it here', cerrar: 'Close the demo', abrir: 'Open on its site', grande: 'Full screen', padres: 'Parents’ panel', peque: 'Child’s screen' },
     selector: { titulo: 'Go to', promocar: 'Professional', apps: 'My apps', juegos: 'My games', todo: 'All' },
     guia: {
-      hola: "Hi! I'm Diego 24/7. Ask me anything: I know everything about myself 😄", sub: "Diego's AI agent", abrir: 'Open the chat with Diego 24/7', cerrar: 'Close the chat',
+      hola: "Hi! I'm Diego 24/7. Ask me anything: I know everything about myself 😄", sub: "Diego's AI agent", abrir: 'Open the chat with Diego 24/7', cerrar: 'Close the chat', ampliar: 'Expand the chat', reducir: 'Shrink the chat',
       frases: {
         promocar: '17 years at one company. That takes craft… and loyalty.',
         proyectos: 'Real products, live. Have a look.',

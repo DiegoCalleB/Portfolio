@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { formatearCifra, obtenerStatsMagica, sustituirCifras, type StatsMagica } from './lib/cifras';
+import { anclaDe } from './lib/anclas';
 import { FOTO_DIEGO } from './data/fotoDiego';
 import { casosPromocar, competencias, contacto, formacion, hero, laboratorio, proyectos, responsabilidad, sobreMi, ticker, trayectoria, type Lang } from './data/perfil';
 import { textos, type Textos } from './data/textos';
@@ -185,9 +186,36 @@ export default function App() {
 
         <Seccion id="proyectos" modulo="proyectos" titulo={t.proyectos.titulo} sub={t.proyectos.sub}>
           <div className="flex flex-col gap-6">
+            <div>
+              <p className="text-sm text-ink-2">{t.proyectos.vistazo}</p>
+              <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+                {proyectos.map((p) => (
+                  <li key={p.id}>
+                    <a href={`#pieza-${p.id}`} className="flex h-full items-center gap-3 rounded-m bg-surface px-3.5 py-3 transition-colors hover:bg-acc-soft">
+                      {p.logo && <img src={p.logo} alt="" className="size-10 shrink-0 rounded-m object-cover" />}
+                      <span className="min-w-0">
+                        <span className="block text-sm font-semibold leading-tight">{p.nombre}</span>
+                        <span className="block text-xs leading-snug text-ink-2">{p.gancho[lang]}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+                {laboratorio.map((a) => (
+                  <li key={a.nombre.es}>
+                    <a href={`#pieza-${anclaDe(a.nombre.es)}`} onClick={() => setFiltro('todo')} className="flex h-full items-center gap-3 rounded-m bg-surface px-3.5 py-3 transition-colors hover:bg-acc-soft">
+                      {a.imagen ? <img src={a.imagen} alt="" loading="lazy" className="size-10 shrink-0 rounded-m object-cover" /> : <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-m bg-acc-soft text-base font-bold text-acc-ink">{a.nombre.es.charAt(0)}</span>}
+                      <span className="min-w-0">
+                        <span className="block text-sm font-semibold leading-tight">{a.nombre[lang]}</span>
+                        <span className="block text-xs leading-snug text-ink-2">{a.gancho[lang]}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
             {proyectos.map((p, i) => (
               <Revelar key={p.id}>
-                <article className={`group grid gap-6 rounded-l bg-surface p-5 sm:p-7 ${p.img ? `lg:grid-cols-2 lg:gap-10 ${i % 2 ? 'lg:[&>figure]:order-first' : ''}` : ''}`}>
+                <article id={`pieza-${p.id}`} className={`scroll-mt-24 group grid gap-6 rounded-l bg-surface p-5 sm:p-7 ${p.img ? `lg:grid-cols-2 lg:gap-10 ${i % 2 ? 'lg:[&>figure]:order-first' : ''}` : ''}`}>
                   <div>
                     <div className="flex items-center gap-3.5">
                       {p.logoVideo
@@ -276,7 +304,7 @@ export default function App() {
                   {laboratorio.filter((a) => filtro === 'todo' || a.tipo === filtro).map((a) => {
                     const contenido = (<><span className="font-semibold">{a.nombre[lang]}</span><span className="text-ink-2"> · {a.desc[lang]}</span>{a.nota && <span className="mt-1.5 block w-fit rounded-pill bg-acc-soft px-2 py-0.5 text-xs text-acc-ink">{a.nota[lang]}</span>}</>);
                     return (
-                      <li key={a.nombre.es} className={`min-w-0 rounded-m bg-sunken px-4 py-3 text-sm ${demoAbierta === a.nombre.es ? 'sm:col-span-2 lg:col-span-3' : ''}`}>
+                      <li key={a.nombre.es} id={`pieza-${anclaDe(a.nombre.es)}`} className={`scroll-mt-24 min-w-0 rounded-m bg-sunken px-4 py-3 text-sm ${demoAbierta === a.nombre.es ? 'sm:col-span-2 lg:col-span-3' : ''}`}>
                         <div className="flex items-center gap-3">
                           {a.imagen ? <img src={a.imagen} alt="" loading="lazy" className="size-11 shrink-0 rounded-m object-cover" /> : <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-m bg-acc-soft text-lg font-bold text-acc-ink">{a.nombre.es.charAt(0)}</span>}
                           <div>{a.url ? <a href={a.url} target="_blank" rel="noopener" className="hover:text-acc-ink">{contenido} ↗</a> : contenido}</div>

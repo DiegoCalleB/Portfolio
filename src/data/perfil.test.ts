@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { competencias, contacto, contadores, fichaParaEco, formacion, laboratorio, proyectos, responsabilidad, ticker, type PerfilVisita } from './perfil';
+import { anclaDe } from '../lib/anclas';
 
 const PERFILES: PerfilVisita[] = ['datos', 'producto', 'juegos'];
 const esHttps = (u?: string) => u === undefined || u.startsWith('https://');
@@ -198,5 +199,21 @@ describe('la demo doble de Línea Mágica (panel de padres + pantalla del peque)
   });
   it('es la única demo doble del portfolio', () => {
     expect(proyectos.filter((p) => p.demoDoble).map((p) => p.id)).toEqual(['lineamagica']);
+  });
+
+  it('cada pieza tiene su gancho corto para el índice «De un vistazo», en los dos idiomas', () => {
+    for (const p of proyectos) {
+      expect(p.gancho.es.length).toBeGreaterThan(8);
+      expect(p.gancho.en.length).toBeGreaterThan(8);
+    }
+    for (const a of laboratorio) {
+      expect(a.gancho.es.length).toBeGreaterThan(8);
+      expect(a.gancho.en.length).toBeGreaterThan(8);
+    }
+  });
+
+  it('las anclas del índice son únicas: cada tarjeta lleva a un sitio distinto', () => {
+    const anclas = [...proyectos.map((p) => p.id), ...laboratorio.map((a) => anclaDe(a.nombre.es))];
+    expect(new Set(anclas).size).toBe(anclas.length);
   });
 });

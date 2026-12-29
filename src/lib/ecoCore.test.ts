@@ -72,11 +72,14 @@ describe('respuestaLocal', () => {
     const r = respuestaLocal([{ role: 'user', text: '¿Qué módulos o sistemas llevas en promoCAR?' }], 'es');
     expect(r).toContain('Monitor');
     expect(r).toContain('Leaser');
+    expect(r).toContain('Pricer');
+    expect(r).toContain('360 Navigator');
   });
   it('equipo, reporte y presupuesto: respuesta propia y prudente', () => {
     const r = respuestaLocal([{ role: 'user', text: '¿A quién reportas? ¿Qué equipo y presupuesto tienes?' }], 'es');
     expect(r).toContain('lidero el área de datos e IA');
-    expect(r).toContain('No comparto cifras de presupuesto');
+    expect(r).toContain('cuento en persona');
+    expect(r).not.toContain('defino yo');
     expect(r).not.toContain('sin trabajo manual');
     expect(r).not.toContain('todas las bases de datos');
   });

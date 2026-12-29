@@ -96,14 +96,14 @@ function bloques(): Bloque[] {
       en: "At promoCAR I run web-scraping bots (Python and Playwright) that crawl car brands' websites on their own and extract promotions, discounts and financing; an ETL process lands it in the company's databases. Collection is automated and scheduled; my part is designing them, supervising them and adapting them when a brand changes its site, which is when they need attention.",
     },
     {
-      claves: ['modulo', 'modulos', 'module', 'modules', 'monitor', 'analyzer', 'shopper', 'leaser', 'sistemas', 'systems'],
+      claves: ['modulo', 'modulos', 'module', 'modules', 'monitor', 'analyzer', 'shopper', 'leaser', 'pricer', 'navigator', 'sistemas', 'systems'],
       es: `En promoCAR soy el responsable técnico del desarrollo: del análisis al despliegue, en back y en front. Los sistemas que llevo son ${responsabilidad.modulos.join(', ')}, la plataforma de inteligencia de mercado y promociones para los grupos de automoción. Además coordino a las empresas externas que participan en algunos desarrollos.`,
       en: `At promoCAR I'm the technical owner of development: from analysis to deployment, back end and front end. The systems I run are ${responsabilidad.modulos.join(', ')}, the market and promotion intelligence platform for automotive groups. I also coordinate the external firms involved in some developments.`,
     },
     {
       claves: ['equipo', 'team', 'presupuesto', 'budget', 'reporta', 'reportas', 'reporto', 'jefe', 'boss', 'reports to', 'a quien reporta', 'a tu cargo', 'cuanta gente', 'cuantas personas', 'diriges', 'direct reports'],
-      es: 'En promoCAR lidero el área de datos e IA: el desarrollo, los datos y las decisiones técnicas pasan por mí, y coordino a las empresas externas cuando un proyecto lo necesita. No comparto cifras de presupuesto en público; la parte técnica y de herramientas de mi área la defino yo. Y fuera del trabajo no tengo equipo: construyo solo, con agentes de IA.',
-      en: "At promoCAR I lead the Data & AI area: development, data and technical decisions go through me, and I coordinate external firms when a project needs them. I don't share budget figures publicly; I do define the tooling and technical side of my area. Outside work I have no team: I build solo, with AI agents.",
+      es: 'En promoCAR lidero el área de datos e IA: el desarrollo, los datos y las decisiones técnicas pasan por mí, y coordino a las empresas externas cuando un proyecto lo necesita. A quién reporto y las cifras de presupuesto son cosas que cuento en persona, no en una web pública. Y fuera del trabajo no tengo equipo: construyo solo, con agentes de IA.',
+      en: "At promoCAR I lead the Data & AI area: development, data and technical decisions go through me, and I coordinate external firms when a project needs them. Who I report to and the budget figures are things I talk about in person, not on a public website. Outside work I have no team: I build solo, with AI agents.",
     },
     {
       claves: ['cliente', 'clientes', 'client', 'clients', 'mercado', 'mercados', 'market', 'markets', 'marcas', 'brands', 'brand', 'automocion', 'automotive', 'concesionarios', 'dealerships'],

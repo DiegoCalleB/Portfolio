@@ -45,7 +45,7 @@ export const responsabilidad = {
     es: 'Analista programador de la empresa: del análisis al despliegue, en back y en front, con todas las bases de datos SQL Server.',
     en: "The company's analyst programmer: from analysis to deployment, back end and front end, with all the SQL Server databases.",
   } as T,
-  modulos: ['Monitor', 'Analyzer', 'Shopper', 'Leaser'],
+  modulos: ['Monitor', 'Analyzer', 'Shopper', 'Leaser', 'Pricer', '360 Navigator'],
   puntos: [
     { es: 'La mayoría de las aplicaciones y webs, internas y de cliente', en: 'Most applications and websites, internal and client-facing' },
     { es: 'Informes y cuadros de mando para clientes', en: 'Client reports and dashboards' },

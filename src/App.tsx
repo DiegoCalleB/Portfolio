@@ -124,7 +124,7 @@ function DemoVivo({ id, url, titulo, t, demoAbierta, setDemoAbierta, permisos, d
         {abierto && <a href={url} target="_blank" rel="noopener" className="rounded-pill bg-sunken px-4 py-2 text-sm font-semibold text-ink-2 hover:text-acc-ink">{t.demo.abrir} ↗</a>}
       </div>
       {abierto && (
-        <div className={grande ? 'fixed inset-0 z-50 flex flex-col bg-black/90 p-3 sm:p-5' : 'relative left-1/2 mt-3 flex h-[86svh] min-h-[560px] w-[100vw] max-w-[100vw] -translate-x-1/2 flex-col overflow-hidden border-y border-line bg-sunken sm:rounded-m sm:border-x lg:left-0 lg:w-full lg:translate-x-0'} role={grande ? 'dialog' : undefined} aria-modal={grande || undefined} aria-label={grande ? titulo : undefined}>
+        <div className={grande ? 'fixed inset-0 z-50 flex flex-col bg-black/90 p-3 sm:p-5' : '-mx-5 mt-3 flex h-[86svh] min-h-[560px] flex-col overflow-hidden border-y border-line bg-sunken sm:-mx-7 sm:rounded-m sm:border-x lg:mx-0'} role={grande ? 'dialog' : undefined} aria-modal={grande || undefined} aria-label={grande ? titulo : undefined}>
           {grande && (
             <div className="mb-2 flex items-center justify-between gap-3">
               <p className="truncate text-sm font-semibold text-white">{titulo}</p>

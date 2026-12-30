@@ -236,12 +236,12 @@ export const sobreMi = {
       en: 'I am a developer and I have spent 18 years at the same company, promoCAR (Kantar Insights), where I lead Data & AI and still code every day. I started out automating with VBA and worked my way up step by step: data, automation and now AI agents working on real business.',
     },
     {
-      es: 'Mis proyectos salen de cosas mías. Toco en grupos y llevar una banda era un caos de mensajes y hojas de cálculo, así que hice BandManager.io. Línea Mágica la hice para mis hijas. ¡Hecho! es la app que usamos en casa para organizarnos. Están publicados y los usa gente. Los hago yo solo, con agentes de IA.',
-      en: 'My projects come from my own stuff. I play in bands and running one was a mess of messages and spreadsheets, so I built BandManager.io. I made Línea Mágica for my daughters. ¡Hecho! is the app we use at home to keep organised. They are published and people use them. I build them on my own, with AI agents.',
+      es: 'Mis proyectos salen de cosas mías. Tocaba en grupos y llevar una banda era un caos de mensajes y hojas de cálculo, así que hice BandManager.io. Línea Mágica la hice para mis hijas. ¡Hecho! es la app que usamos en casa para organizarnos. Están publicados y los usa gente. Los hago yo solo, con agentes de IA.',
+      en: 'My projects come from my own stuff. I used to play in bands and running one was a mess of messages and spreadsheets, so I built BandManager.io. I made Línea Mágica for my daughters. ¡Hecho! is the app we use at home to keep organised. They are published and people use them. I build them on my own, with AI agents.',
     },
     {
-      es: 'Fuera del ordenador toco el bajo en la Walter Sax Big Band, en Repercusión y en Limando, y el piano cuando hay uno libre. Hago malabares de fuego con mazas, cariocas y diábolo. Juego al ajedrez. Esquío. Y me gusta mucho el billar americano y el español, el ping pong y el pádel. Se me dan bien.',
-      en: 'Away from the computer I play bass in the Walter Sax Big Band, in Repercusión and in Limando, and piano whenever there is a free one. I juggle fire with clubs, poi and diabolo. I play chess. I ski. And I really like American pool and Spanish billiards, table tennis and padel. I am good at them.',
+      es: 'Fuera del ordenador, la música sigue ahí: he tocado el bajo en la Walter Sax Big Band, en Repercusión y en Limando, y el piano lo toco cuando hay uno libre. Hago malabares de fuego con mazas, cariocas y diábolo. Juego al ajedrez. Esquío. Y me gusta mucho el billar americano y el español, el ping pong y el pádel. Se me dan bien.',
+      en: 'Away from the computer, music is still there: I have played bass in the Walter Sax Big Band, in Repercusión and in Limando, and I play piano whenever there is a free one. I juggle fire with clubs, poi and diabolo. I play chess. I ski. And I really like American pool and Spanish billiards, table tennis and padel. I am good at them.',
     },
   ] as T[],
   // «Más allá del código» en fotos (decisión de Diego, 30 dic: «Podemos poner fotos y listo»):

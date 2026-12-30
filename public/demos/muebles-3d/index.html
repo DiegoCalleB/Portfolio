@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Muebles 3D — Guía interactiva de montaje</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 35%, #f8fafc 0%, #e2e8f0 100%);
+      touch-action: none;
+    }
+    #canvas-container { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; cursor: grab; }
+    #canvas-container:active { cursor: grabbing; }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.14);
+    }
+    .brand-badge { background: #334155; color: #fff; }
+    .brand-badge.ikea { background: #0058A3; color: #FFDA1A; }
+    .thin-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.35); border-radius: 999px; }
+    .step-dot { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    .ed-input {
+      width: 100%; border: 1px solid #cbd5e1; border-radius: 0.6rem;
+      padding: 0.4rem 0.55rem; font-size: 0.8rem; background: #fff; color: #1e293b;
+    }
+    .ed-input:focus { outline: 2px solid #0058A3; outline-offset: 0; border-color: transparent; }
+    .ed-label { display: block; font-size: 0.68rem; font-weight: 700; color: #64748b; margin-bottom: 0.2rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    #editor-panel { touch-action: pan-y; }
+    select.ed-input { appearance: auto; }
+    /* Ocultación garantizada aunque el CDN de Tailwind no cargue */
+    .hidden { display: none !important; }
+    #parts-modal:not(.hidden), #import-modal:not(.hidden) { display: flex; }
+    #editor-panel:not(.hidden) { display: flex; }
+  </style>
+</head>
+<body class="text-slate-800 select-none">
+
+  <!-- Lienzo 3D -->
+  <div id="canvas-container"></div>
+
+  <!-- Barra Superior Flotante -->
+  <header class="fixed top-3 left-3 right-3 z-20 pointer-events-none flex flex-col gap-2 max-w-5xl mx-auto">
+    <div class="glass-panel rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 pointer-events-auto flex-wrap">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span id="brand-badge" class="brand-badge font-extrabold text-xs tracking-wider px-2.5 py-1 rounded-lg shadow-sm shrink-0">MUEBLES 3D</span>
+        <div class="min-w-0">
+          <h1 id="furniture-title" class="text-xs sm:text-sm font-bold text-slate-900 truncate">Cargando…</h1>
+          <p class="text-[11px] text-slate-500 hidden sm:block">Arrastra para rotar · Rueda/pellizco para zoom</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+        <select id="furniture-select" title="Elige un mueble de la biblioteca"
+          class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded-xl px-2 py-1.5 max-w-[150px] sm:max-w-[190px] text-slate-700 cursor-pointer"></select>
+
+        <button id="btn-import" title="Importar un mueble desde un JSON"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          <span class="hidden md:inline">Importar</span>
+        </button>
+
+        <button id="btn-create" title="Crear un mueble nuevo sin programar"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          <span class="hidden md:inline">Crear mueble</span>
+        </button>
+
+        <button id="btn-parts" title="Ver inventario completo de piezas"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-100 hover:bg-amber-200 active:scale-95 text-amber-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          <span class="hidden md:inline">Piezas</span>
+        </button>
+
+        <button id="btn-replay" title="Repetir animación del paso"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span class="hidden md:inline">Repetir</span>
+        </button>
+
+        <button id="btn-xray" title="Alternar vista transparente"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          <span class="hidden md:inline">Rayos X</span>
+        </button>
+
+        <button id="btn-reset-cam" title="Centrar cámara"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25"/></svg>
+          <span class="hidden md:inline">Centrar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de progreso interactiva -->
+    <div id="step-dots" class="glass-panel rounded-xl px-2 py-1.5 flex items-center gap-1 pointer-events-auto overflow-x-auto thin-scroll"></div>
+  </header>
+
+  <!-- Indicador flotante 90° -->
+  <div id="badge-90" class="fixed top-32 left-1/2 -translate-x-1/2 z-10 pointer-events-none hidden">
+    <div class="bg-emerald-600 text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-2 animate-bounce">
+      <span>📐 Comprueba diagonales iguales = 90° exactos</span>
+    </div>
+  </div>
+
+  <!-- Tarjeta Inferior de Instrucciones -->
+  <footer class="fixed bottom-3 left-3 right-3 z-20 pointer-events-none max-w-3xl mx-auto" style="padding-bottom: max(env(safe-area-inset-bottom, 0px), 0px);">
+    <div class="glass-panel rounded-2xl p-3.5 sm:p-4 pointer-events-auto flex flex-col gap-2.5">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span id="step-badge" class="bg-[#0058A3] text-white text-xs font-extrabold px-2.5 py-1 rounded-lg shadow-sm">PASO 1 / 1</span>
+          <h2 id="step-title" class="text-sm sm:text-base font-bold text-slate-900 leading-tight"></h2>
+        </div>
+        <button id="btn-toggle-card" title="Mostrar/Ocultar detalles" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 transition shrink-0">
+          <svg id="icon-chevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+
+      <div id="card-details" class="flex flex-col gap-2">
+        <p id="step-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+        <div id="step-parts" class="flex flex-wrap gap-1.5"></div>
+        <div id="step-tip-box" class="bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-2 flex items-start gap-2">
+          <span class="text-amber-500 text-sm leading-none mt-0.5">⚠️</span>
+          <p id="step-tip" class="text-xs text-amber-900 font-medium leading-snug"></p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/70">
+        <button id="btn-prev" class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-700 active:scale-95 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          Anterior
+        </button>
+        <span id="step-counter-mini" class="text-xs font-semibold text-slate-400 hidden sm:inline"></span>
+        <button id="btn-next" class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#0058A3] hover:bg-[#004785] text-white shadow-md shadow-blue-900/15 active:scale-95 transition">
+          Siguiente
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Despiece -->
+  <div id="parts-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm">
+    <div class="glass-panel bg-white/95 rounded-2xl max-w-md w-full p-5 shadow-2xl flex flex-col gap-3 max-h-[85vh]">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="bg-slate-700 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-md">DESPIECE</span>
+          <h3 id="parts-modal-title" class="text-sm sm:text-base font-bold text-slate-900">Todas las piezas</h3>
+        </div>
+        <button id="btn-close-parts" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="parts-list" class="overflow-y-auto thin-scroll flex flex-col gap-2 text-xs sm:text-sm pr-1"></div>
+      <p id="parts-boards-note" class="text-[11px] text-slate-500 pt-1 border-t border-slate-200"></p>
+    </div>
+  </div>
+
+  <!-- Modal de Importar mueble -->
+  <div id="import-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm">
+    <div class="glass-panel bg-white/95 rounded-2xl max-w-lg w-full p-5 shadow-2xl flex flex-col gap-3 max-h-[88vh]">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+        <h3 class="text-sm sm:text-base font-bold text-slate-900">Importar un mueble (JSON)</h3>
+        <button id="btn-close-import" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">Pega aquí el JSON de un mueble o elige el archivo que exportaste desde el editor. Si algo no cuadra, te lo digo aquí mismo y la app sigue como estaba.</p>
+      <textarea id="import-text" rows="9" spellcheck="false" placeholder='{"id":"mi-mueble","name":"Mi mueble","brand":"","boards":[…],"hardware":[…],"steps":[…]}'
+        class="w-full border border-slate-300 rounded-xl p-3 text-xs font-mono bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#0058A3]"></textarea>
+      <div class="flex items-center gap-2 flex-wrap">
+        <label class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer transition">
+          Elegir archivo .json
+          <input id="import-file" type="file" accept=".json,application/json" class="hidden">
+        </label>
+        <span id="import-file-name" class="text-[11px] text-slate-500"></span>
+      </div>
+      <p id="import-error" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+      <div class="flex justify-end gap-2 pt-1 border-t border-slate-200">
+        <button id="btn-cancel-import" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Cancelar</button>
+        <button id="btn-do-import" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#0058A3] hover:bg-[#004785] text-white transition">Cargar mueble</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel del Editor sin código -->
+  <aside id="editor-panel" class="fixed top-0 right-0 bottom-0 z-30 w-[min(430px,94vw)] bg-white shadow-2xl border-l border-slate-200 hidden flex-col">
+    <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 bg-slate-50 shrink-0">
+      <div>
+        <h3 class="text-sm font-extrabold text-slate-900">Crear mueble</h3>
+        <p class="text-[11px] text-slate-500">Sin programar: rellena, mira la vista previa y guarda.</p>
+      </div>
+      <button id="btn-close-editor" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="overflow-y-auto thin-scroll flex-1 px-4 py-3 flex flex-col gap-5">
+      <!-- Datos generales -->
+      <section>
+        <h4 class="text-xs font-extrabold text-slate-800 mb-2">1 · El mueble</h4>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="ed-label" for="ed-name">Nombre</label><input id="ed-name" class="ed-input" type="text" placeholder="Ej.: Estantería KALLAX"></div>
+          <div><label class="ed-label" for="ed-brand">Marca (opcional)</label><input id="ed-brand" class="ed-input" type="text" placeholder="Ej.: IKEA"></div>
+        </div>
+      </section>
+
+      <!-- Tableros -->
+      <section>
+        <div class="flex items-center justify-between mb-2">
+          <h4 class="text-xs font-extrabold text-slate-800">2 · Tableros y piezas grandes</h4>
+          <button id="ed-add-board" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-blue-50 text-[#0058A3] hover:bg-blue-100 transition">+ Añadir tablero</button>
+        </div>
+        <p class="text-[11px] text-slate-500 mb-2">Medidas y posición en centímetros, tal como queda el mueble montado. La posición es el centro de cada tablero: X = izquierda/derecha, Y = arriba/abajo, Z = delante/detrás.</p>
+        <div id="ed-boards" class="flex flex-col gap-2"></div>
+      </section>
+
+      <!-- Herrajes -->
+      <section>
+        <div class="flex items-center justify-between mb-2">
+          <h4 class="text-xs font-extrabold text-slate-800">3 · Herrajes (tornillos, tubillones…)</h4>
+          <button id="ed-add-hw" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-blue-50 text-[#0058A3] hover:bg-blue-100 transition">+ Añadir herraje</button>
+        </div>
+        <p class="text-[11px] text-slate-500 mb-2">Di qué herraje es, cuántos hay, en qué tablero va y cómo se reparte. La colocación la calcula la app; no necesitas coordenadas.</p>
+        <div id="ed-hw" class="flex flex-col gap-2"></div>
+      </section>
+
+      <!-- Pasos -->
+      <section>
+        <div class="flex items-center justify-between mb-2">
+          <h4 class="text-xs font-extrabold text-slate-800">4 · Pasos de montaje</h4>
+          <button id="ed-add-step" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-blue-50 text-[#0058A3] hover:bg-blue-100 transition">+ Añadir paso</button>
+        </div>
+        <p class="text-[11px] text-slate-500 mb-2">En cada paso, marca qué tableros aparecen y qué herrajes se colocan: eso es lo que se anima en el reproductor.</p>
+        <div id="ed-steps" class="flex flex-col gap-2"></div>
+      </section>
+    </div>
+
+    <div class="shrink-0 border-t border-slate-200 bg-slate-50 px-4 py-3 flex flex-col gap-2" style="padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px);">
+      <p id="ed-status" class="text-[11px] font-semibold text-slate-500"></p>
+      <div class="flex gap-2 flex-wrap">
+        <button id="ed-btn-test" class="flex-1 px-3 py-2.5 rounded-xl text-xs font-bold bg-[#0058A3] hover:bg-[#004785] text-white transition">Probar en el reproductor</button>
+        <button id="ed-btn-export" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 transition">Exportar JSON</button>
+        <button id="ed-btn-save" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">Guardar en mi biblioteca</button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // 1. BIBLIOTECA DE MUEBLES (DATOS JSON)
+    // El motor no sabe nada de ningún mueble concreto: todo sale de estos datos.
+    // =========================================================================
+
+    // --- Mueble 1: IKEA METOD (los 14 pasos de la v1, traducidos a datos) ---
+    const METOD = {
+      id: "metod",
+      name: "METOD 80×80 — Armario de pared",
+      brand: "IKEA",
+      boards: [
+        { id: "lat-izq", name: "Panel lateral", size: [0.24, 5.4, 3.0], kind: "board", shelfHoles: true, groove: true, pos: [-2.18, 0, 0] },
+        { id: "lat-der", name: "Panel lateral", size: [0.24, 5.4, 3.0], kind: "board", shelfHoles: true, groove: true, pos: [2.18, 0, 0] },
+        { id: "techo", name: "Techo", size: [4.12, 0.24, 3.0], kind: "board", pos: [0, 2.58, 0] },
+        { id: "base", name: "Base", size: [4.12, 0.24, 3.0], kind: "board", pos: [0, -2.58, 0] },
+        { id: "trasera", name: "Panel trasero", size: [4.38, 5.18, 0.06], kind: "back", pos: [0, 0, -1.26] }
+      ],
+      hardware: [
+        // Paso 1 · Pernos 118331 (4 por lateral)
+        { id: "pin-li-1", type: "pin", parent: "lat-izq", pos: [0.28, 2.58, -0.88], dir: [1, 0, 0], label: "Perno metálico", ref: "118331" },
+        { id: "pin-li-2", type: "pin", parent: "lat-izq", pos: [0.28, 2.58, 0.88], dir: [1, 0, 0], label: "Perno metálico", ref: "118331" },
+        { id: "pin-li-3", type: "pin", parent: "lat-izq", pos: [0.28, -2.58, -0.88], dir: [1, 0, 0], label: "Perno metálico", ref: "118331" },
+        { id: "pin-li-4", type: "pin", parent: "lat-izq", pos: [0.28, -2.58, 0.88], dir: [1, 0, 0], label: "Perno metálico", ref: "118331" },
+        { id: "pin-ld-1", type: "pin", parent: "lat-der", pos: [-0.28, 2.58, -0.88], dir: [-1, 0, 0], label: "Perno metálico", ref: "118331" },
+        { id: "pin-ld-2", type: "pin", parent: "lat-der", pos: [-0.28, 2.58, 0.88], dir: [-1, 0, 0], label: "Perno metálico", ref: "118331" },
+        { id: "pin-ld-3", type: "pin", parent: "lat-der", pos: [-0.28, -2.58, -0.88], dir: [-1, 0, 0], label: "Perno metálico", ref: "118331" },
+        { id: "pin-ld-4", type: "pin", parent: "lat-der", pos: [-0.28, -2.58, 0.88], dir: [-1, 0, 0], label: "Perno metálico", ref: "118331" },
+        // Paso 2 · Soportes de colgar + tornillos gruesos 10046940
+        { id: "sop-li", type: "bracket", parent: "lat-izq", pos: [0.16, 2.26, -1.14], dir: [1, 0, 0], flip: 1, label: "Soporte metálico de colgar" },
+        { id: "sop-ld", type: "bracket", parent: "lat-der", pos: [-0.16, 2.26, -1.14], dir: [-1, 0, 0], flip: -1, label: "Soporte metálico de colgar" },
+        { id: "tor-li-1", type: "screw", parent: "lat-izq", pos: [0.22, 2.40, -1.24], dir: [1, 0, 0], label: "Tornillo grueso soporte", ref: "10046940" },
+        { id: "tor-li-2", type: "screw", parent: "lat-izq", pos: [0.22, 2.12, -1.24], dir: [1, 0, 0], label: "Tornillo grueso soporte", ref: "10046940" },
+        { id: "tor-li-3", type: "screw", parent: "lat-izq", pos: [0.22, 2.26, -1.00], dir: [1, 0, 0], label: "Tornillo grueso soporte", ref: "10046940" },
+        { id: "tor-ld-1", type: "screw", parent: "lat-der", pos: [-0.22, 2.40, -1.24], dir: [-1, 0, 0], label: "Tornillo grueso soporte", ref: "10046940" },
+        { id: "tor-ld-2", type: "screw", parent: "lat-der", pos: [-0.22, 2.12, -1.24], dir: [-1, 0, 0], label: "Tornillo grueso soporte", ref: "10046940" },
+        { id: "tor-ld-3", type: "screw", parent: "lat-der", pos: [-0.22, 2.26, -1.00], dir: [-1, 0, 0], label: "Tornillo grueso soporte", ref: "10046940" },
+        // Pasos 3 y 6 · Tubillones 101351 en techo y base
+        { id: "tub-t-i1", type: "dowel", parent: "techo", pos: [-2.16, 0, -0.52], dir: [-1, 0, 0], label: "Tubillón de madera", ref: "101351" },
+        { id: "tub-t-i2", type: "dowel", parent: "techo", pos: [-2.16, 0, 0.52], dir: [-1, 0, 0], label: "Tubillón de madera", ref: "101351" },
+        { id: "tub-b-i1", type: "dowel", parent: "base", pos: [-2.16, 0, -0.52], dir: [-1, 0, 0], label: "Tubillón de madera", ref: "101351" },
+        { id: "tub-b-i2", type: "dowel", parent: "base", pos: [-2.16, 0, 0.52], dir: [-1, 0, 0], label: "Tubillón de madera", ref: "101351" },
+        { id: "tub-t-d1", type: "dowel", parent: "techo", pos: [2.16, 0, -0.52], dir: [1, 0, 0], label: "Tubillón de madera", ref: "101351" },
+        { id: "tub-t-d2", type: "dowel", parent: "techo", pos: [2.16, 0, 0.52], dir: [1, 0, 0], label: "Tubillón de madera", ref: "101351" },
+        { id: "tub-b-d1", type: "dowel", parent: "base", pos: [2.16, 0, -0.52], dir: [1, 0, 0], label: "Tubillón de madera", ref: "101351" },
+        { id: "tub-b-d2", type: "dowel", parent: "base", pos: [2.16, 0, 0.52], dir: [1, 0, 0], label: "Tubillón de madera", ref: "101351" },
+        // Pasos 4 y 7 · Excéntricas 113434
+        { id: "exc-t-i1", type: "camlock", parent: "techo", pos: [-1.64, 0.13, -0.88], dir: [0, 1, 0], label: "Excéntrica / tornillo redondo gordo", ref: "113434" },
+        { id: "exc-t-i2", type: "camlock", parent: "techo", pos: [-1.64, 0.13, 0.88], dir: [0, 1, 0], label: "Excéntrica / tornillo redondo gordo", ref: "113434" },
+        { id: "exc-b-i1", type: "camlock", parent: "base", pos: [-1.64, -0.13, -0.88], dir: [0, -1, 0], label: "Excéntrica / tornillo redondo gordo", ref: "113434" },
+        { id: "exc-b-i2", type: "camlock", parent: "base", pos: [-1.64, -0.13, 0.88], dir: [0, -1, 0], label: "Excéntrica / tornillo redondo gordo", ref: "113434" },
+        { id: "exc-t-d1", type: "camlock", parent: "techo", pos: [1.64, 0.13, -0.88], dir: [0, 1, 0], label: "Excéntrica / tornillo redondo gordo", ref: "113434" },
+        { id: "exc-t-d2", type: "camlock", parent: "techo", pos: [1.64, 0.13, 0.88], dir: [0, 1, 0], label: "Excéntrica / tornillo redondo gordo", ref: "113434" },
+        { id: "exc-b-d1", type: "camlock", parent: "base", pos: [1.64, -0.13, -0.88], dir: [0, -1, 0], label: "Excéntrica / tornillo redondo gordo", ref: "113434" },
+        { id: "exc-b-d2", type: "camlock", parent: "base", pos: [1.64, -0.13, 0.88], dir: [0, -1, 0], label: "Excéntrica / tornillo redondo gordo", ref: "113434" },
+        // Pasos 8 a 12 · Clavos 319503 y separadores (en la raíz, sobre la trasera)
+        { id: "cla-8", type: "nail", parent: "root", pos: [-2.16, 2.14, -1.40], dir: [0, 0, -1], label: "Clavo trasera", ref: "319503" },
+        { id: "cla-9", type: "nail", parent: "root", pos: [2.16, -2.20, -1.40], dir: [0, 0, -1], label: "Clavo trasera", ref: "319503" },
+        { id: "cla-10", type: "nail", parent: "root", pos: [2.16, 2.14, -1.40], dir: [0, 0, -1], label: "Clavo trasera", ref: "319503" },
+        { id: "sep-11a", type: "spacer", parent: "root", pos: [-2.04, -2.46, -1.46], dir: [0, 0, -1], label: "Separador inferior", ref: "10036383 / 10035201" },
+        { id: "sep-11b", type: "spacer", parent: "root", pos: [2.04, -2.46, -1.46], dir: [0, 0, -1], label: "Separador inferior", ref: "10036383 / 10035201" },
+        { id: "cla-11a", type: "nail", parent: "root", pos: [-2.04, -2.46, -1.40], dir: [0, 0, -1], label: "Clavo trasera", ref: "319503" },
+        { id: "cla-11b", type: "nail", parent: "root", pos: [2.04, -2.46, -1.40], dir: [0, 0, -1], label: "Clavo trasera", ref: "319503" },
+        { id: "cla-12-1", type: "nail", parent: "root", pos: [-2.16, 1.45, -1.40], dir: [0, 0, -1], label: "Clavo trasera", ref: "319503" },
+        { id: "cla-12-2", type: "nail", parent: "root", pos: [-2.16, 0.45, -1.40], dir: [0, 0, -1], label: "Clavo trasera", ref: "319503" },
+        { id: "cla-12-3", type: "nail", parent: "root", pos: [-2.16, -0.55, -1.40], dir: [0, 0, -1], label: "Clavo trasera", ref: "319503" },
+        { id: "cla-12-4", type: "nail", parent: "root", pos: [-2.16, -1.55, -1.40], dir: [0, 0, -1], label: "Clavo trasera", ref: "319503" },
+        { id: "cla-12-5", type: "nail", parent: "root", pos: [2.16, 1.45, -1.40], dir: [0, 0, -1], label: "Clavo trasera", ref: "319503" },
+        { id: "cla-12-6", type: "nail", parent: "root", pos: [2.16, 0.45, -1.40], dir: [0, 0, -1], label: "Clavo trasera", ref: "319503" },
+        { id: "cla-12-7", type: "nail", parent: "root", pos: [2.16, -0.55, -1.40], dir: [0, 0, -1], label: "Clavo trasera", ref: "319503" },
+        { id: "cla-12-8", type: "nail", parent: "root", pos: [2.16, -1.55, -1.40], dir: [0, 0, -1], label: "Clavo trasera", ref: "319503" },
+        { id: "cla-12-9", type: "nail", parent: "root", pos: [0, 2.56, -1.40], dir: [0, 0, -1], label: "Clavo trasera", ref: "319503" },
+        { id: "cla-12-10", type: "nail", parent: "root", pos: [0, -2.56, -1.40], dir: [0, 0, -1], label: "Clavo trasera", ref: "319503" },
+        // Paso 14 · Bloqueos de seguridad 124526
+        { id: "blo-14a", type: "lock", parent: "root", pos: [-1.96, 2.26, -1.16], dir: [0, 0, 1], spin: true, label: "Bloqueo seguridad riel", ref: "124526" },
+        { id: "blo-14b", type: "lock", parent: "root", pos: [1.96, 2.26, -1.16], dir: [0, 0, 1], spin: true, label: "Bloqueo seguridad riel", ref: "124526" }
+      ],
+      steps: [
+        {
+          title: "Prepara los 2 paneles laterales",
+          desc: "Tumba los dos laterales en el suelo con las filas de agujeros mirando hacia arriba. Enrosca los 8 pernos metálicos (4 en cada tablero) con destornillador de estrella.",
+          parts: ["8× Perno metálico (118331)", "2× Panel lateral"],
+          tip: "Fíjate en la ranura oscura de la trasera: ambos laterales deben tener esa ranura en la parte posterior.",
+          camera: { theta: 0.35, phi: 0.82, dist: 14.2, target: [0, -1.6, 0] },
+          pose: "flat", show: ["lat-izq", "lat-der"],
+          boardTransforms: {
+            "lat-izq": { pos: [-2.9, -2.5, 0], rot: [0, 0, -1.5708] },
+            "lat-der": { pos: [2.9, -2.5, 0], rot: [0, 0, 1.5708] }
+          },
+          enter: ["pin-li-1", "pin-li-2", "pin-li-3", "pin-li-4", "pin-ld-1", "pin-ld-2", "pin-ld-3", "pin-ld-4"],
+          boardsEnter: []
+        },
+        {
+          title: "Atornilla los 2 soportes de colgar",
+          desc: "En la esquina superior trasera de cada lateral (junto a la ranura), fija los 2 soportes metálicos de esquina usando 3 tornillos cortos y gruesos por soporte (6 en total).",
+          parts: ["2× Soporte metálico", "6× Tornillo grueso (10046940)"],
+          tip: "El gancho del soporte debe quedar mirando hacia atrás para encajar después en el riel de la pared.",
+          camera: { theta: 0.55, phi: 0.72, dist: 12.0, target: [0, -1.6, -1.2] },
+          pose: "flat", show: ["lat-izq", "lat-der"],
+          boardTransforms: {
+            "lat-izq": { pos: [-2.9, -2.5, 0], rot: [0, 0, -1.5708] },
+            "lat-der": { pos: [2.9, -2.5, 0], rot: [0, 0, 1.5708] }
+          },
+          enter: ["sop-li", "sop-ld", "tor-li-1", "tor-li-2", "tor-li-3", "tor-ld-1", "tor-ld-2", "tor-ld-3"],
+          boardsEnter: []
+        },
+        {
+          title: "Inserta 4 tubillones en techo y base",
+          desc: "Coge los dos tableros horizontales (techo y base) e inserta 4 tubillones de madera (2 en el extremo izquierdo de cada tablero).",
+          parts: ["4× Tubillón madera (101351)", "1× Techo", "1× Base"],
+          tip: "Los agujeros redondos grandes (donde entrarán las excéntricas) deben quedar mirando hacia fuera del mueble.",
+          camera: { theta: 0.62, phi: 0.92, dist: 14.0, target: [0.5, -0.4, 0] },
+          pose: "flat", show: ["lat-izq", "techo", "base"],
+          boardTransforms: {
+            "lat-izq": { pos: [-3.2, -2.2, 0], rot: [0, 0, -1.5708] },
+            "techo": { pos: [2.0, 0.9, 0], rot: [0, 0, 0] },
+            "base": { pos: [2.0, -1.3, 0], rot: [0, 0, 0] }
+          },
+          enter: ["tub-t-i1", "tub-t-i2", "tub-b-i1", "tub-b-i2"],
+          boardsEnter: []
+        },
+        {
+          title: "Une el primer lateral y pon 4 excéntricas",
+          desc: "Encaja el techo y la base en los pernos del lateral izquierdo. Mete los 4 tornillos redondos gordos (excéntricas 113434) en los agujeros grandes de las tablas y gíralos en sentido horario hasta hacer tope.",
+          parts: ["4× Tornillo redondo gordo / Excéntrica (113434)", "Destornillador Phillips"],
+          tip: "La flecha grabada en cada tornillo redondo gordo debe apuntar hacia el borde/perno antes de girarlo media vuelta.",
+          camera: { theta: 0.72, phi: 0.86, dist: 11.2, target: [-0.8, 0.2, 0.2] },
+          pose: "assembled",
+          enter: ["exc-t-i1", "exc-t-i2", "exc-b-i1", "exc-b-i2"],
+          boardsEnter: ["techo", "base"]
+        },
+        {
+          title: "Desliza el panel trasero por la ranura",
+          desc: "Introduce el panel trasero fino deslizándolo suavemente por la ranura de los paneles hasta que haga tope al fondo.",
+          parts: ["1× Panel trasero"],
+          tip: "La cara blanca/acabada debe mirar hacia el INTERIOR del mueble; la cara marrón queda hacia fuera.",
+          camera: { theta: 0.78, phi: 1.05, dist: 12.8, target: [0.6, 0.3, -0.5] },
+          pose: "assembled",
+          enter: [],
+          boardsEnter: ["trasera"]
+        },
+        {
+          title: "Pon 4 tubillones y cierra con el 2º lateral",
+          desc: "Inserta los otros 4 tubillones de madera en los extremos libres del techo y la base, y encaja encima el segundo lateral asegurándote de que la trasera entra en su ranura.",
+          parts: ["4× Tubillón madera (101351)", "1× Panel lateral derecho"],
+          tip: "Alinea primero los pernos y tubillones y comprueba que el panel trasero entra recto en la ranura antes de presionar.",
+          camera: { theta: 0.85, phi: 0.95, dist: 13.0, target: [0.8, 0.3, 0] },
+          pose: "assembled",
+          enter: ["tub-t-d1", "tub-t-d2", "tub-b-d1", "tub-b-d2"],
+          boardsEnter: ["lat-der"]
+        },
+        {
+          title: "Aprieta las últimas 4 excéntricas",
+          desc: "Mete los últimos 4 tornillos redondos gordos (excéntricas 113434) en los agujeros grandes del techo y la base junto al segundo lateral, y gíralos en sentido horario para dejar la caja firme.",
+          parts: ["4× Tornillo redondo gordo / Excéntrica (113434)", "Destornillador Phillips"],
+          tip: "Aprieta hasta notar un tope firme (aprox. media vuelta) sin forzar en exceso.",
+          camera: { theta: 0.65, phi: 0.78, dist: 11.2, target: [0.9, 0.3, 0.2] },
+          pose: "assembled",
+          enter: ["exc-t-d1", "exc-t-d2", "exc-b-d1", "exc-b-d2"],
+          boardsEnter: []
+        },
+        {
+          title: "Escuadra a 90° y clava el 1er clavo",
+          desc: "Tumba el mueble boca abajo (trasera hacia arriba). Mide ambas diagonales para verificar que está a 90° exactos y clava 1 clavo recto en la esquina superior izquierda.",
+          parts: ["1× Clavo (319503)", "Martillo y metro"],
+          tip: "Clava completamente recto (90°), nunca en diagonal, o la punta atravesará el interior del mueble.",
+          camera: { theta: 0.25, phi: 0.52, dist: 12.2, target: [0, 0, 0] },
+          pose: "faceDown", diagonals: true,
+          enter: ["cla-8"],
+          boardsEnter: []
+        },
+        {
+          title: "Mantén 90° y clava la esquina contraria",
+          desc: "Comprobando que el mueble sigue perfectamente cuadrado a 90°, clava 1 clavo en la esquina inferior derecha.",
+          parts: ["1× Clavo (319503)", "Martillo"],
+          tip: "Asegúrate de que el borde de la trasera coincide a ras con la línea del canto antes de clavar.",
+          camera: { theta: -0.35, phi: 0.58, dist: 11.5, target: [0.6, -0.5, 0.5] },
+          pose: "faceDown",
+          enter: ["cla-9"],
+          boardsEnter: []
+        },
+        {
+          title: "Clava la esquina superior derecha",
+          desc: "Alinea bien la trasera junto al recorte del soporte metálico superior y clava 1 clavo en esa esquina.",
+          parts: ["1× Clavo (319503)", "Martillo"],
+          tip: "No golpees el soporte metálico; clava en la zona de madera justo al lado del recorte.",
+          camera: { theta: -0.42, phi: 0.58, dist: 11.5, target: [0.6, -0.5, -0.6] },
+          pose: "faceDown",
+          enter: ["cla-10"],
+          boardsEnter: []
+        },
+        {
+          title: "Coloca los 2 separadores inferiores",
+          desc: "En las dos esquinas inferiores traseras, coloca las 2 piezas separadoras de plástico y fíjalas clavando 1 clavo en cada una (2 clavos en total).",
+          parts: ["2× Separador (10036383 / 10035201)", "2× Clavo (319503)"],
+          tip: "Estos separadores compensan el grosor del riel superior para que el mueble quede totalmente vertical en la pared.",
+          camera: { theta: 0.0, phi: 0.62, dist: 11.0, target: [0, -0.4, 1.4] },
+          pose: "faceDown",
+          enter: ["sep-11a", "sep-11b", "cla-11a", "cla-11b"],
+          boardsEnter: []
+        },
+        {
+          title: "Clava los 10 clavos del perímetro",
+          desc: "Reparte los 10 clavos restantes alrededor de la trasera: 4 en el lateral izquierdo, 4 en el lateral derecho, 1 en el centro superior y 1 en el centro inferior.",
+          parts: ["10× Clavo (319503)", "Martillo"],
+          tip: "Deja una separación uniforme entre clavos y mantén siempre el martillo perpendicular al tablero.",
+          camera: { theta: 0.25, phi: 0.54, dist: 12.5, target: [0, -0.3, 0] },
+          pose: "faceDown",
+          enter: ["cla-12-1", "cla-12-2", "cla-12-3", "cla-12-4", "cla-12-5", "cla-12-6", "cla-12-7", "cla-12-8", "cla-12-9", "cla-12-10"],
+          boardsEnter: []
+        },
+        {
+          title: "Cuelga el módulo en el riel METOD",
+          desc: "Con el riel de suspensión atornillado firmemente a los montantes/tacos de la pared, levanta el mueble y engancha los dos soportes superiores traseros sobre el riel.",
+          parts: ["Riel de suspensión METOD", "Tornillos y tacos de pared"],
+          tip: "Nunca fijes el riel solo al pladur sin anclaje adecuado: atornilla siempre a montantes o tacos de carga.",
+          camera: { theta: 0.68, phi: 1.15, dist: 14.0, target: [0, 0.5, -0.8] },
+          pose: "assembled", wall: true, hang: true,
+          enter: [],
+          boardsEnter: []
+        },
+        {
+          title: "Coloca los 2 bloqueos de seguridad",
+          desc: "Desde el interior del mueble, encaja las 2 piezas de bloqueo (124526) en los soportes de las esquinas superiores y aprieta el tornillo con el destornillador.",
+          parts: ["2× Bloqueo seguridad (124526)", "Destornillador Phillips"],
+          tip: "Comprueba la orientación correcta del bloqueo antes de apretar: impide que el mueble pueda salirse del riel.",
+          camera: { theta: 0.28, phi: 1.25, dist: 9.8, target: [0, 1.4, -0.6] },
+          pose: "assembled", wall: true,
+          enter: ["blo-14a", "blo-14b"],
+          boardsEnter: []
+        }
+      ]
+    };
+
+    // --- Mueble 2: Taburete genérico (sin marca) — prueba de que el motor es genérico ---
+    // Medidas en centímetros: el motor normaliza la escala solo.
+    const TABURETE = {
+      id: "taburete",
+      name: "Taburete de madera",
+      brand: "",
+      boards: [
+        { id: "asiento", name: "Asiento", size: [45, 4, 45], kind: "board", pos: [0, 47, 0] },
+        { id: "pata-1", name: "Pata", size: [5, 45, 5], kind: "board", pos: [-17, 22.5, -17] },
+        { id: "pata-2", name: "Pata", size: [5, 45, 5], kind: "board", pos: [17, 22.5, -17] },
+        { id: "pata-3", name: "Pata", size: [5, 45, 5], kind: "board", pos: [-17, 22.5, 17] },
+        { id: "pata-4", name: "Pata", size: [5, 45, 5], kind: "board", pos: [17, 22.5, 17] }
+      ],
+      hardware: [
+        { id: "tub-1", type: "dowel", parent: "pata-1", pos: [0, 23.5, 0], dir: [0, 1, 0], label: "Tubillón de madera", ref: "TUB-8" },
+        { id: "tub-2", type: "dowel", parent: "pata-2", pos: [0, 23.5, 0], dir: [0, 1, 0], label: "Tubillón de madera", ref: "TUB-8" },
+        { id: "tub-3", type: "dowel", parent: "pata-3", pos: [0, 23.5, 0], dir: [0, 1, 0], label: "Tubillón de madera", ref: "TUB-8" },
+        { id: "tub-4", type: "dowel", parent: "pata-4", pos: [0, 23.5, 0], dir: [0, 1, 0], label: "Tubillón de madera", ref: "TUB-8" },
+        { id: "tor-1", type: "screw", parent: "asiento", pos: [-17, 2.8, -17], dir: [0, -1, 0], spin: true, label: "Tornillo de asiento", ref: "TOR-40" },
+        { id: "tor-2", type: "screw", parent: "asiento", pos: [17, 2.8, -17], dir: [0, -1, 0], spin: true, label: "Tornillo de asiento", ref: "TOR-40" },
+        { id: "tor-3", type: "screw", parent: "asiento", pos: [-17, 2.8, 17], dir: [0, -1, 0], spin: true, label: "Tornillo de asiento", ref: "TOR-40" },
+        { id: "tor-4", type: "screw", parent: "asiento", pos: [17, 2.8, 17], dir: [0, -1, 0], spin: true, label: "Tornillo de asiento", ref: "TOR-40" }
+      ],
+      steps: [
+        {
+          title: "Prepara el asiento y las 4 patas",
+          desc: "Saca todas las piezas: el asiento cuadrado y las cuatro patas. Colócalas sobre una superficie blanda para no rayar la madera.",
+          parts: ["1× Asiento", "4× Pata"],
+          tip: "Revisa que las patas tengan el agujero del tubillón en el extremo que irá hacia arriba.",
+          pose: "assembled",
+          enter: [],
+          boardsEnter: ["asiento", "pata-1", "pata-2", "pata-3", "pata-4"]
+        },
+        {
+          title: "Inserta un tubillón en cada pata",
+          desc: "Mete un tubillón de madera en el agujero superior de cada pata, hasta la mitad de su longitud. Tiene que quedar firme, sin holgura.",
+          parts: ["4× Tubillón de madera (TUB-8)"],
+          tip: "Si el tubillón entra muy duro, gira ligeramente mientras empujas; no golpees con el martillo.",
+          pose: "assembled",
+          enter: ["tub-1", "tub-2", "tub-3", "tub-4"],
+          boardsEnter: []
+        },
+        {
+          title: "Encaja las patas en el asiento",
+          desc: "Da la vuelta al asiento y encaja cada pata en su esquina, haciendo coincidir el tubillón con el agujero del asiento. Presiona hasta que la pata toque el asiento.",
+          parts: ["4× Pata con tubillón"],
+          tip: "Encaja primero dos patas de un lado y luego las otras dos: así el asiento no se balancea.",
+          pose: "assembled",
+          enter: [],
+          boardsEnter: ["pata-1", "pata-2", "pata-3", "pata-4"]
+        },
+        {
+          title: "Atornilla cada pata desde arriba",
+          desc: "Atornilla un tornillo por la cara superior del asiento, justo sobre cada pata, hasta dejarlo a ras. Pon el taburete de pie y comprueba que no cojea.",
+          parts: ["4× Tornillo de asiento (TOR-40)", "Destornillador Phillips"],
+          tip: "Aprieta los tornillos en cruz (uno, el contrario, y luego los otros dos) para repartir la presión.",
+          pose: "assembled",
+          enter: ["tor-1", "tor-2", "tor-3", "tor-4"],
+          boardsEnter: []
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. ESTADO GLOBAL Y BIBLIOTECA
+    // =========================================================================
+    let scene, camera, renderer;
+    let currentStep = 0;
+    let animPhase = 0;
+    let xrayMode = false;
+    let cardCollapsed = false;
+
+    let FURN = null;              // definición JSON del mueble cargado
+    let library = [METOD, TABURETE];
+    let savedEntries = [];        // [{def, editor}] guardados por el usuario (localStorage)
+    let importedDefs = [];        // importados en esta sesión
+
+    let rootGroup = null;         // grupo raíz del mueble (escalado)
+    let wallGroup = null;
+    let diagonalGroup = null;
+    let boardObjs = {};           // id -> {def, group, body}
+    let hwObjs = {};              // id -> {def, group, enterStep, baseQuat}
+    let furnScale = 1;            // escala de normalización aplicada a la raíz
+    let hwScale = 1;              // tamaño de los herrajes en unidades del mueble
+    let furnMaxDim = 1;
+    let furnExtents = { x: 1, y: 1, z: 1 };
+
+    let matBoard, matBoardXray, matBackFront, matBackRear, matMetal, matMetalDark, matWood, matHighlight, matPlastic;
+
+    const camState = {
+      theta: 0.6, phi: 0.9, dist: 13, target: new THREE.Vector3(0, 0, 0),
+      goalTheta: 0.6, goalPhi: 0.9, goalDist: 13, goalTarget: new THREE.Vector3(0, 0, 0),
+      userControlling: false
+    };
+
+    const LS_KEY = "muebles3d.biblioteca.v1";
+
+    function loadSavedLibrary() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (!raw) return;
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          savedEntries = arr.filter(e => e && e.def && e.def.id);
+          for (const e of savedEntries) library.push(e.def);
+        }
+      } catch (err) { /* almacenamiento no disponible: la biblioteca de la sesión sigue funcionando */ }
+    }
+
+    function persistSavedLibrary() {
+      try { localStorage.setItem(LS_KEY, JSON.stringify(savedEntries)); } catch (err) { /* sin persistencia en este navegador */ }
+    }
+
+    // =========================================================================
+    // 3. VALIDACIÓN DE UN MUEBLE JSON (importar / editor)
+    // =========================================================================
+    function validateFurniture(def) {
+      if (!def || typeof def !== "object") return "El JSON no es un objeto válido.";
+      if (!def.name || typeof def.name !== "string") return "Falta el nombre del mueble (campo «name»).";
+      if (!Array.isArray(def.boards) || def.boards.length === 0) return "El mueble no tiene tableros (campo «boards»).";
+      for (const b of def.boards) {
+        if (!b.id || !Array.isArray(b.size) || b.size.length !== 3 || b.size.some(n => typeof n !== "number" || !(n > 0)))
+          return "Hay un tablero sin id o con medidas inválidas: «" + (b.id || b.name || "?") + "».";
+      }
+      if (!Array.isArray(def.steps) || def.steps.length === 0) return "El mueble no tiene pasos (campo «steps»).";
+      for (const s of def.steps) {
+        if (!s.title) return "Hay un paso sin título.";
+      }
+      if (def.hardware !== undefined && !Array.isArray(def.hardware)) return "El campo «hardware» debe ser una lista.";
+      return null;
+    }
+
+    function normalizeDef(def) {
+      if (!def.id) def.id = "mueble-" + Date.now();
+      if (!def.brand) def.brand = "";
+      if (!Array.isArray(def.hardware)) def.hardware = [];
+      for (const b of def.boards) {
+        if (!b.name) b.name = b.id;
+        if (!b.kind) b.kind = "board";
+        if (!Array.isArray(b.pos)) b.pos = [0, 0, 0];
+        if (!Array.isArray(b.rot)) b.rot = [0, 0, 0];
+      }
+      for (const h of def.hardware) {
+        if (!h.parent) h.parent = "root";
+        if (!Array.isArray(h.dir)) h.dir = [0, 0, 1];
+      }
+      for (const s of def.steps) {
+        if (!s.desc) s.desc = "";
+        if (!s.tip) s.tip = "";
+        if (!Array.isArray(s.parts)) s.parts = [];
+        if (!Array.isArray(s.enter)) s.enter = [];
+        if (!Array.isArray(s.boardsEnter)) s.boardsEnter = [];
+        if (!s.pose) s.pose = "assembled";
+      }
+      return def;
+    }
+
+    // =========================================================================
+    // 4. ESCENA, LUCES Y MATERIALES (como en la v1)
+    // =========================================================================
+    function initScene() {
+      const container = document.getElementById('canvas-container');
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      container.appendChild(renderer.domElement);
+
+      const hemi = new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 0.85);
+      hemi.position.set(0, 15, 0);
+      scene.add(hemi);
+
+      const dirLight = new THREE.DirectionalLight(0xffffff, 0.85);
+      dirLight.position.set(8, 14, 10);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.width = 1024;
+      dirLight.shadow.mapSize.height = 1024;
+      dirLight.shadow.camera.near = 1;
+      dirLight.shadow.camera.far = 35;
+      const d = 10;
+      dirLight.shadow.camera.left = -d; dirLight.shadow.camera.right = d;
+      dirLight.shadow.camera.top = d; dirLight.shadow.camera.bottom = -d;
+      dirLight.shadow.bias = -0.001;
+      scene.add(dirLight);
+
+      const fillLight = new THREE.DirectionalLight(0xe0f2fe, 0.35);
+      fillLight.position.set(-10, 4, -8);
+      scene.add(fillLight);
+
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.12 }));
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.y = -3.0;
+      floor.receiveShadow = true;
+      scene.add(floor);
+
+      const grid = new THREE.GridHelper(28, 28, 0xcbd5e1, 0xe2e8f0);
+      grid.position.y = -2.99;
+      grid.material.opacity = 0.45;
+      grid.material.transparent = true;
+      scene.add(grid);
+
+      matBoard = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.55, metalness: 0.04 });
+      matBoardXray = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.3, metalness: 0.05, transparent: true, opacity: 0.28, depthWrite: false });
+      matBackFront = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.6 });
+      matBackRear = new THREE.MeshStandardMaterial({ color: 0x947960, roughness: 0.85 });
+      matMetal = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.3, metalness: 0.82 });
+      matMetalDark = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.4, metalness: 0.7 });
+      matWood = new THREE.MeshStandardMaterial({ color: 0xd4a373, roughness: 0.8 });
+      matPlastic = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.45 });
+      matHighlight = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.45, roughness: 0.3, metalness: 0.4 });
+    }
+
+    // =========================================================================
+    // 5. CONSTRUCTORES DE HERRAJES (librería de tipos, de la v1)
+    // Eje canónico de cada tipo: pin/screw/dowel → X · camlock → Y · nail/lock → Z
+    // =========================================================================
+    const HW_AXIS = { pin: [1, 0, 0], screw: [1, 0, 0], dowel: [1, 0, 0], camlock: [0, 1, 0], nail: [0, 0, 1], lock: [0, 0, 1], bracket: [1, 0, 0], spacer: [0, 0, 1] };
+
+    function buildHardwareMesh(type, flip) {
+      const g = new THREE.Group();
+      if (type === "pin") {
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.42, 10), matMetal);
+        shaft.rotation.z = Math.PI / 2;
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), matMetal);
+        head.position.x = 0.20;
+        g.add(shaft, head);
+      } else if (type === "screw") {
+        const head = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.05, 12), matMetalDark);
+        head.rotation.z = Math.PI / 2;
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.18, 10), matMetal);
+        body.rotation.z = Math.PI / 2;
+        body.position.x = -0.09;
+        g.add(head, body);
+      } else if (type === "dowel") {
+        const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.42, 12), matWood);
+        mesh.rotation.z = Math.PI / 2;
+        g.add(mesh);
+      } else if (type === "camlock") {
+        const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.17, 22), matMetal);
+        const slot1 = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.185, 0.048), matMetalDark);
+        const slot2 = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.185, 0.24), matMetalDark);
+        const ringGeo = new THREE.TorusGeometry(0.29, 0.028, 8, 24, Math.PI * 1.45);
+        const turnRing = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0xf59e0b }));
+        turnRing.rotation.x = Math.PI / 2;
+        turnRing.name = 'turnRing';
+        g.add(disc, slot1, slot2, turnRing);
+      } else if (type === "nail") {
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.012, 0.34, 8), matMetalDark);
+        shaft.rotation.x = Math.PI / 2;
+        const head = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.03, 10), matMetalDark);
+        head.rotation.x = Math.PI / 2;
+        head.position.z = -0.17;
+        g.add(shaft, head);
+      } else if (type === "bracket") {
+        const s = flip || 1;
+        const plateSide = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.56, 0.48), matMetal);
+        const plateBack = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.56, 0.07), matMetal);
+        plateBack.position.set(s * 0.18, 0, -0.22);
+        const hook = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.14), matMetalDark);
+        hook.position.set(s * 0.22, 0.14, -0.30);
+        g.add(plateSide, plateBack, hook);
+      } else if (type === "spacer") {
+        g.add(new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.38, 0.18), matPlastic));
+      } else if (type === "lock") {
+        const block = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.32, 0.16), matPlastic);
+        const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.20, 12), matMetalDark);
+        screw.rotation.x = Math.PI / 2;
+        screw.position.z = 0.04;
+        g.add(block, screw);
+      } else {
+        const m = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 10), matMetal);
+        g.add(m);
+      }
+      g.traverse((c) => { if (c.isMesh) { c.castShadow = true; c.userData.origMat = c.material; } });
+      return g;
+    }
+
+    // =========================================================================
+    // 6. TABLEROS: malla, agujeros de balda y ranura (detalles de la v1)
+    // =========================================================================
+    function createBoardMesh(bd) {
+      const [w, h, d] = bd.size;
+      const group = new THREE.Group();
+      const geo = new THREE.BoxGeometry(w, h, d);
+      let mesh;
+      if (bd.kind === "back") {
+        const mats = [matBackRear, matBackRear, matBackRear, matBackRear, matBackFront, matBackRear];
+        mesh = new THREE.Mesh(geo, mats);
+      } else {
+        mesh = new THREE.Mesh(geo, matBoard);
+      }
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      mesh.name = 'boardBody';
+      group.add(mesh);
+
+      const edges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(geo),
+        new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.55 })
+      );
+      group.add(edges);
+
+      if (bd.kind !== "back") {
+        // Eje normal de la cara principal = el de menor grosor
+        const dims = [w, h, d];
+        const nAxis = dims.indexOf(Math.min(w, h, d));
+        const others = [0, 1, 2].filter(a => a !== nAxis);
+        const aA = others[0], aB = others[1];
+        const sign = (bd.id === "lat-der" || bd.id === "pata-2" || bd.id === "pata-4") ? -1 : 1;
+        const off = dims[nAxis] / 2 + furnMaxDim * 0.0012;
+
+        if (bd.groove) {
+          const groove = new THREE.Mesh(
+            new THREE.BoxGeometry(
+              nAxis === 0 ? furnMaxDim * 0.006 : dims[0] * 0.9,
+              nAxis === 1 ? furnMaxDim * 0.006 : dims[1] * 0.9,
+              nAxis === 2 ? furnMaxDim * 0.006 : dims[2] * 0.9
+            ),
+            new THREE.MeshBasicMaterial({ color: 0x64748b })
+          );
+          const p = [0, 0, 0];
+          p[nAxis] = sign * off;
+          p[2] = -dims[2] / 2 + dims[2] * 0.08;
+          if (nAxis === 2) p[2] = sign * off;
+          groove.position.set(p[0], p[1], p[2]);
+          group.add(groove);
+        }
+
+        if (bd.shelfHoles) {
+          const holeGeo = new THREE.CircleGeometry(furnMaxDim * 0.008, 10);
+          const holeMat = new THREE.MeshBasicMaterial({ color: 0x475569, side: THREE.DoubleSide });
+          const longAxis = dims[aA] >= dims[aB] ? aA : aB;
+          const shortAxis = longAxis === aA ? aB : aA;
+          const cols = [-dims[shortAxis] / 2 + dims[shortAxis] * 0.19, dims[shortAxis] / 2 - dims[shortAxis] * 0.19];
+          for (const c of cols) {
+            for (let i = -5; i <= 5; i++) {
+              const hole = new THREE.Mesh(holeGeo, holeMat);
+              const p = [0, 0, 0];
+              p[nAxis] = sign * (off + furnMaxDim * 0.0006);
+              p[longAxis] = i * dims[longAxis] * 0.067;
+              p[shortAxis] = c;
+              hole.position.set(p[0], p[1], p[2]);
+              if (nAxis === 0) hole.rotation.y = Math.PI / 2;
+              else if (nAxis === 1) hole.rotation.x = Math.PI / 2;
+              group.add(hole);
+            }
+          }
+        }
+      }
+      return { group, body: mesh };
+    }
+
+    // =========================================================================
+    // 7. PRESETS DE COLOCACIÓN DE HERRAJES (attach)
+    // Calcula pos/dir de una instancia desde el tamaño de su tablero.
+    // =========================================================================
+    function resolvePreset(inst, parentSize) {
+      const dims = parentSize.slice();
+      const nAxis = dims.indexOf(Math.min(dims[0], dims[1], dims[2]));
+      const others = [0, 1, 2].filter(a => a !== nAxis);
+      const aA = others[0], aB = others[1];
+      const idx = inst.presetIndex || 0;
+      const count = inst.presetCount || 1;
+      const faceOff = dims[nAxis] / 2 + furnMaxDim * 0.004;
+      const pos = [0, 0, 0];
+      const dir = [0, 0, 0];
+      dir[nAxis] = -1;
+      pos[nAxis] = faceOff;
+      const preset = inst.preset || "center";
+      if (preset === "corners4") {
+        const sx = idx % 2 === 0 ? -1 : 1;
+        const sy = idx < 2 ? 1 : -1;
+        pos[aA] = sx * dims[aA] * 0.32;
+        pos[aB] = sy * dims[aB] * 0.32;
+      } else if (preset === "corners2") {
+        pos[aA] = (idx === 0 ? -1 : 1) * dims[aA] * 0.32;
+        pos[aB] = dims[aB] * 0.32;
+      } else if (preset === "topEdge") {
+        const n = Math.max(1, count);
+        pos[aA] = n === 1 ? 0 : (-0.3 + 0.6 * (idx / (n - 1))) * dims[aA];
+        pos[aB] = dims[aB] / 2 - dims[aB] * 0.06;
+      } else if (preset === "bottomEdge") {
+        const n = Math.max(1, count);
+        pos[aA] = n === 1 ? 0 : (-0.3 + 0.6 * (idx / (n - 1))) * dims[aA];
+        pos[aB] = -dims[aB] / 2 + dims[aB] * 0.06;
+      } else { // center
+        pos[aA] = 0; pos[aB] = 0;
+      }
+      return { pos, dir };
+    }
+
+    // =========================================================================
+    // 8. CONSTRUCCIÓN DEL MUEBLE DESDE SU JSON
+    // =========================================================================
+    function disposeGroup(gr) {
+      gr.traverse((c) => {
+        if (c.geometry) c.geometry.dispose();
+        if (c.material && c.material._own) c.material.dispose();
+      });
+    }
+
+    function buildFurniture(def) {
+      if (rootGroup) { scene.remove(rootGroup); disposeGroup(rootGroup); rootGroup = null; }
+      if (wallGroup) { scene.remove(wallGroup); disposeGroup(wallGroup); wallGroup = null; }
+      if (diagonalGroup) { diagonalGroup = null; }
+      boardObjs = {};
+      hwObjs = {};
+      FURN = def;
+
+      // Extensión del mueble montado y normalización de escala (mayor dimensión ≈ 5,4)
+      let minX = 1e9, minY = 1e9, minZ = 1e9, maxX = -1e9, maxY = -1e9, maxZ = -1e9;
+      for (const b of def.boards) {
+        minX = Math.min(minX, b.pos[0] - b.size[0] / 2); maxX = Math.max(maxX, b.pos[0] + b.size[0] / 2);
+        minY = Math.min(minY, b.pos[1] - b.size[1] / 2); maxY = Math.max(maxY, b.pos[1] + b.size[1] / 2);
+        minZ = Math.min(minZ, b.pos[2] - b.size[2] / 2); maxZ = Math.max(maxZ, b.pos[2] + b.size[2] / 2);
+      }
+      furnExtents = { x: maxX - minX, y: maxY - minY, z: maxZ - minZ };
+      furnMaxDim = Math.max(furnExtents.x, furnExtents.y, furnExtents.z) || 1;
+      furnScale = 5.4 / furnMaxDim;
+      hwScale = furnMaxDim / 5.4;
+
+      rootGroup = new THREE.Group();
+      rootGroup.scale.setScalar(furnScale);
+      scene.add(rootGroup);
+
+      // Paso en el que entra cada tablero (para visibilidad acumulativa)
+      const boardEnterStep = {};
+      def.steps.forEach((s, i) => (s.boardsEnter || []).forEach(id => { if (!(id in boardEnterStep)) boardEnterStep[id] = i; }));
+
+      for (const bd of def.boards) {
+        const { group, body } = createBoardMesh(bd);
+        group.position.set(bd.pos[0], bd.pos[1], bd.pos[2]);
+        group.rotation.set(bd.rot[0], bd.rot[1], bd.rot[2]);
+        rootGroup.add(group);
+        boardObjs[bd.id] = { def: bd, group, body, enterStep: (bd.id in boardEnterStep) ? boardEnterStep[bd.id] : 0 };
+      }
+
+      // Paso en el que entra cada herraje
+      const hwEnterStep = {};
+      def.steps.forEach((s, i) => (s.enter || []).forEach(id => { if (!(id in hwEnterStep)) hwEnterStep[id] = i; }));
+
+      const boardSizeById = {};
+      for (const b of def.boards) boardSizeById[b.id] = b.size;
+
+      for (const inst of def.hardware) {
+        let pos = inst.pos, dir = inst.dir;
+        if (inst.attach && !pos) {
+          const psize = inst.attach === "root" ? [furnExtents.x, furnExtents.y, furnExtents.z] : (boardSizeById[inst.attach] || [1, 1, 1]);
+          const r = resolvePreset(inst, psize);
+          pos = r.pos; dir = r.dir;
+        }
+        if (!pos) pos = [0, 0, 0];
+        if (!dir) dir = [0, 0, 1];
+
+        const grp = buildHardwareMesh(inst.type, inst.flip);
+        grp.scale.setScalar(hwScale);
+        grp.userData.basePos = new THREE.Vector3(pos[0], pos[1], pos[2]);
+        const dirV = new THREE.Vector3(dir[0], dir[1], dir[2]);
+        if (dirV.lengthSq() === 0) dirV.set(0, 0, 1);
+        dirV.normalize();
+        grp.userData.dir = dirV;
+
+        // Orientación: rot explícita o girar el eje canónico del tipo hacia dir
+        if (Array.isArray(inst.rot)) {
+          grp.rotation.set(inst.rot[0], inst.rot[1], inst.rot[2]);
+        } else {
+          const axis = HW_AXIS[inst.type] || [0, 0, 1];
+          const from = new THREE.Vector3(axis[0], axis[1], axis[2]);
+          if (from.angleTo(dirV) > 0.0001) {
+            grp.quaternion.setFromUnitVectors(from, dirV);
+          }
+        }
+        grp.userData.baseQuat = grp.quaternion.clone();
+
+        const parentId = inst.attach || inst.parent || "root";
+        if (parentId !== "root" && boardObjs[parentId]) boardObjs[parentId].group.add(grp);
+        else rootGroup.add(grp);
+
+        hwObjs[inst.id] = { def: inst, group: grp, enterStep: (inst.id in hwEnterStep) ? hwEnterStep[inst.id] : 0 };
+      }
+
+      buildWallAndRail(minZ, maxY);
+      buildDiagonalGuide(minX, maxX, minY, maxY, minZ);
+      applyXray();
+    }
+
+    function buildWallAndRail(minZ, maxY) {
+      wallGroup = new THREE.Group();
+      wallGroup.scale.setScalar(furnScale);
+      scene.add(wallGroup);
+      const ex = furnExtents.x, ey = furnExtents.y;
+
+      const wall = new THREE.Mesh(
+        new THREE.BoxGeometry(ex * 2.6, ey * 2.0, furnMaxDim * 0.07),
+        new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.9 })
+      );
+      wall.position.set(0, ey * 0.1, minZ - furnMaxDim * 0.14);
+      wall.receiveShadow = true;
+      wallGroup.add(wall);
+
+      const studMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.85 });
+      const studXs = [-ex * 0.85, -ex * 0.28, ex * 0.28, ex * 0.85];
+      for (const sx of studXs) {
+        const stud = new THREE.Mesh(new THREE.BoxGeometry(furnMaxDim * 0.07, ey * 1.9, furnMaxDim * 0.01), studMat);
+        stud.position.set(sx, ey * 0.1, minZ - furnMaxDim * 0.10);
+        wallGroup.add(stud);
+      }
+
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(ex * 2.1, furnMaxDim * 0.067, furnMaxDim * 0.03), matMetal);
+      rail.position.set(0, maxY - furnMaxDim * 0.06, minZ - furnMaxDim * 0.055);
+      rail.castShadow = true;
+      wallGroup.add(rail);
+
+      for (const sx of studXs) {
+        const rs = new THREE.Mesh(new THREE.CylinderGeometry(furnMaxDim * 0.012, furnMaxDim * 0.012, furnMaxDim * 0.04, 10), matMetalDark);
+        rs.rotation.x = Math.PI / 2;
+        rs.position.set(sx, maxY - furnMaxDim * 0.06, minZ - furnMaxDim * 0.03);
+        wallGroup.add(rs);
+      }
+      wallGroup.visible = false;
+    }
+
+    function buildDiagonalGuide(minX, maxX, minY, maxY, minZ) {
+      diagonalGroup = new THREE.Group();
+      const lineMat = new THREE.LineBasicMaterial({ color: 0x10b981 });
+      const zb = minZ - furnMaxDim * 0.012;
+      const ix = furnMaxDim * 0.03, iy = furnMaxDim * 0.03;
+      const g1 = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(minX + ix, maxY - iy, zb),
+        new THREE.Vector3(maxX - ix, minY + iy, zb)
+      ]);
+      const g2 = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(maxX - ix, maxY - iy, zb),
+        new THREE.Vector3(minX + ix, minY + iy, zb)
+      ]);
+      diagonalGroup.add(new THREE.Line(g1, lineMat), new THREE.Line(g2, lineMat));
+      diagonalGroup.visible = false;
+      rootGroup.add(diagonalGroup);
+    }
+
+    // =========================================================================
+    // 9. ANIMACIÓN Y POSICIONAMIENTO POR PASO (genérico, desde los datos)
+    // =========================================================================
+    function setHwHighlight(hw, highlighted) {
+      hw.group.traverse((child) => {
+        if (child.isMesh && child.name !== 'turnRing') {
+          child.material = highlighted ? matHighlight : child.userData.origMat;
+        }
+      });
+    }
+
+    function animateHardware(hw, active) {
+      const item = hw.group;
+      const ease = 1 - Math.pow(1 - animPhase, 3);
+      const base = item.userData.basePos;
+      const dir = item.userData.dir;
+      const isCam = hw.def.type === "camlock";
+
+      if (isCam) {
+        const insertT = active ? Math.min(1, animPhase / 0.55) : 1;
+        const insertEase = 1 - Math.pow(1 - insertT, 3);
+        const offset = active ? (1 - insertEase) * furnMaxDim * 0.27 : 0;
+        const turnT = active ? Math.max(0, Math.min(1, (animPhase - 0.55) / 0.45)) : 1;
+        const turnEase = 1 - Math.pow(1 - turnT, 2);
+        item.position.set(base.x + dir.x * offset, base.y + dir.y * offset, base.z + dir.z * offset);
+        const spinQ = new THREE.Quaternion().setFromAxisAngle(dir, -(active ? turnEase : 1) * Math.PI);
+        item.quaternion.copy(spinQ).multiply(item.userData.baseQuat);
+        const ring = item.getObjectByName('turnRing');
+        if (ring) {
+          ring.visible = active && animPhase >= 0.45;
+          ring.position.y = dir.y * 0.13;
+        }
+        return;
+      }
+
+      const offsetDist = hw.def.type === "screw" ? furnMaxDim * 0.22 : furnMaxDim * 0.17;
+      const offset = active ? (1 - ease) * offsetDist : 0;
+      item.position.set(base.x + dir.x * offset, base.y + dir.y * offset, base.z + dir.z * offset);
+      if (hw.def.spin) {
+        const angle = active ? ease * Math.PI * 2 : Math.PI * 2;
+        const spinQ = new THREE.Quaternion().setFromAxisAngle(dir, angle);
+        item.quaternion.copy(spinQ).multiply(item.userData.baseQuat);
+      } else {
+        item.quaternion.copy(item.userData.baseQuat);
+      }
+    }
+
+    function updateSceneForStep() {
+      if (!FURN || !rootGroup) return;
+      const step = FURN.steps[currentStep];
+      const ease = 1 - Math.pow(1 - animPhase, 3);
+
+      rootGroup.position.set(0, 0, 0);
+      rootGroup.rotation.set(0, 0, 0);
+      if (step.pose === "faceDown") {
+        rootGroup.rotation.x = Math.PI / 2;
+        rootGroup.position.y = -1.0;
+      }
+      if (step.hang) {
+        rootGroup.position.y += (1 - ease) * 1.4;
+        rootGroup.position.z += (1 - ease) * 1.6;
+      } else if (step.wall) {
+        rootGroup.position.y += 0.2;
+      }
+
+      if (wallGroup) wallGroup.visible = !!step.wall;
+      if (diagonalGroup) diagonalGroup.visible = !!step.diagonals;
+      document.getElementById('badge-90').classList.toggle('hidden', !step.diagonals);
+
+      const transforms = step.boardTransforms || {};
+      for (const id in boardObjs) {
+        const bo = boardObjs[id];
+        const visible = Array.isArray(step.show) ? step.show.indexOf(id) >= 0 : currentStep >= bo.enterStep;
+        bo.group.visible = visible;
+        if (!visible) continue;
+        const tr = transforms[id];
+        if (tr) {
+          bo.group.position.set(tr.pos[0], tr.pos[1], tr.pos[2]);
+          const r = tr.rot || [0, 0, 0];
+          bo.group.rotation.set(r[0], r[1], r[2]);
+        } else {
+          bo.group.position.set(bo.def.pos[0], bo.def.pos[1], bo.def.pos[2]);
+          bo.group.rotation.set(bo.def.rot[0], bo.def.rot[1], bo.def.rot[2]);
+          if ((step.boardsEnter || []).indexOf(id) >= 0) {
+            bo.group.position.x += (1 - ease) * furnMaxDim * 0.42;
+          }
+        }
+      }
+
+      for (const id in hwObjs) {
+        const hw = hwObjs[id];
+        const parentBoard = hw.def.attach || hw.def.parent;
+        let parentVisible = true;
+        if (parentBoard && parentBoard !== "root" && boardObjs[parentBoard]) {
+          parentVisible = boardObjs[parentBoard].group.visible;
+        }
+        const visible = parentVisible && currentStep >= hw.enterStep;
+        hw.group.visible = visible;
+        if (!visible) continue;
+        animateHardware(hw, hw.enterStep === currentStep);
+        setHwHighlight(hw, hw.enterStep === currentStep);
+      }
+    }
+
+    // =========================================================================
+    // 10. INTERFAZ DEL REPRODUCTOR
+    // =========================================================================
+    function autoCamera() {
+      return { theta: 0.6, phi: 0.92, dist: 12.6, target: [0, 0, 0] };
+    }
+
+    function renderStepDots() {
+      const container = document.getElementById('step-dots');
+      container.innerHTML = '';
+      FURN.steps.forEach((step, idx) => {
+        const btn = document.createElement('button');
+        const isCurrent = idx === currentStep;
+        const isDone = idx < currentStep;
+        btn.className = "step-dot shrink-0 h-7 min-w-[28px] px-2 rounded-lg text-[11px] font-bold flex items-center justify-center " +
+          (isCurrent ? 'bg-[#0058A3] text-white shadow-sm scale-105'
+            : isDone ? 'bg-blue-100 text-[#0058A3] hover:bg-blue-200'
+            : 'bg-slate-100 text-slate-500 hover:bg-slate-200');
+        btn.textContent = idx + 1;
+        btn.title = "Paso " + (idx + 1) + ": " + step.title;
+        btn.addEventListener('click', () => goToStep(idx));
+        container.appendChild(btn);
+      });
+    }
+
+    function updateUI() {
+      const step = FURN.steps[currentStep];
+      const n = FURN.steps.length;
+      document.getElementById('step-badge').textContent = "PASO " + (currentStep + 1) + " / " + n;
+      document.getElementById('step-title').textContent = step.title;
+      document.getElementById('step-desc').textContent = step.desc || "";
+      document.getElementById('step-tip').textContent = step.tip || "";
+      document.getElementById('step-tip-box').style.display = step.tip ? '' : 'none';
+      document.getElementById('step-counter-mini').textContent = "Paso " + (currentStep + 1) + " de " + n;
+
+      const partsBox = document.getElementById('step-parts');
+      partsBox.innerHTML = '';
+      (step.parts || []).forEach((p) => {
+        const chip = document.createElement('span');
+        chip.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-[#0058A3] border border-blue-200/70';
+        chip.textContent = p;
+        partsBox.appendChild(chip);
+      });
+
+      document.getElementById('btn-prev').disabled = currentStep === 0;
+      const nextBtn = document.getElementById('btn-next');
+      if (currentStep === n - 1) {
+        nextBtn.innerHTML = 'Reiniciar <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>';
+      } else {
+        nextBtn.innerHTML = 'Siguiente <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>';
+      }
+      renderStepDots();
+    }
+
+    function goToStep(index, resetCamera = true) {
+      if (!FURN) return;
+      currentStep = Math.max(0, Math.min(FURN.steps.length - 1, index));
+      animPhase = 0;
+      if (resetCamera) {
+        const c = FURN.steps[currentStep].camera || autoCamera();
+        camState.goalTheta = c.theta;
+        camState.goalPhi = c.phi;
+        camState.goalDist = c.dist;
+        const t = c.target || [0, 0, 0];
+        camState.goalTarget.set(t[0], t[1], t[2]);
+      }
+      updateUI();
+      updateSceneForStep();
+    }
+
+    function applyXray() {
+      const mat = xrayMode ? matBoardXray : matBoard;
+      for (const id in boardObjs) {
+        if (boardObjs[id].def.kind === "board") boardObjs[id].body.material = mat;
+      }
+    }
+
+    function toggleXray() {
+      xrayMode = !xrayMode;
+      applyXray();
+      const btn = document.getElementById('btn-xray');
+      btn.classList.toggle('bg-[#0058A3]', xrayMode);
+      btn.classList.toggle('text-white', xrayMode);
+      btn.classList.toggle('bg-slate-100', !xrayMode);
+      btn.classList.toggle('text-slate-700', !xrayMode);
+    }
+
+    function renderPartsModal() {
+      document.getElementById('parts-modal-title').textContent = "Todas las piezas · " + FURN.name;
+      const list = document.getElementById('parts-list');
+      list.innerHTML = '';
+      const groups = {};
+      const order = [];
+      for (const h of FURN.hardware) {
+        const label = h.label || h.type;
+        const key = label + "|" + (h.ref || "");
+        if (!groups[key]) { groups[key] = { label, ref: h.ref || "", count: 0, steps: {} }; order.push(key); }
+        groups[key].count++;
+        const es = (hwObjs[h.id] ? hwObjs[h.id].enterStep : 0) + 1;
+        groups[key].steps[es] = true;
+      }
+      if (order.length === 0) {
+        const p = document.createElement('p');
+        p.className = 'text-slate-500';
+        p.textContent = 'Este mueble no declara herrajes.';
+        list.appendChild(p);
+      }
+      for (const key of order) {
+        const g = groups[key];
+        const row = document.createElement('div');
+        row.className = 'flex justify-between items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200/70';
+        const stepsTxt = Object.keys(g.steps).sort((a, b) => a - b).map(s => "Paso " + s).join(", ");
+        row.innerHTML = '<span class="font-semibold text-slate-800"></span><span class="font-bold text-[#0058A3] whitespace-nowrap"></span>';
+        row.children[0].textContent = g.label + " (" + stepsTxt + ")";
+        row.children[1].textContent = g.count + "×" + (g.ref ? " · ref. " + g.ref : "");
+        list.appendChild(row);
+      }
+      const boardGroups = {};
+      for (const b of FURN.boards) boardGroups[b.name] = (boardGroups[b.name] || 0) + 1;
+      const boardTxt = Object.keys(boardGroups).map(n => boardGroups[n] + "× " + n).join(", ");
+      document.getElementById('parts-boards-note').textContent = "Tableros incluidos: " + boardTxt + ".";
+    }
+
+    // =========================================================================
+    // 11. BIBLIOTECA: selector y carga de muebles
+    // =========================================================================
+    function refreshFurnitureSelect(selectedId) {
+      const sel = document.getElementById('furniture-select');
+      sel.innerHTML = '';
+      for (const def of library) {
+        const opt = document.createElement('option');
+        opt.value = def.id;
+        opt.textContent = def.name;
+        sel.appendChild(opt);
+      }
+      if (selectedId) sel.value = selectedId;
+    }
+
+    function loadFurniture(id) {
+      const def = library.find(d => d.id === id) || library[0];
+      if (!def) return;
+      normalizeDef(def);
+      buildFurniture(def);
+      const badge = document.getElementById('brand-badge');
+      const isIkea = (def.brand || "").toUpperCase() === "IKEA";
+      badge.textContent = isIkea ? (def.id === "metod" ? "METOD 3D" : "IKEA") : "MUEBLES 3D";
+      badge.classList.toggle('ikea', isIkea);
+      document.getElementById('furniture-title').textContent =
+        def.name + " · Guía interactiva (" + def.steps.length + " pasos)" + (def.brand ? " · " + def.brand : "");
+      document.getElementById('furniture-select').value = def.id;
+      currentStep = 0;
+      goToStep(0, true);
+    }
+
+    // =========================================================================
+    // 12. IMPORTAR MUEBLE (pegar JSON o archivo)
+    // =========================================================================
+    function setupImport() {
+      const modal = document.getElementById('import-modal');
+      const errBox = document.getElementById('import-error');
+      const open = () => { modal.classList.remove('hidden'); modal.classList.add('flex'); errBox.classList.add('hidden'); };
+      const close = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
+      document.getElementById('btn-import').addEventListener('click', open);
+      document.getElementById('btn-close-import').addEventListener('click', close);
+      document.getElementById('btn-cancel-import').addEventListener('click', close);
+      modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+
+      document.getElementById('import-file').addEventListener('change', (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        document.getElementById('import-file-name').textContent = f.name;
+        const reader = new FileReader();
+        reader.onload = () => { document.getElementById('import-text').value = String(reader.result || ""); };
+        reader.readAsText(f);
+      });
+
+      document.getElementById('btn-do-import').addEventListener('click', () => {
+        const txt = document.getElementById('import-text').value.trim();
+        errBox.classList.add('hidden');
+        if (!txt) {
+          errBox.textContent = "Pega primero el JSON del mueble o elige un archivo.";
+          errBox.classList.remove('hidden');
+          return;
+        }
+        let def;
+        try { def = JSON.parse(txt); }
+        catch (err) {
+          errBox.textContent = "Eso no es un JSON válido: " + err.message;
+          errBox.classList.remove('hidden');
+          return;
+        }
+        const problem = validateFurniture(def);
+        if (problem) {
+          errBox.textContent = "El mueble no se puede cargar: " + problem;
+          errBox.classList.remove('hidden');
+          return;
+        }
+        normalizeDef(def);
+        if (library.some(d => d.id === def.id)) def.id = def.id + "-" + Date.now();
+        library.push(def);
+        importedDefs.push(def);
+        refreshFurnitureSelect(def.id);
+        close();
+        loadFurniture(def.id);
+      });
+    }
+
+    // =========================================================================
+    // 13. EDITOR SIN CÓDIGO
+    // =========================================================================
+    const HW_TYPES = [
+      ["pin", "Perno"], ["screw", "Tornillo grueso"], ["dowel", "Tubillón"],
+      ["camlock", "Excéntrica"], ["nail", "Clavo"], ["bracket", "Soporte"],
+      ["spacer", "Separador"], ["lock", "Bloqueo"]
+    ];
+    const PRESETS = [
+      ["corners4", "Las 4 esquinas"], ["corners2", "2 esquinas superiores"],
+      ["center", "En el centro"], ["topEdge", "Borde superior"], ["bottomEdge", "Borde inferior"]
+    ];
+    const POSES = [["assembled", "Montado (de pie)"], ["flat", "Piezas tumbadas / preparación"], ["faceDown", "Boca abajo (trasera arriba)"]];
+
+    let edState = null;
+    let edCounter = 1;
+
+    function newEditorState() {
+      edCounter = 1;
+      return {
+        name: "Mi mueble",
+        brand: "",
+        boards: [
+          { id: "tab-1", name: "Lateral", w: 2, h: 60, d: 40, kind: "board", x: -29, y: 0, z: 0 },
+          { id: "tab-2", name: "Lateral", w: 2, h: 60, d: 40, kind: "board", x: 29, y: 0, z: 0 },
+          { id: "tab-3", name: "Balda", w: 56, h: 2, d: 40, kind: "board", x: 0, y: 20, z: 0 }
+        ],
+        hw: [
+          { id: "hw-1", label: "Tornillo", ref: "", type: "screw", qty: 4, parent: "tab-3", preset: "corners4", useManual: false, mx: 0, my: 0, mz: 0, dx: 0, dy: -1, dz: 0 }
+        ],
+        steps: [
+          { title: "Prepara las piezas", desc: "Saca todos los tableros y herrajes y comprueba que no falta nada.", tip: "Trabaja sobre una manta para no rayar los tableros.", pose: "assembled", wall: false, diagonals: false, boardsEnter: ["tab-1", "tab-2", "tab-3"], hwEnter: [] },
+          { title: "Atornilla la balda", desc: "Fija la balda a los laterales con los tornillos.", tip: "Aprieta en cruz para que la balda quede nivelada.", pose: "assembled", wall: false, diagonals: false, boardsEnter: [], hwEnter: ["hw-1"] }
+        ]
+      };
+    }
+
+    function uid(prefix) { return prefix + "-" + (edCounter++) + "-" + Math.floor(Math.random() * 100000); }
+
+    function editorToFurniture(st) {
+      const def = { id: "editado-" + Date.now(), name: st.name || "Mi mueble", brand: st.brand || "", boards: [], hardware: [], steps: [] };
+      for (const b of st.boards) {
+        def.boards.push({
+          id: b.id, name: b.name || "Tablero",
+          size: [Math.max(0.1, +b.w || 1), Math.max(0.1, +b.h || 1), Math.max(0.1, +b.d || 1)],
+          kind: b.kind === "back" ? "back" : "board",
+          pos: [+b.x || 0, +b.y || 0, +b.z || 0], rot: [0, 0, 0]
+        });
+      }
+      for (const g of st.hw) {
+        const qty = Math.max(1, Math.min(40, parseInt(g.qty, 10) || 1));
+        for (let i = 0; i < qty; i++) {
+          const inst = { id: g.id + "-" + (i + 1), type: g.type, label: g.label || g.type, ref: g.ref || "" };
+          if (g.useManual) {
+            inst.parent = g.parent || "root";
+            inst.pos = [+g.mx || 0, +g.my || 0, +g.mz || 0];
+            inst.dir = [+g.dx || 0, +g.dy || 0, +g.dz || 1];
+          } else {
+            inst.parent = g.parent || "root";
+            inst.attach = g.parent || "root";
+            inst.preset = g.preset || "center";
+            inst.presetIndex = i;
+            inst.presetCount = qty;
+          }
+          def.hardware.push(inst);
+        }
+      }
+      for (const s of st.steps) {
+        const enter = [];
+        for (const gid of (s.hwEnter || [])) {
+          const g = st.hw.find(x => x.id === gid);
+          if (!g) continue;
+          const qty = Math.max(1, Math.min(40, parseInt(g.qty, 10) || 1));
+          for (let i = 0; i < qty; i++) enter.push(gid + "-" + (i + 1));
+        }
+        const chips = [];
+        for (const bid of (s.boardsEnter || [])) {
+          const b = st.boards.find(x => x.id === bid);
+          if (b) chips.push("1× " + (b.name || "Tablero"));
+        }
+        for (const gid of (s.hwEnter || [])) {
+          const g = st.hw.find(x => x.id === gid);
+          if (g) chips.push((parseInt(g.qty, 10) || 1) + "× " + (g.label || g.type) + (g.ref ? " (" + g.ref + ")" : ""));
+        }
+        def.steps.push({
+          title: s.title || "Paso sin título", desc: s.desc || "", tip: s.tip || "",
+          parts: chips, pose: s.pose || "assembled",
+          wall: !!s.wall, diagonals: !!s.diagonals,
+          enter, boardsEnter: (s.boardsEnter || []).slice()
+        });
+      }
+      if (def.steps.length === 0) def.steps.push({ title: "Paso 1", desc: "", tip: "", parts: [], pose: "assembled", enter: [], boardsEnter: def.boards.map(b => b.id) });
+      return def;
+    }
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+    }
+
+    function renderEditor() {
+      const st = edState;
+      document.getElementById('ed-name').value = st.name;
+      document.getElementById('ed-brand').value = st.brand;
+
+      // --- Tableros ---
+      const boardsBox = document.getElementById('ed-boards');
+      boardsBox.innerHTML = '';
+      st.boards.forEach((b, i) => {
+        const card = document.createElement('div');
+        card.className = 'border border-slate-200 rounded-xl p-2.5 bg-slate-50/60 flex flex-col gap-2';
+        card.innerHTML =
+          '<div class="flex items-center gap-2">' +
+            '<input class="ed-input" data-bind="boards.' + i + '.name" value="' + esc(b.name) + '" placeholder="Nombre del tablero">' +
+            '<button class="text-red-500 text-xs font-bold px-2 py-1 shrink-0" data-action="del-board" data-i="' + i + '" title="Quitar tablero">✕</button>' +
+          '</div>' +
+          '<div class="grid grid-cols-3 gap-1.5">' +
+            '<div><label class="ed-label">Ancho cm</label><input type="number" step="any" class="ed-input" data-bind="boards.' + i + '.w" value="' + b.w + '"></div>' +
+            '<div><label class="ed-label">Alto cm</label><input type="number" step="any" class="ed-input" data-bind="boards.' + i + '.h" value="' + b.h + '"></div>' +
+            '<div><label class="ed-label">Fondo cm</label><input type="number" step="any" class="ed-input" data-bind="boards.' + i + '.d" value="' + b.d + '"></div>' +
+          '</div>' +
+          '<div class="grid grid-cols-3 gap-1.5">' +
+            '<div><label class="ed-label">Posición X</label><input type="number" step="any" class="ed-input" data-bind="boards.' + i + '.x" value="' + b.x + '"></div>' +
+            '<div><label class="ed-label">Posición Y</label><input type="number" step="any" class="ed-input" data-bind="boards.' + i + '.y" value="' + b.y + '"></div>' +
+            '<div><label class="ed-label">Posición Z</label><input type="number" step="any" class="ed-input" data-bind="boards.' + i + '.z" value="' + b.z + '"></div>' +
+          '</div>' +
+          '<div><label class="ed-label">Tipo</label><select class="ed-input" data-bind="boards.' + i + '.kind">' +
+            '<option value="board"' + (b.kind !== "back" ? " selected" : "") + '>Tablero normal</option>' +
+            '<option value="back"' + (b.kind === "back" ? " selected" : "") + '>Trasera fina (dos caras)</option>' +
+          '</select></div>';
+        boardsBox.appendChild(card);
+      });
+
+      // --- Herrajes ---
+      const hwBox = document.getElementById('ed-hw');
+      hwBox.innerHTML = '';
+      const parentOptions = (sel) => {
+        let out = '<option value="root"' + (sel === "root" ? " selected" : "") + '>Al conjunto (raíz)</option>';
+        for (const b of st.boards) out += '<option value="' + esc(b.id) + '"' + (sel === b.id ? " selected" : "") + '>En: ' + esc(b.name || b.id) + '</option>';
+        return out;
+      };
+      st.hw.forEach((g, i) => {
+        const card = document.createElement('div');
+        card.className = 'border border-slate-200 rounded-xl p-2.5 bg-slate-50/60 flex flex-col gap-2';
+        let html =
+          '<div class="flex items-center gap-2">' +
+            '<input class="ed-input" data-bind="hw.' + i + '.label" value="' + esc(g.label) + '" placeholder="Nombre (ej.: Tornillo grueso)">' +
+            '<button class="text-red-500 text-xs font-bold px-2 py-1 shrink-0" data-action="del-hw" data-i="' + i + '" title="Quitar herraje">✕</button>' +
+          '</div>' +
+          '<div class="grid grid-cols-2 gap-1.5">' +
+            '<div><label class="ed-label">Referencia (opcional)</label><input class="ed-input" data-bind="hw.' + i + '.ref" value="' + esc(g.ref) + '" placeholder="Ej.: 101351"></div>' +
+            '<div><label class="ed-label">Cantidad</label><input type="number" min="1" max="40" class="ed-input" data-bind="hw.' + i + '.qty" value="' + g.qty + '"></div>' +
+          '</div>' +
+          '<div class="grid grid-cols-2 gap-1.5">' +
+            '<div><label class="ed-label">Tipo de herraje</label><select class="ed-input" data-bind="hw.' + i + '.type">' +
+              HW_TYPES.map(t => '<option value="' + t[0] + '"' + (g.type === t[0] ? " selected" : "") + '>' + t[1] + '</option>').join("") +
+            '</select></div>' +
+            '<div><label class="ed-label">¿Dónde va?</label><select class="ed-input" data-bind="hw.' + i + '.parent">' + parentOptions(g.parent) + '</select></div>' +
+          '</div>' +
+          '<div><label class="ed-label">Colocación automática</label><select class="ed-input" data-bind="hw.' + i + '.preset">' +
+            PRESETS.map(p => '<option value="' + p[0] + '"' + (g.preset === p[0] ? " selected" : "") + '>' + p[1] + '</option>').join("") +
+          '</select></div>' +
+          '<label class="flex items-center gap-2 text-[11px] font-semibold text-slate-600"><input type="checkbox" data-bind-check="hw.' + i + '.useManual"' + (g.useManual ? " checked" : "") + '> Avanzado: poner posición y dirección a mano</label>';
+        if (g.useManual) {
+          html +=
+          '<div class="grid grid-cols-3 gap-1.5">' +
+            '<div><label class="ed-label">Pos X</label><input type="number" step="any" class="ed-input" data-bind="hw.' + i + '.mx" value="' + g.mx + '"></div>' +
+            '<div><label class="ed-label">Pos Y</label><input type="number" step="any" class="ed-input" data-bind="hw.' + i + '.my" value="' + g.my + '"></div>' +
+            '<div><label class="ed-label">Pos Z</label><input type="number" step="any" class="ed-input" data-bind="hw.' + i + '.mz" value="' + g.mz + '"></div>' +
+          '</div>' +
+          '<div class="grid grid-cols-3 gap-1.5">' +
+            '<div><label class="ed-label">Entra hacia X</label><input type="number" step="any" class="ed-input" data-bind="hw.' + i + '.dx" value="' + g.dx + '"></div>' +
+            '<div><label class="ed-label">Entra hacia Y</label><input type="number" step="any" class="ed-input" data-bind="hw.' + i + '.dy" value="' + g.dy + '"></div>' +
+            '<div><label class="ed-label">Entra hacia Z</label><input type="number" step="any" class="ed-input" data-bind="hw.' + i + '.dz" value="' + g.dz + '"></div>' +
+          '</div>';
+        }
+        card.innerHTML = html;
+        hwBox.appendChild(card);
+      });
+
+      // --- Pasos ---
+      const stepsBox = document.getElementById('ed-steps');
+      stepsBox.innerHTML = '';
+      st.steps.forEach((s, i) => {
+        const card = document.createElement('div');
+        card.className = 'border border-slate-200 rounded-xl p-2.5 bg-slate-50/60 flex flex-col gap-2';
+        let html =
+          '<div class="flex items-center gap-2">' +
+            '<span class="text-[11px] font-extrabold bg-slate-700 text-white rounded-md px-1.5 py-0.5 shrink-0">PASO ' + (i + 1) + '</span>' +
+            '<input class="ed-input" data-bind="steps.' + i + '.title" value="' + esc(s.title) + '" placeholder="Título del paso">' +
+            '<button class="text-red-500 text-xs font-bold px-2 py-1 shrink-0" data-action="del-step" data-i="' + i + '" title="Quitar paso">✕</button>' +
+          '</div>' +
+          '<div><label class="ed-label">Descripción</label><textarea rows="2" class="ed-input" data-bind="steps.' + i + '.desc" placeholder="Qué hay que hacer en este paso">' + esc(s.desc) + '</textarea></div>' +
+          '<div><label class="ed-label">Consejo</label><input class="ed-input" data-bind="steps.' + i + '.tip" value="' + esc(s.tip) + '" placeholder="El truco o aviso de este paso"></div>' +
+          '<div><label class="ed-label">Postura del mueble</label><select class="ed-input" data-bind="steps.' + i + '.pose">' +
+            POSES.map(p => '<option value="' + p[0] + '"' + (s.pose === p[0] ? " selected" : "") + '>' + p[1] + '</option>').join("") +
+          '</select></div>' +
+          '<div><span class="ed-label">Tableros que aparecen en este paso</span><div class="flex flex-wrap gap-1.5">' +
+            st.boards.map(b => '<label class="inline-flex items-center gap-1 text-[11px] font-semibold bg-white border border-slate-200 rounded-full px-2 py-1 cursor-pointer"><input type="checkbox" data-check-list="steps.' + i + '.boardsEnter" value="' + esc(b.id) + '"' + ((s.boardsEnter || []).indexOf(b.id) >= 0 ? " checked" : "") + '> ' + esc(b.name || b.id) + '</label>').join("") +
+          '</div></div>' +
+          '<div><span class="ed-label">Herrajes que se colocan en este paso</span><div class="flex flex-wrap gap-1.5">' +
+            (st.hw.length ? st.hw.map(g => '<label class="inline-flex items-center gap-1 text-[11px] font-semibold bg-white border border-slate-200 rounded-full px-2 py-1 cursor-pointer"><input type="checkbox" data-check-list="steps.' + i + '.hwEnter" value="' + esc(g.id) + '"' + ((s.hwEnter || []).indexOf(g.id) >= 0 ? " checked" : "") + '> ' + esc(g.label || g.type) + '</label>').join("") : '<span class="text-[11px] text-slate-400">Añade herrajes en la sección 3.</span>') +
+          '</div></div>' +
+          '<div class="flex gap-3">' +
+            '<label class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600"><input type="checkbox" data-bind-check="steps.' + i + '.wall"' + (s.wall ? " checked" : "") + '> Pared y riel</label>' +
+            '<label class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600"><input type="checkbox" data-bind-check="steps.' + i + '.diagonals"' + (s.diagonals ? " checked" : "") + '> Guía de diagonales 90°</label>' +
+          '</div>';
+        card.innerHTML = html;
+        stepsBox.appendChild(card);
+      });
+      updateEditorStatus("");
+    }
+
+    function updateEditorStatus(msg) {
+      document.getElementById('ed-status').textContent = msg || ("Vista previa en vivo: " + edState.boards.length + " tableros · " + edState.hw.length + " tipos de herraje · " + edState.steps.length + " pasos.");
+    }
+
+    function setDeep(obj, path, value) {
+      const parts = path.split('.');
+      let cur = obj;
+      for (let i = 0; i < parts.length - 1; i++) cur = cur[parts[i]];
+      cur[parts[parts.length - 1]] = value;
+    }
+    function getDeep(obj, path) {
+      return path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
+    }
+
+    let previewTimer = null;
+    function refreshPreview() {
+      if (!edState) return;
+      clearTimeout(previewTimer);
+      previewTimer = setTimeout(() => {
+        const def = normalizeDef(editorToFurniture(edState));
+        buildFurniture(def);
+        document.getElementById('furniture-title').textContent = def.name + " · Vista previa del editor";
+        if (currentStep >= def.steps.length) currentStep = def.steps.length - 1;
+        goToStep(currentStep, false);
+        updateSceneForStep();
+      }, 120);
+    }
+
+    function setupEditor() {
+      const panel = document.getElementById('editor-panel');
+      const open = () => {
+        if (!edState) { edState = newEditorState(); renderEditor(); }
+        panel.classList.remove('hidden');
+        panel.classList.add('flex');
+        refreshPreview();
+      };
+      const close = () => { panel.classList.add('hidden'); panel.classList.remove('flex'); };
+      document.getElementById('btn-create').addEventListener('click', open);
+      document.getElementById('btn-close-editor').addEventListener('click', close);
+
+      document.getElementById('ed-name').addEventListener('input', (e) => { edState.name = e.target.value; refreshPreview(); });
+      document.getElementById('ed-brand').addEventListener('input', (e) => { edState.brand = e.target.value; });
+
+      panel.addEventListener('input', (e) => {
+        const bind = e.target.getAttribute && e.target.getAttribute('data-bind');
+        if (bind) {
+          const isNum = e.target.type === 'number';
+          setDeep(edState, bind, isNum ? (parseFloat(e.target.value) || 0) : e.target.value);
+          refreshPreview();
+        }
+      });
+      panel.addEventListener('change', (e) => {
+        const t = e.target;
+        if (!t.getAttribute) return;
+        const bindCheck = t.getAttribute('data-bind-check');
+        if (bindCheck) {
+          setDeep(edState, bindCheck, t.checked);
+          if (bindCheck.indexOf('useManual') >= 0) renderEditor();
+          refreshPreview();
+          return;
+        }
+        const listPath = t.getAttribute('data-check-list');
+        if (listPath) {
+          const arr = getDeep(edState, listPath) || [];
+          const v = t.value;
+          const idx = arr.indexOf(v);
+          if (t.checked && idx < 0) arr.push(v);
+          if (!t.checked && idx >= 0) arr.splice(idx, 1);
+          setDeep(edState, listPath, arr);
+          refreshPreview();
+          return;
+        }
+        if (t.getAttribute('data-bind') && t.tagName === 'SELECT') renderEditorSoft();
+      });
+      panel.addEventListener('click', (e) => {
+        const btn = e.target.closest ? e.target.closest('[data-action]') : null;
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const i = parseInt(btn.getAttribute('data-i'), 10);
+        if (action === 'del-board') {
+          const removed = edState.boards.splice(i, 1)[0];
+          edState.steps.forEach(s => { s.boardsEnter = (s.boardsEnter || []).filter(id => id !== removed.id); });
+          edState.hw.forEach(g => { if (g.parent === removed.id) g.parent = "root"; });
+        } else if (action === 'del-hw') {
+          const removed = edState.hw.splice(i, 1)[0];
+          edState.steps.forEach(s => { s.hwEnter = (s.hwEnter || []).filter(id => id !== removed.id); });
+        } else if (action === 'del-step') {
+          edState.steps.splice(i, 1);
+        }
+        renderEditor();
+        refreshPreview();
+      });
+
+      document.getElementById('ed-add-board').addEventListener('click', () => {
+        edState.boards.push({ id: uid("tab"), name: "Tablero nuevo", w: 40, h: 2, d: 30, kind: "board", x: 0, y: 0, z: 0 });
+        renderEditor(); refreshPreview();
+      });
+      document.getElementById('ed-add-hw').addEventListener('click', () => {
+        edState.hw.push({ id: uid("hw"), label: "Herraje nuevo", ref: "", type: "screw", qty: 2, parent: edState.boards[0] ? edState.boards[0].id : "root", preset: "corners2", useManual: false, mx: 0, my: 0, mz: 0, dx: 0, dy: 0, dz: 1 });
+        renderEditor(); refreshPreview();
+      });
+      document.getElementById('ed-add-step').addEventListener('click', () => {
+        edState.steps.push({ title: "Paso nuevo", desc: "", tip: "", pose: "assembled", wall: false, diagonals: false, boardsEnter: [], hwEnter: [] });
+        renderEditor(); refreshPreview();
+      });
+
+      document.getElementById('ed-btn-test').addEventListener('click', () => {
+        const def = normalizeDef(editorToFurniture(edState));
+        def.id = "editado-" + Date.now();
+        const existing = library.findIndex(d => d.id === def.id);
+        if (existing < 0) { library.push(def); }
+        refreshFurnitureSelect(def.id);
+        close();
+        loadFurniture(def.id);
+        goToStep(0, true);
+      });
+
+      document.getElementById('ed-btn-export').addEventListener('click', () => {
+        const def = normalizeDef(editorToFurniture(edState));
+        const blob = new Blob([JSON.stringify(def, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = (def.name || "mueble").toLowerCase().replace(/[^a-z0-9áéíóúñ]+/gi, "-") + ".json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        updateEditorStatus("JSON exportado: ya puedes guardarlo o compartirlo.");
+      });
+
+      document.getElementById('ed-btn-save').addEventListener('click', () => {
+        const def = normalizeDef(editorToFurniture(edState));
+        def.id = "mio-" + Date.now();
+        const entry = { def, editor: JSON.parse(JSON.stringify(edState)) };
+        savedEntries = savedEntries.filter(e => e.def.name !== def.name);
+        savedEntries.push(entry);
+        persistSavedLibrary();
+        library.push(def);
+        refreshFurnitureSelect(def.id);
+        updateEditorStatus("Guardado en tu biblioteca: lo tendrás en el selector aunque cierres la página.");
+      });
+    }
+
+    function renderEditorSoft() {
+      // Al cambiar un desplegable (padre, tipo…) refrescamos las listas dependientes sin perder el foco de texto.
+      renderEditor();
+    }
+
+    // =========================================================================
+    // 14. INTERACCIÓN (ratón / táctil) Y BOTONES — como en la v1
+    // =========================================================================
+    function setupInteraction() {
+      const el = document.getElementById('canvas-container');
+      let isDragging = false;
+      let prevX = 0, prevY = 0;
+      let pinchDist = 0;
+
+      el.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        camState.userControlling = true;
+        prevX = e.clientX; prevY = e.clientY;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        prevX = e.clientX; prevY = e.clientY;
+        camState.goalTheta -= dx * 0.008;
+        camState.goalPhi = Math.max(0.18, Math.min(Math.PI - 0.18, camState.goalPhi - dy * 0.008));
+      });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+
+      el.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        camState.goalDist = Math.max(5.5, Math.min(24, camState.goalDist + e.deltaY * 0.01));
+      }, { passive: false });
+
+      el.addEventListener('touchstart', (e) => {
+        if (e.target.closest && e.target.closest('#editor-panel')) return;
+        camState.userControlling = true;
+        if (e.touches.length === 1) {
+          isDragging = true;
+          prevX = e.touches[0].clientX; prevY = e.touches[0].clientY;
+        } else if (e.touches.length === 2) {
+          isDragging = false;
+          pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        }
+      }, { passive: true });
+
+      el.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 1 && isDragging) {
+          const dx = e.touches[0].clientX - prevX;
+          const dy = e.touches[0].clientY - prevY;
+          prevX = e.touches[0].clientX; prevY = e.touches[0].clientY;
+          camState.goalTheta -= dx * 0.009;
+          camState.goalPhi = Math.max(0.18, Math.min(Math.PI - 0.18, camState.goalPhi - dy * 0.009));
+        } else if (e.touches.length === 2) {
+          const newDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+          const delta = pinchDist - newDist;
+          pinchDist = newDist;
+          camState.goalDist = Math.max(5.5, Math.min(24, camState.goalDist + delta * 0.035));
+        }
+      }, { passive: true });
+
+      el.addEventListener('touchend', () => { isDragging = false; });
+
+      document.getElementById('btn-prev').addEventListener('click', () => goToStep(currentStep - 1));
+      document.getElementById('btn-next').addEventListener('click', () => {
+        if (currentStep === FURN.steps.length - 1) goToStep(0);
+        else goToStep(currentStep + 1);
+      });
+      document.getElementById('btn-replay').addEventListener('click', () => { animPhase = 0; });
+      document.getElementById('btn-xray').addEventListener('click', toggleXray);
+      document.getElementById('btn-reset-cam').addEventListener('click', () => goToStep(currentStep, true));
+      document.getElementById('furniture-select').addEventListener('change', (e) => loadFurniture(e.target.value));
+
+      document.getElementById('btn-toggle-card').addEventListener('click', () => {
+        cardCollapsed = !cardCollapsed;
+        document.getElementById('card-details').classList.toggle('hidden', cardCollapsed);
+        document.getElementById('icon-chevron').style.transform = cardCollapsed ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+
+      const modal = document.getElementById('parts-modal');
+      document.getElementById('btn-parts').addEventListener('click', () => {
+        renderPartsModal();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+      document.getElementById('btn-close-parts').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.key === 'ArrowRight' && currentStep < FURN.steps.length - 1) goToStep(currentStep + 1);
+        if (e.key === 'ArrowLeft' && currentStep > 0) goToStep(currentStep - 1);
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    }
+
+    // =========================================================================
+    // 15. BUCLE PRINCIPAL Y ARRANQUE
+    // =========================================================================
+    function animate() {
+      requestAnimationFrame(animate);
+      if (animPhase < 1) {
+        animPhase = Math.min(1, animPhase + 0.018);
+        updateSceneForStep();
+      }
+      const lerp = 0.09;
+      camState.theta += (camState.goalTheta - camState.theta) * lerp;
+      camState.phi += (camState.goalPhi - camState.phi) * lerp;
+      camState.dist += (camState.goalDist - camState.dist) * lerp;
+      camState.target.lerp(camState.goalTarget, lerp);
+
+      const sinPhi = Math.sin(camState.phi);
+      camera.position.set(
+        camState.target.x + camState.dist * sinPhi * Math.sin(camState.theta),
+        camState.target.y + camState.dist * Math.cos(camState.phi),
+        camState.target.z + camState.dist * sinPhi * Math.cos(camState.theta)
+      );
+      camera.lookAt(camState.target);
+      renderer.render(scene, camera);
+    }
+
+    window.onload = function () {
+      loadSavedLibrary();
+      initScene();
+      setupInteraction();
+      setupImport();
+      setupEditor();
+      refreshFurnitureSelect("metod");
+      loadFurniture("metod");
+      animate();
+    };
+  </script>
+</body>
+</html>

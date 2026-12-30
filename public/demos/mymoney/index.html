@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>MyMoney — Demo</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #eef2f6;
+        --surface: #ffffff;
+        --surface-2: #e3eaf1;
+        --ink: #12222f;
+        --ink-2: #4c6070;
+        --line: #d3dde5;
+        --accent: #0b6e4f;
+        --accent-soft: #d9efe6;
+        --blue: #2563eb;
+        --violet: #7c5cd6;
+        --pos: #0b7a43;
+        --neg: #c03221;
+        --warn: #b45309;
+        --banner-bg: #9a3412;
+        --banner-ink: #fff7ed;
+        --shadow: 0 1px 2px rgba(18, 34, 47, .06), 0 8px 24px rgba(18, 34, 47, .06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a111c;
+          --surface: #131e2e;
+          --surface-2: #1b2a3f;
+          --ink: #e9f0f7;
+          --ink-2: #9db2c4;
+          --line: #26374c;
+          --accent: #3ecf9e;
+          --accent-soft: #14382c;
+          --blue: #6ea8ff;
+          --violet: #b39df5;
+          --pos: #4ade80;
+          --neg: #ff8a75;
+          --warn: #fbbf24;
+          --banner-bg: #7c2d12;
+          --banner-ink: #ffedd5;
+          --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.25);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.45;
+      }
+      .num { font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+      .pos { color: var(--pos); }
+      .neg { color: var(--neg); }
+
+      /* ---------- Demo banner (permanente) ---------- */
+      .demo-banner {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: var(--banner-bg);
+        color: var(--banner-ink);
+        text-align: center;
+        padding: .6rem 1rem;
+        font-weight: 700;
+        letter-spacing: .04em;
+        font-size: .95rem;
+        box-shadow: 0 2px 10px rgba(0,0,0,.25);
+      }
+      .demo-banner small {
+        display: block;
+        font-weight: 500;
+        letter-spacing: 0;
+        font-size: .78rem;
+        opacity: .92;
+      }
+
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 1.1rem 1rem 2.5rem; }
+
+      /* ---------- Tabs ---------- */
+      .tabs {
+        display: flex;
+        gap: .4rem;
+        flex-wrap: wrap;
+        margin: 0 0 1.1rem;
+      }
+      .tabs button {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink-2);
+        font: inherit;
+        font-weight: 600;
+        font-size: .92rem;
+        padding: .45rem 1rem;
+        border-radius: 999px;
+        cursor: pointer;
+        min-height: 2.5rem;
+      }
+      .tabs button[aria-selected="true"] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--bg);
+      }
+      .tabs button:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+      .panel[hidden] { display: none; }
+
+      /* ---------- Hero patrimonio ---------- */
+      .hero {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 1.4rem 1.4rem 1.2rem;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 1rem 2rem;
+        align-items: center;
+      }
+      .hero h1 { font-size: 1rem; font-weight: 600; color: var(--ink-2); margin: 0 0 .3rem; }
+      .hero .total { font-size: clamp(2.1rem, 6vw, 3.2rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; margin: 0; }
+      .hero .delta { margin: .45rem 0 0; color: var(--ink-2); font-size: .92rem; }
+      .donut-box { text-align: center; }
+      .donut-box figcaption { font-size: .78rem; color: var(--ink-2); margin-top: .3rem; }
+
+      /* ---------- Bloques ---------- */
+      .blocks { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; margin-top: .9rem; }
+      .block {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 1.05rem 1.1rem;
+      }
+      .block .tag { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: .95rem; margin: 0 0 .35rem; }
+      .dot { width: .65rem; height: .65rem; border-radius: 50%; flex: none; }
+      .dot-liq { background: var(--blue); }
+      .dot-inv { background: var(--accent); }
+      .dot-lp { background: var(--violet); }
+      .block .amount { font-size: 1.45rem; font-weight: 800; letter-spacing: -.01em; margin: 0; }
+      .block .share { color: var(--ink-2); font-size: .85rem; margin: .2rem 0 0; }
+      .block .note { color: var(--ink-2); font-size: .85rem; margin: .55rem 0 0; }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 1.15rem 1.25rem;
+        margin-top: .9rem;
+      }
+      .card h2 { font-size: 1.05rem; margin: 0 0 .2rem; }
+      .card .sub { color: var(--ink-2); font-size: .88rem; margin: 0 0 .8rem; }
+      .chart-scroll { width: 100%; }
+      svg text { font-family: inherit; }
+
+      /* ---------- Cuentas ---------- */
+      .group-title { font-size: .82rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); margin: 1.3rem 0 .5rem; }
+      .group-title:first-child { margin-top: 0; }
+      .account {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        margin-bottom: .6rem;
+        overflow: hidden;
+      }
+      .account summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+        padding: .9rem 1.1rem;
+        min-height: 3rem;
+      }
+      .account summary::-webkit-details-marker { display: none; }
+      .account .who { font-weight: 700; }
+      .account .who small { display: block; font-weight: 500; color: var(--ink-2); font-size: .82rem; }
+      .account .amt { font-weight: 800; font-size: 1.05rem; text-align: right; }
+      .account .amt small { display: block; font-weight: 600; font-size: .8rem; }
+      .positions { border-top: 1px solid var(--line); padding: .4rem 1.1rem .8rem; }
+      .positions table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+      .positions th { text-align: left; color: var(--ink-2); font-weight: 600; font-size: .78rem; padding: .5rem .4rem .3rem 0; }
+      .positions th.r, .positions td.r { text-align: right; padding-right: 0; }
+      .positions td { padding: .35rem .4rem .35rem 0; border-top: 1px dashed var(--line); vertical-align: top; }
+      .positions tr:first-of-type td { border-top: none; }
+      .plain-note { padding: .7rem 1.1rem .95rem; border-top: 1px solid var(--line); color: var(--ink-2); font-size: .88rem; margin: 0; }
+
+      /* ---------- Ganancias ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; }
+      .kpi { background: var(--surface-2); border-radius: 14px; padding: .95rem 1.05rem; }
+      .kpi .k { font-size: .8rem; color: var(--ink-2); font-weight: 600; margin: 0 0 .2rem; }
+      .kpi .v { font-size: 1.35rem; font-weight: 800; margin: 0; }
+      .kpi .d { font-size: .82rem; color: var(--ink-2); margin: .15rem 0 0; }
+      .gain-row { padding: .8rem 0; border-top: 1px dashed var(--line); }
+      .gain-row:first-of-type { border-top: none; }
+      .gain-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+      .gain-head .name { font-weight: 700; }
+      .gain-head .res { font-weight: 800; }
+      .bar-line { display: grid; grid-template-columns: 4.6rem 1fr 6.4rem; align-items: center; gap: .6rem; margin-top: .35rem; font-size: .8rem; color: var(--ink-2); }
+      .bar-track { background: var(--surface-2); border-radius: 6px; height: .85rem; overflow: hidden; }
+      .bar-fill { height: 100%; border-radius: 6px; }
+      .bar-cost { background: #8fa6b8; }
+      .bar-val-pos { background: var(--accent); }
+      .bar-val-neg { background: var(--neg); }
+      .bar-line .val { text-align: right; color: var(--ink); font-weight: 600; }
+      .explain { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-top: .9rem; }
+      .explain .card { margin-top: 0; }
+      .explain p { color: var(--ink-2); font-size: .9rem; margin: .3rem 0 0; }
+      .explain h3 { font-size: .98rem; margin: 0; }
+
+      /* ---------- Facturas y alertas ---------- */
+      .cols { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; align-items: start; }
+      .cols .card { margin-top: 0; }
+      .bill { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-top: 1px dashed var(--line); }
+      .bill:first-of-type { border-top: none; }
+      .bill .b-name { font-weight: 700; }
+      .bill .b-name small { display: block; font-weight: 500; color: var(--ink-2); font-size: .82rem; }
+      .bill .b-amt { text-align: right; font-weight: 800; }
+      .bill .b-amt small { display: block; font-weight: 500; color: var(--ink-2); font-size: .8rem; }
+      .alert { display: flex; gap: .7rem; padding: .75rem 0; border-top: 1px dashed var(--line); }
+      .alert:first-of-type { border-top: none; }
+      .alert .ic { flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: .95rem; }
+      .alert.warn .ic { background: #fde8d7; color: #9a3412; }
+      @media (prefers-color-scheme: dark) { .alert.warn .ic { background: #3d2413; color: #fdba74; } }
+      .alert p { margin: 0; font-size: .92rem; }
+      .alert p small { display: block; color: var(--ink-2); font-size: .82rem; margin-top: .1rem; }
+
+      /* ---------- Tu mes en claro (Fase 1) ---------- */
+      .month-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; margin-top: .9rem; }
+      .month-stats .kpi .v { font-size: 1.2rem; }
+      .apart-note { color: var(--ink-2); font-size: .9rem; margin: .9rem 0 0; }
+      .safe {
+        background: var(--accent-soft);
+        border-radius: 14px;
+        padding: 1.05rem 1.15rem;
+        margin-top: 1rem;
+      }
+      .safe .s-k { font-size: .85rem; font-weight: 700; color: var(--ink-2); margin: 0; }
+      .safe .s-v { font-size: clamp(1.7rem, 5.5vw, 2.2rem); font-weight: 800; letter-spacing: -.01em; margin: .15rem 0 .35rem; }
+      .safe .formula { font-size: .92rem; margin: 0; overflow-wrap: break-word; }
+      .safe .formula .num { font-weight: 700; }
+
+      /* ---------- Movimientos, categorías, presupuestos, metas ---------- */
+      .mov { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; padding: .62rem 0; border-top: 1px dashed var(--line); }
+      .mov:first-of-type { border-top: none; }
+      .mov .m-main { min-width: 0; }
+      .mov .m-name { font-weight: 600; }
+      .mov .m-name small { display: block; font-weight: 500; color: var(--ink-2); font-size: .8rem; margin-top: .1rem; }
+      .mov .m-amt { font-weight: 800; text-align: right; flex: none; }
+      .mov.is-apart { opacity: .78; }
+      .chip {
+        display: inline-block;
+        background: var(--surface-2);
+        color: var(--ink-2);
+        font-size: .7rem;
+        font-weight: 700;
+        letter-spacing: .02em;
+        padding: .14rem .55rem;
+        border-radius: 999px;
+        margin-left: .45rem;
+        white-space: nowrap;
+        vertical-align: .12em;
+      }
+      .sum-row { padding: .75rem 0; border-top: 1px dashed var(--line); }
+      .sum-row:first-of-type { border-top: none; }
+      .sum-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+      .sum-head .name { font-weight: 700; }
+      .sum-head .amt { font-weight: 800; }
+      .sum-head .amt small { font-weight: 600; color: var(--ink-2); font-size: .8rem; }
+      .track { background: var(--surface-2); border-radius: 6px; height: .8rem; overflow: hidden; margin-top: .45rem; }
+      .fill { height: 100%; border-radius: 6px; }
+      .fill-acc { background: var(--accent); }
+      .fill-blue { background: var(--blue); }
+      .fill-violet { background: var(--violet); }
+      .fill-warn { background: var(--warn); }
+      .fill-neg { background: var(--neg); }
+      .fill-grey { background: #8fa6b8; }
+      .row-note { color: var(--ink-2); font-size: .87rem; margin: .45rem 0 0; }
+      .row-note.warn { color: var(--warn); font-weight: 600; }
+      .row-note.over { color: var(--neg); font-weight: 600; }
+      .total-line { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: .8rem; margin-top: .2rem; border-top: 1px solid var(--line); font-weight: 700; }
+      .state {
+        display: inline-block;
+        font-size: .72rem;
+        font-weight: 800;
+        letter-spacing: .03em;
+        padding: .16rem .6rem;
+        border-radius: 999px;
+        background: var(--surface-2);
+        color: var(--ink-2);
+        white-space: nowrap;
+      }
+      .state.done { background: var(--accent-soft); color: var(--accent); }
+
+      footer { margin-top: 1.6rem; text-align: center; color: var(--ink-2); font-size: .82rem; }
+      footer strong { color: var(--banner-bg); }
+
+      @media (max-width: 720px) {
+        .hero { grid-template-columns: 1fr; }
+        .donut-box { justify-self: start; text-align: left; }
+        .blocks, .kpis, .explain, .cols, .month-stats { grid-template-columns: 1fr; }
+        .bar-line { grid-template-columns: 4.2rem 1fr 5.6rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-banner" role="note">
+      DEMO · Datos ficticios de ejemplo
+      <small>Ninguna cifra, cuenta o entidad de esta página es real. Es una muestra de cómo se ve la app.</small>
+    </div>
+
+    <div class="wrap">
+      <nav class="tabs" role="tablist" aria-label="Vistas de la demo">
+        <button role="tab" aria-selected="true" data-tab="resumen" id="tab-resumen">Resumen</button>
+        <button role="tab" aria-selected="false" data-tab="cuentas" id="tab-cuentas">Cuentas</button>
+        <button role="tab" aria-selected="false" data-tab="ganancias" id="tab-ganancias">Ganancias</button>
+        <button role="tab" aria-selected="false" data-tab="facturas" id="tab-facturas">Facturas y alertas</button>
+      </nav>
+
+      <!-- ================= RESUMEN ================= -->
+      <section class="panel" id="panel-resumen" role="tabpanel" aria-labelledby="tab-resumen">
+        <div class="hero">
+          <div>
+            <h1>Patrimonio total</h1>
+            <p class="total num">94.220,55&nbsp;€</p>
+            <p class="delta">Ganancia acumulada de las inversiones: <strong class="pos num">+7.566,45&nbsp;€</strong> <span class="num">(+16,7&nbsp;%)</span> sobre lo aportado, más <span class="num">187,40&nbsp;€</span> de intereses del efectivo.</p>
+          </div>
+          <figure class="donut-box" style="margin:0">
+            <svg width="132" height="132" viewBox="0 0 42 42" role="img" aria-label="Distribución del patrimonio: 29 % líquido, 43,3 % invertido y 27,6 % a largo plazo">
+              <circle cx="21" cy="21" r="15.9155" fill="none" stroke="var(--surface-2)" stroke-width="5"></circle>
+              <circle cx="21" cy="21" r="15.9155" fill="none" stroke="var(--blue)" stroke-width="5"
+                      stroke-dasharray="29.03 70.97" stroke-dashoffset="25"></circle>
+              <circle cx="21" cy="21" r="15.9155" fill="none" stroke="var(--accent)" stroke-width="5"
+                      stroke-dasharray="43.33 56.67" stroke-dashoffset="-4.03"></circle>
+              <circle cx="21" cy="21" r="15.9155" fill="none" stroke="var(--violet)" stroke-width="5"
+                      stroke-dasharray="27.64 72.36" stroke-dashoffset="-47.36"></circle>
+              <text x="21" y="20" text-anchor="middle" font-size="5.4" font-weight="800" fill="var(--ink)">94.221 €</text>
+              <text x="21" y="26" text-anchor="middle" font-size="3.4" fill="var(--ink-2)">en 3 bloques</text>
+            </svg>
+            <figcaption>Reparto por bloques</figcaption>
+          </figure>
+        </div>
+
+        <div class="blocks">
+          <article class="block">
+            <p class="tag"><span class="dot dot-liq"></span>Líquido</p>
+            <p class="amount num">27.350,00&nbsp;€</p>
+            <p class="share num">29,0 % del patrimonio</p>
+            <p class="note">Dinero disponible hoy: cuentas corrientes y efectivo remunerado al 2,50&nbsp;%.</p>
+          </article>
+          <article class="block">
+            <p class="tag"><span class="dot dot-inv"></span>Invertido</p>
+            <p class="amount num">40.825,85&nbsp;€</p>
+            <p class="share num">43,3 % del patrimonio</p>
+            <p class="note">Fondos, cartera automatizada, un ETF y tres acciones sueltas. Va <strong class="pos num">+4.925,85&nbsp;€</strong>.</p>
+          </article>
+          <article class="block">
+            <p class="tag"><span class="dot dot-lp"></span>Largo plazo</p>
+            <p class="amount num">26.044,70&nbsp;€</p>
+            <p class="share num">27,6 % del patrimonio</p>
+            <p class="note">Plan de pensiones, seguro de ahorro y el ahorro infantil. Pensado para años, no para meses.</p>
+          </article>
+        </div>
+
+        <div class="card">
+          <h2>Tu mes en claro</h2>
+          <p class="sub">Diciembre, con los movimientos registrados hasta hoy. Cada cifra lleva su porqué, sin jerga.</p>
+          <p style="margin:0">Buen mes: tu patrimonio ha subido <strong class="pos num">+1.120,55&nbsp;€</strong>. En la foto del 30 de noviembre era de <span class="num">93.100,00&nbsp;€</span> y hoy es de <span class="num">94.220,55&nbsp;€</span>. Has ingresado más de lo que has gastado, y eso se nota.</p>
+
+          <div class="month-stats">
+            <div class="kpi">
+              <p class="k">Ingresos del mes</p>
+              <p class="v num pos">+2.450,00&nbsp;€</p>
+              <p class="d">Con los movimientos registrados</p>
+            </div>
+            <div class="kpi">
+              <p class="k">Gastos del mes</p>
+              <p class="v num neg">−637,74&nbsp;€</p>
+              <p class="d">Con los movimientos registrados</p>
+            </div>
+            <div class="kpi">
+              <p class="k">Balance del mes</p>
+              <p class="v num pos">+1.812,26&nbsp;€</p>
+              <p class="d">Ingresos menos gastos registrados</p>
+            </div>
+          </div>
+
+          <p class="apart-note">Aparte, sin contar como gasto: <span class="num">400,00&nbsp;€</span> movidos entre tus propias cuentas y <span class="num">250,00&nbsp;€</span> aportados a tu plan de inversión. Ese dinero sigue siendo tuyo; solo ha cambiado de sitio.</p>
+
+          <div class="safe">
+            <p class="s-k">Puedes gastar con seguridad hasta fin de mes</p>
+            <p class="s-v num">12.038,11&nbsp;€</p>
+            <p class="formula"><span class="num">27.350,00&nbsp;€</span> de líquido − <span class="num">15.000,00&nbsp;€</span> de colchón intocable − <span class="num">311,89&nbsp;€</span> de próximos cargos = <span class="num">12.038,11&nbsp;€</span> seguros</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Recurrentes y próximos cargos</h2>
+          <p class="sub">Tres cargos de ejemplo que se repiten solos. Su suma es la que descuenta el cálculo de arriba.</p>
+          <div class="bill">
+            <span class="b-name">Plan de inversión<small>Fondo Índice Global · día 5 de cada mes</small></span>
+            <span class="b-amt num">250,00&nbsp;€<small>Próximo cargo: 5 ene</small></span>
+          </div>
+          <div class="bill">
+            <span class="b-name">Factura de suministros<small>Electricidad · Luz del Hogar S.A. · día 26 de cada mes, importe de la última factura</small></span>
+            <span class="b-amt num">48,90&nbsp;€<small>Próximo cargo: 26 dic</small></span>
+          </div>
+          <div class="bill">
+            <span class="b-name">Suscripción<small>Música y pódcasts · día 15 de cada mes</small></span>
+            <span class="b-amt num">12,99&nbsp;€<small>Próximo cargo: 15 ene</small></span>
+          </div>
+          <div class="total-line"><span>Total de próximos cargos</span><span class="num">311,89&nbsp;€</span></div>
+        </div>
+
+        <div class="card">
+          <h2>Movimientos de diciembre</h2>
+          <p class="sub">Movimientos de ejemplo, cada uno con su categoría ya puesta. Los marcados como «aparte» no cuentan como gasto del mes.</p>
+
+          <div class="mov">
+            <span class="m-main"><span class="m-name">Nómina mensual<span class="chip">Ingresos</span></span><small>1 dic · Cuenta corriente</small></span>
+            <span class="m-amt num pos">+2.450,00&nbsp;€</span>
+          </div>
+          <div class="mov">
+            <span class="m-main"><span class="m-name">Supermercado La Plaza<span class="chip">Alimentación</span></span><small>2 dic · Cuenta corriente</small></span>
+            <span class="m-amt num">−154,60&nbsp;€</span>
+          </div>
+          <div class="mov">
+            <span class="m-main"><span class="m-name">Fibra y móvil<span class="chip">Vivienda y suministros</span></span><small>2 dic · Cuenta conjunta</small></span>
+            <span class="m-amt num">−39,99&nbsp;€</span>
+          </div>
+          <div class="mov">
+            <span class="m-main"><span class="m-name">Abono transporte<span class="chip">Transporte</span></span><small>3 dic · Cuenta corriente</small></span>
+            <span class="m-amt num">−38,50&nbsp;€</span>
+          </div>
+          <div class="mov is-apart">
+            <span class="m-main"><span class="m-name">Aportación al Fondo Índice Global<span class="chip">Inversión</span></span><small>5 dic · Aparte: no cuenta como gasto</small></span>
+            <span class="m-amt num">−250,00&nbsp;€</span>
+          </div>
+          <div class="mov">
+            <span class="m-main"><span class="m-name">Restaurante La Terraza<span class="chip">Ocio</span></span><small>6 dic · Cuenta corriente</small></span>
+            <span class="m-amt num">−64,30&nbsp;€</span>
+          </div>
+          <div class="mov">
+            <span class="m-main"><span class="m-name">Agua<span class="chip">Vivienda y suministros</span></span><small>9 dic · Cuenta conjunta</small></span>
+            <span class="m-amt num">−22,35&nbsp;€</span>
+          </div>
+          <div class="mov">
+            <span class="m-main"><span class="m-name">Mercado y frescos<span class="chip">Alimentación</span></span><small>9 dic · Cuenta corriente</small></span>
+            <span class="m-amt num">−92,80&nbsp;€</span>
+          </div>
+          <div class="mov is-apart">
+            <span class="m-main"><span class="m-name">Transferencia a la cuenta conjunta<span class="chip">Otros</span></span><small>10 dic · Aparte: dinero entre tus cuentas</small></span>
+            <span class="m-amt num">−400,00&nbsp;€</span>
+          </div>
+          <div class="mov">
+            <span class="m-main"><span class="m-name">Combustible<span class="chip">Transporte</span></span><small>12 dic · Cuenta corriente</small></span>
+            <span class="m-amt num">−59,80&nbsp;€</span>
+          </div>
+          <div class="mov">
+            <span class="m-main"><span class="m-name">Farmacia<span class="chip">Otros</span></span><small>14 dic · Cuenta corriente</small></span>
+            <span class="m-amt num">−26,25&nbsp;€</span>
+          </div>
+          <div class="mov">
+            <span class="m-main"><span class="m-name">Suministro de gas<span class="chip">Vivienda y suministros</span></span><small>15 dic · Cuenta conjunta</small></span>
+            <span class="m-amt num">−48,90&nbsp;€</span>
+          </div>
+          <div class="mov">
+            <span class="m-main"><span class="m-name">Entradas de cine<span class="chip">Ocio</span></span><small>16 dic · Cuenta corriente</small></span>
+            <span class="m-amt num">−55,25&nbsp;€</span>
+          </div>
+          <div class="mov">
+            <span class="m-main"><span class="m-name">Regalo<span class="chip">Otros</span></span><small>18 dic · Cuenta corriente</small></span>
+            <span class="m-amt num">−35,00&nbsp;€</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>En qué se ha ido el dinero</h2>
+          <p class="sub">Gasto de diciembre por categorías, con los movimientos registrados: <span class="num">637,74&nbsp;€</span> en total. Las aportaciones a inversión y los traspasos entre cuentas no cuentan como gasto.</p>
+
+          <div class="sum-row">
+            <div class="sum-head"><span class="name">Alimentación</span><span class="amt num">247,40&nbsp;€ <small>· 38,8&nbsp;%</small></span></div>
+            <div class="track"><div class="fill fill-acc" style="width:100%"></div></div>
+          </div>
+          <div class="sum-row">
+            <div class="sum-head"><span class="name">Ocio</span><span class="amt num">119,55&nbsp;€ <small>· 18,7&nbsp;%</small></span></div>
+            <div class="track"><div class="fill fill-violet" style="width:48.3%"></div></div>
+          </div>
+          <div class="sum-row">
+            <div class="sum-head"><span class="name">Vivienda y suministros</span><span class="amt num">111,24&nbsp;€ <small>· 17,4&nbsp;%</small></span></div>
+            <div class="track"><div class="fill fill-blue" style="width:45%"></div></div>
+          </div>
+          <div class="sum-row">
+            <div class="sum-head"><span class="name">Transporte</span><span class="amt num">98,30&nbsp;€ <small>· 15,4&nbsp;%</small></span></div>
+            <div class="track"><div class="fill fill-warn" style="width:39.7%"></div></div>
+          </div>
+          <div class="sum-row">
+            <div class="sum-head"><span class="name">Otros</span><span class="amt num">61,25&nbsp;€ <small>· 9,6&nbsp;%</small></span></div>
+            <div class="track"><div class="fill fill-grey" style="width:24.8%"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Presupuestos de ejemplo</h2>
+          <p class="sub">Vista de ejemplo en solo lectura: así se verían los límites suaves de diciembre. Avisan antes de que te pases, sin regañar.</p>
+
+          <div class="sum-row">
+            <div class="sum-head"><span class="name">Alimentación</span><span class="amt num">247,40&nbsp;€ <small>de 300,00&nbsp;€ · 82,5&nbsp;%</small></span></div>
+            <div class="track"><div class="fill fill-warn" style="width:82.5%"></div></div>
+            <p class="row-note warn">Has superado el 80&nbsp;% del presupuesto: te quedan 52,60&nbsp;€ para el resto del mes. Aviso suave, sin drama.</p>
+          </div>
+          <div class="sum-row">
+            <div class="sum-head"><span class="name">Ocio</span><span class="amt num">119,55&nbsp;€ <small>de 100,00&nbsp;€</small></span></div>
+            <div class="track"><div class="fill fill-neg" style="width:100%"></div></div>
+            <p class="row-note over">Te has pasado por 19,55&nbsp;€. Nada grave: si el gasto era especial, el mes que viene se compensa solo.</p>
+          </div>
+          <div class="sum-row">
+            <div class="sum-head"><span class="name">Transporte</span><span class="amt num">98,30&nbsp;€ <small>de 150,00&nbsp;€ · 65,5&nbsp;%</small></span></div>
+            <div class="track"><div class="fill fill-acc" style="width:65.5%"></div></div>
+            <p class="row-note">Vas bien: te quedan 51,70&nbsp;€.</p>
+          </div>
+          <div class="sum-row">
+            <div class="sum-head"><span class="name">Vivienda y suministros</span><span class="amt num">111,24&nbsp;€ <small>de 180,00&nbsp;€ · 61,8&nbsp;%</small></span></div>
+            <div class="track"><div class="fill fill-acc" style="width:61.8%"></div></div>
+            <p class="row-note">Vas bien: te quedan 68,76&nbsp;€.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Metas de ejemplo</h2>
+          <p class="sub">Tres metas ficticias para enseñar cómo se verían: una cumplida, una en marcha y una todavía sin cifra.</p>
+
+          <div class="sum-row">
+            <div class="sum-head"><span class="name">Colchón de seguridad <span class="state done">Completada</span></span><span class="amt num">15.000,00&nbsp;€ <small>de 15.000,00&nbsp;€</small></span></div>
+            <div class="track"><div class="fill fill-acc" style="width:100%"></div></div>
+            <p class="row-note">Meta cumplida: está dentro del efectivo remunerado, marcado como intocable. Es el colchón que descuenta el cálculo de gasto seguro.</p>
+          </div>
+          <div class="sum-row">
+            <div class="sum-head"><span class="name">Viaje en familia <span class="state">En curso</span></span><span class="amt num">1.800,00&nbsp;€ <small>de 3.600,00&nbsp;€ · 50&nbsp;%</small></span></div>
+            <div class="track"><div class="fill fill-blue" style="width:50%"></div></div>
+            <p class="row-note">Objetivo: junio de 2027. Te faltan <span class="num">1.800,00&nbsp;€</span>: a <span class="num">300,00&nbsp;€</span> al mes durante los 6 meses que quedan (enero a junio), llegas justo a tiempo.</p>
+          </div>
+          <div class="sum-row">
+            <div class="sum-head"><span class="name">Planes sin fecha <span class="state">Sin objetivo</span></span><span class="amt num">640,00&nbsp;€ <small>guardados</small></span></div>
+            <p class="row-note">Sin objetivo ni fecha fijados: vas sumando cuando sobra algo, sin ritmo marcado. Cuando lo decidas, la app calcularía cuánto poner al mes.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Evolución del patrimonio en 2026</h2>
+          <p class="sub">Valor total a cierre de cada mes, sumando los tres bloques. Sube por las aportaciones mensuales y por lo que rinden las inversiones.</p>
+          <div class="chart-scroll">
+            <svg viewBox="0 0 620 210" width="100%" role="img" aria-label="Gráfico de líneas: el patrimonio crece de 84.200 € en enero a 94.220,55 € en diciembre de 2026">
+              <line x1="20" y1="180" x2="600" y2="180" stroke="var(--line)" stroke-width="1"></line>
+              <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"
+                points="20,154.9 71.8,144.6 123.6,158.3 175.5,132 227.3,117.1 279.1,124 330.9,106.9 382.7,92 434.5,74.9 486.4,81.7 538.2,56.6 590,40.4"></polyline>
+              <circle cx="20" cy="154.9" r="3.2" fill="var(--accent)"></circle>
+              <circle cx="590" cy="40.4" r="3.6" fill="var(--accent)"></circle>
+              <text x="20" y="198" font-size="10" fill="var(--ink-2)">Ene · 84.200 €</text>
+              <text x="330" y="198" font-size="10" fill="var(--ink-2)">Jul · 88.400 €</text>
+              <text x="590" y="198" font-size="10" fill="var(--ink-2)" text-anchor="end">Dic · 94.220,55 €</text>
+              <text x="590" y="28" font-size="11" font-weight="700" fill="var(--ink)" text-anchor="end">+10.020,55 € en el año</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CUENTAS ================= -->
+      <section class="panel" id="panel-cuentas" role="tabpanel" aria-labelledby="tab-cuentas" hidden>
+        <p class="group-title">Líquido · 27.350,00 €</p>
+
+        <details class="account">
+          <summary>
+            <span class="who">Cuenta corriente<small>Banco Nórdico · cuenta del día a día</small></span>
+            <span class="amt num">4.120,35&nbsp;€</span>
+          </summary>
+          <p class="plain-note">Aquí entra la nómina y salen los gastos corrientes. Sin posiciones: es solo saldo.</p>
+        </details>
+
+        <details class="account">
+          <summary>
+            <span class="who">Cuenta conjunta<small>Banco Nórdico · gastos de la casa</small></span>
+            <span class="amt num">2.315,45&nbsp;€</span>
+          </summary>
+          <p class="plain-note">Hipoteca, suministros y compra comparten esta cuenta. Sin posiciones: es solo saldo.</p>
+        </details>
+
+        <details class="account" open>
+          <summary>
+            <span class="who">Efectivo remunerado<small>Bróker Aurora · rinde un 2,50 % TIN</small></span>
+            <span class="amt num">20.914,20&nbsp;€<small class="pos">+187,40&nbsp;€ de intereses acumulados</small></span>
+          </summary>
+          <p class="plain-note">De este saldo, 15.000&nbsp;€ son el colchón de emergencia: no se invierten nunca. El resto espera su turno para entrar en fondos poco a poco.</p>
+        </details>
+
+        <p class="group-title">Invertido · 40.825,85 €</p>
+
+        <details class="account" open>
+          <summary>
+            <span class="who">Fondos y cartera<small>Gestora Horizonte y RoboGestor Nube</small></span>
+            <span class="amt num">34.449,35&nbsp;€<small class="pos">+4.049,35&nbsp;€ (+13,3&nbsp;%)</small></span>
+          </summary>
+          <div class="positions">
+            <table>
+              <thead><tr><th>Posición</th><th class="r">Pusiste</th><th class="r">Hoy vale</th><th class="r">Resultado</th></tr></thead>
+              <tbody>
+                <tr><td>Fondo Índice Global (acumulación)</td><td class="r num">18.400,00&nbsp;€</td><td class="r num">21.036,80&nbsp;€</td><td class="r num pos">+2.636,80&nbsp;€</td></tr>
+                <tr><td>Cartera automatizada Equilibrada</td><td class="r num">12.000,00&nbsp;€</td><td class="r num">13.412,55&nbsp;€</td><td class="r num pos">+1.412,55&nbsp;€</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="account" open>
+          <summary>
+            <span class="who">Bolsa directa<small>Bróker Aurora · ETF y acciones sueltas</small></span>
+            <span class="amt num">6.376,50&nbsp;€<small class="pos">+876,50&nbsp;€ (+15,9&nbsp;%)</small></span>
+          </summary>
+          <div class="positions">
+            <table>
+              <thead><tr><th>Posición</th><th class="r">Pusiste</th><th class="r">Hoy vale</th><th class="r">Resultado</th></tr></thead>
+              <tbody>
+                <tr><td>ETF Tecnología Mundial</td><td class="r num">3.250,00&nbsp;€</td><td class="r num">3.908,40&nbsp;€</td><td class="r num pos">+658,40&nbsp;€</td></tr>
+                <tr><td>Nubelia Cloud (acción)</td><td class="r num">900,00&nbsp;€</td><td class="r num">1.124,60&nbsp;€</td><td class="r num pos">+224,60&nbsp;€</td></tr>
+                <tr><td>Banco Meridiano (acción)</td><td class="r num">600,00&nbsp;€</td><td class="r num">655,30&nbsp;€</td><td class="r num pos">+55,30&nbsp;€</td></tr>
+                <tr><td>Verde Energía (acción)</td><td class="r num">750,00&nbsp;€</td><td class="r num">688,20&nbsp;€</td><td class="r num neg">−61,80&nbsp;€</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <p class="group-title">Largo plazo · 26.044,70 €</p>
+
+        <details class="account" open>
+          <summary>
+            <span class="who">Plan de pensiones 2055<small>Gestora Horizonte · para la jubilación</small></span>
+            <span class="amt num">12.140,60&nbsp;€<small class="pos">+2.640,60&nbsp;€ (+27,8&nbsp;%)</small></span>
+          </summary>
+          <p class="plain-note">Coste acumulado: 9.500,00&nbsp;€. Aportación anual dentro del límite deducible de 1.500&nbsp;€.</p>
+        </details>
+
+        <details class="account">
+          <summary>
+            <span class="who">Seguro de ahorro<small>Aseguradora Prisma · vencimiento 2034</small></span>
+            <span class="amt num">8.504,10&nbsp;€</span>
+          </summary>
+          <p class="plain-note">Producto de muy largo plazo. Su coste histórico no está registrado en esta demo, así que no aparece en la vista de ganancias.</p>
+        </details>
+
+        <details class="account">
+          <summary>
+            <span class="who">Ahorro infantil<small>Banco Nórdico · dos cuentas para estudios</small></span>
+            <span class="amt num">5.400,00&nbsp;€</span>
+          </summary>
+          <div class="positions">
+            <table>
+              <thead><tr><th>Cuenta</th><th class="r">Saldo</th></tr></thead>
+              <tbody>
+                <tr><td>Cuenta Ahorro Joven A</td><td class="r num">3.250,00&nbsp;€</td></tr>
+                <tr><td>Cuenta Ahorro Joven B</td><td class="r num">2.150,00&nbsp;€</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <!-- ================= GANANCIAS ================= -->
+      <section class="panel" id="panel-ganancias" role="tabpanel" aria-labelledby="tab-ganancias" hidden>
+        <div class="kpis">
+          <div class="kpi">
+            <p class="k">Has ganado</p>
+            <p class="v num pos">+7.566,45&nbsp;€</p>
+            <p class="d num">+16,7 % sobre lo aportado</p>
+          </div>
+          <div class="kpi">
+            <p class="k">Total aportado</p>
+            <p class="v num">45.400,00&nbsp;€</p>
+            <p class="d">En las 7 posiciones con coste registrado</p>
+          </div>
+          <div class="kpi">
+            <p class="k">Intereses del efectivo</p>
+            <p class="v num pos">+187,40&nbsp;€</p>
+            <p class="d">Pagados por el saldo remunerado al 2,50&nbsp;%</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Qué te da dinero y qué te lo quita</h2>
+          <p class="sub">Por cada posición: la barra gris es lo que pusiste y la de color, lo que vale hoy. Verde si gana, rojo si pierde.</p>
+
+          <div class="gain-row">
+            <div class="gain-head"><span class="name">Plan de pensiones 2055</span><span class="res num pos">+2.640,60&nbsp;€ · +27,8&nbsp;%</span></div>
+            <div class="bar-line"><span>Pusiste</span><div class="bar-track"><div class="bar-fill bar-cost" style="width:45.2%"></div></div><span class="val num">9.500,00&nbsp;€</span></div>
+            <div class="bar-line"><span>Hoy vale</span><div class="bar-track"><div class="bar-fill bar-val-pos" style="width:57.7%"></div></div><span class="val num">12.140,60&nbsp;€</span></div>
+          </div>
+
+          <div class="gain-row">
+            <div class="gain-head"><span class="name">Fondo Índice Global</span><span class="res num pos">+2.636,80&nbsp;€ · +14,3&nbsp;%</span></div>
+            <div class="bar-line"><span>Pusiste</span><div class="bar-track"><div class="bar-fill bar-cost" style="width:87.5%"></div></div><span class="val num">18.400,00&nbsp;€</span></div>
+            <div class="bar-line"><span>Hoy vale</span><div class="bar-track"><div class="bar-fill bar-val-pos" style="width:100%"></div></div><span class="val num">21.036,80&nbsp;€</span></div>
+          </div>
+
+          <div class="gain-row">
+            <div class="gain-head"><span class="name">Cartera automatizada Equilibrada</span><span class="res num pos">+1.412,55&nbsp;€ · +11,8&nbsp;%</span></div>
+            <div class="bar-line"><span>Pusiste</span><div class="bar-track"><div class="bar-fill bar-cost" style="width:57%"></div></div><span class="val num">12.000,00&nbsp;€</span></div>
+            <div class="bar-line"><span>Hoy vale</span><div class="bar-track"><div class="bar-fill bar-val-pos" style="width:63.8%"></div></div><span class="val num">13.412,55&nbsp;€</span></div>
+          </div>
+
+          <div class="gain-row">
+            <div class="gain-head"><span class="name">ETF Tecnología Mundial</span><span class="res num pos">+658,40&nbsp;€ · +20,3&nbsp;%</span></div>
+            <div class="bar-line"><span>Pusiste</span><div class="bar-track"><div class="bar-fill bar-cost" style="width:15.5%"></div></div><span class="val num">3.250,00&nbsp;€</span></div>
+            <div class="bar-line"><span>Hoy vale</span><div class="bar-track"><div class="bar-fill bar-val-pos" style="width:18.6%"></div></div><span class="val num">3.908,40&nbsp;€</span></div>
+          </div>
+
+          <div class="gain-row">
+            <div class="gain-head"><span class="name">Nubelia Cloud (acción)</span><span class="res num pos">+224,60&nbsp;€ · +25,0&nbsp;%</span></div>
+            <div class="bar-line"><span>Pusiste</span><div class="bar-track"><div class="bar-fill bar-cost" style="width:4.3%"></div></div><span class="val num">900,00&nbsp;€</span></div>
+            <div class="bar-line"><span>Hoy vale</span><div class="bar-track"><div class="bar-fill bar-val-pos" style="width:5.3%"></div></div><span class="val num">1.124,60&nbsp;€</span></div>
+          </div>
+
+          <div class="gain-row">
+            <div class="gain-head"><span class="name">Banco Meridiano (acción)</span><span class="res num pos">+55,30&nbsp;€ · +9,2&nbsp;%</span></div>
+            <div class="bar-line"><span>Pusiste</span><div class="bar-track"><div class="bar-fill bar-cost" style="width:2.9%"></div></div><span class="val num">600,00&nbsp;€</span></div>
+            <div class="bar-line"><span>Hoy vale</span><div class="bar-track"><div class="bar-fill bar-val-pos" style="width:3.1%"></div></div><span class="val num">655,30&nbsp;€</span></div>
+          </div>
+
+          <div class="gain-row">
+            <div class="gain-head"><span class="name">Verde Energía (acción)</span><span class="res num neg">−61,80&nbsp;€ · −8,2&nbsp;%</span></div>
+            <div class="bar-line"><span>Pusiste</span><div class="bar-track"><div class="bar-fill bar-cost" style="width:3.6%"></div></div><span class="val num">750,00&nbsp;€</span></div>
+            <div class="bar-line"><span>Hoy vale</span><div class="bar-track"><div class="bar-fill bar-val-neg" style="width:3.3%"></div></div><span class="val num">688,20&nbsp;€</span></div>
+          </div>
+        </div>
+
+        <div class="explain">
+          <div class="card">
+            <h3>Ganancia «en papel» y ganancia cobrada</h3>
+            <p>Casi todo lo de arriba es ganancia en papel: vale eso hoy, pero no es dinero en tu cuenta hasta que vendas. Los intereses del efectivo (187,40&nbsp;€) sí están ya cobrados y sumados al saldo.</p>
+          </div>
+          <div class="card">
+            <h3>La inflación también juega</h3>
+            <p>Con una inflación de ejemplo del 3,1&nbsp;%, el efectivo al 2,50&nbsp;% pierde un 0,6&nbsp;% real al año: el número sube, pero compra un poco menos. Por eso el dinero de largo plazo va invertido y el colchón se queda líquido aunque rinda menos.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FACTURAS Y ALERTAS ================= -->
+      <section class="panel" id="panel-facturas" role="tabpanel" aria-labelledby="tab-facturas" hidden>
+        <div class="cols">
+          <div class="card">
+            <h2>Últimas facturas</h2>
+            <p class="sub">Recibos detectados en las cuentas, con su cargo previsto.</p>
+            <div class="bill">
+              <span class="b-name">Electricidad<small>Luz del Hogar S.A. · periodo 10 nov – 8 dic</small></span>
+              <span class="b-amt num">48,90&nbsp;€<small>Cargo el 26 dic</small></span>
+            </div>
+            <div class="bill">
+              <span class="b-name">Fibra y móvil<small>FibraSur Telecom · cuota mensual</small></span>
+              <span class="b-amt num">39,99&nbsp;€<small>Cargo el 2 ene</small></span>
+            </div>
+            <div class="bill">
+              <span class="b-name">Agua<small>Aguas Municipales · bimestre</small></span>
+              <span class="b-amt num">22,35&nbsp;€<small>Cargo el 9 ene</small></span>
+            </div>
+            <div class="bill">
+              <span class="b-name">Seguro de hogar<small>Aseguradora Prisma · cuota anual</small></span>
+              <span class="b-amt num">212,40&nbsp;€<small>Renueva el 15 feb</small></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Alertas</h2>
+            <p class="sub">Cosas que merecen un vistazo, sin urgencia inventada.</p>
+            <div class="alert warn">
+              <span class="ic">!</span>
+              <p>La factura de la luz sube un 8 % frente al mes anterior.<small>48,90&nbsp;€ frente a 45,28&nbsp;€. Puede ser consumo de invierno o un cambio de tarifa: toca mirar el detalle.</small></p>
+            </div>
+            <div class="alert">
+              <span class="ic">✓</span>
+              <p>Colchón de emergencia completo: 15.000&nbsp;€.<small>Está dentro del efectivo remunerado y marcado como intocable.</small></p>
+            </div>
+            <div class="alert">
+              <span class="ic">✓</span>
+              <p>Aportación automática activa: 250&nbsp;€/mes.<small>Al Fondo Índice Global, el día 5 de cada mes.</small></p>
+            </div>
+            <div class="alert warn">
+              <span class="ic">!</span>
+              <p>El seguro de hogar renueva el 15 de febrero.<small>212,40&nbsp;€. Si quieres comparar precios, hay margen hasta finales de enero.</small></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <strong>DEMO · Datos ficticios de ejemplo.</strong> Página de solo lectura creada para enseñar el diseño de la app: no recoge, guarda ni envía ningún dato.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs [role="tab"]'));
+        function activate(tab) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            document.getElementById('panel-' + t.getAttribute('data-tab')).hidden = !on;
+          });
+        }
+        tabs.forEach(function (t) {
+          t.addEventListener('click', function () { activate(t); });
+        });
+      })();
+    </script>
+  </body>
+</html>

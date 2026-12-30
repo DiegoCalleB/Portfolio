@@ -84,6 +84,11 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); 
 
 /* Entrada de la portada y aparición por scroll */
 .entra { animation: entra .7s cubic-bezier(.2, .8, .2, 1) both; }
+/* Galería de fotos ampliadas: cada foto entra desde el lado hacia el que se avanza. */
+.galeria-der { animation: galeria-der .32s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes galeria-der { from { opacity: 0; transform: translateX(30px); } }
+.galeria-izq { animation: galeria-izq .32s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes galeria-izq { from { opacity: 0; transform: translateX(-30px); } }
 @keyframes entra { from { opacity: 0; transform: translateY(14px); } }
 .rev { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1); }
 .rev-in { opacity: 1; transform: none; }

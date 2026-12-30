@@ -175,10 +175,12 @@ export default function App() {
   const [filtro, setFiltro] = useState<'todo' | 'app' | 'juego'>('todo');
   const [demoAbierta, setDemoAbierta] = useState<string | null>(null);
   type FotoGaleria = { src: string; titulo: string; detalle: string };
-  const [galeria, setGaleria] = useState<{ fotos: FotoGaleria[]; indice: number } | null>(null);
+  const [galeria, setGaleria] = useState<{ fotos: FotoGaleria[]; indice: number; dir: number } | null>(null);
   const toqueX = useRef<number | null>(null);
   const deslizo = useRef(false);
-  const irA = (delta: number) => setGaleria((g) => (g ? { ...g, indice: (g.indice + delta + g.fotos.length) % g.fotos.length } : g));
+  const arrastre = useRef<HTMLDivElement>(null);
+  const irA = (delta: number) => setGaleria((g) => (g ? { ...g, indice: (g.indice + delta + g.fotos.length) % g.fotos.length, dir: delta } : g));
+  const irDirecto = (i: number) => setGaleria((g) => (g ? { ...g, indice: i, dir: i > g.indice ? 1 : -1 } : g));
   useEffect(() => {
     if (!galeria) return;
     const alTeclear = (e: KeyboardEvent) => {
@@ -444,7 +446,7 @@ export default function App() {
                       {f.youtube && f.poster ? (
                         <ClipYoutube id={f.youtube} poster={f.poster} titulo={f.titulo[lang]} />
                       ) : (
-                        <button type="button" onClick={() => setGaleria({ fotos: fotosBloque, indice: fotosBloque.findIndex((x) => x.src === f.img) })} className="block w-full cursor-zoom-in" aria-label={`${t.sobremi.ampliar}: ${f.titulo[lang]}`}>
+                        <button type="button" onClick={() => setGaleria({ fotos: fotosBloque, indice: fotosBloque.findIndex((x) => x.src === f.img), dir: 0 })} className="block w-full cursor-zoom-in" aria-label={`${t.sobremi.ampliar}: ${f.titulo[lang]}`}>
                           <img src={f.img} alt={f.titulo[lang]} loading="lazy" className="aspect-[4/3] w-full object-cover" />
                         </button>
                       )}
@@ -464,7 +466,7 @@ export default function App() {
                         </p>
                         <p className="mt-1 text-[15px] leading-relaxed text-ink-2">{p.detalle[lang]}</p>
                       </div>
-                      <button type="button" onClick={() => setGaleria({ fotos: fotosTrayectoria, indice: i })} className="shrink-0 cursor-zoom-in" aria-label={`${t.sobremi.ampliar}: ${p.banda}`}>
+                      <button type="button" onClick={() => setGaleria({ fotos: fotosTrayectoria, indice: i, dir: 0 })} className="shrink-0 cursor-zoom-in" aria-label={`${t.sobremi.ampliar}: ${p.banda}`}>
                         <img src={p.img} alt={p.banda} loading="lazy" className="size-20 rounded-m object-cover sm:size-24" />
                       </button>
                     </li>
@@ -543,26 +545,42 @@ export default function App() {
       </main>
       <Publico />
       {galeria && (
-        <div className="fixed inset-0 z-[80] flex flex-col items-center justify-center gap-4 bg-black/90 p-4" role="dialog" aria-modal="true" aria-label={galeria.fotos[galeria.indice].titulo}
+        <div className="fixed inset-0 z-[80] flex touch-none flex-col items-center justify-center gap-4 bg-black/90 p-4 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-label={galeria.fotos[galeria.indice].titulo}
           onClick={() => { if (!deslizo.current) setGaleria(null); }}
-          onTouchStart={(e) => { toqueX.current = e.touches[0].clientX; }}
+          onTouchStart={(e) => { toqueX.current = e.touches[0].clientX; if (arrastre.current) arrastre.current.style.transition = 'none'; }}
+          onTouchMove={(e) => {
+            if (toqueX.current === null || !arrastre.current) return;
+            arrastre.current.style.transform = `translateX(${Math.round((e.touches[0].clientX - toqueX.current) * 0.55)}px)`;
+          }}
           onTouchEnd={(e) => {
             if (toqueX.current === null) return;
             const dx = e.changedTouches[0].clientX - toqueX.current;
             toqueX.current = null;
+            if (arrastre.current) { arrastre.current.style.transition = 'transform .25s ease'; arrastre.current.style.transform = ''; }
             if (Math.abs(dx) > 40) { deslizo.current = true; irA(dx < 0 ? 1 : -1); setTimeout(() => { deslizo.current = false; }, 60); }
           }}>
           <button type="button" onClick={(e) => { e.stopPropagation(); setGaleria(null); }} aria-label={t.sobremi.cerrar} className="absolute right-4 top-4 z-10 flex size-11 items-center justify-center rounded-full bg-white/10 text-2xl leading-none text-white hover:bg-white/20">×</button>
           {galeria.fotos.length > 1 && (
             <>
-              <button type="button" onClick={(e) => { e.stopPropagation(); irA(-1); }} aria-label={t.sobremi.anterior} className="absolute left-3 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 pb-1 text-3xl leading-none text-white hover:bg-white/20">‹</button>
-              <button type="button" onClick={(e) => { e.stopPropagation(); irA(1); }} aria-label={t.sobremi.siguiente} className="absolute right-3 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 pb-1 text-3xl leading-none text-white hover:bg-white/20">›</button>
+              <button type="button" onClick={(e) => { e.stopPropagation(); irA(-1); }} aria-label={t.sobremi.anterior} className="absolute left-3 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 pb-1 text-3xl leading-none text-white transition hover:bg-white/20 active:scale-90">‹</button>
+              <button type="button" onClick={(e) => { e.stopPropagation(); irA(1); }} aria-label={t.sobremi.siguiente} className="absolute right-3 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 pb-1 text-3xl leading-none text-white transition hover:bg-white/20 active:scale-90">›</button>
             </>
           )}
-          <img key={galeria.indice} src={galeria.fotos[galeria.indice].src} alt={galeria.fotos[galeria.indice].titulo} style={{ animationDuration: '.35s' }} onClick={(e) => e.stopPropagation()} className="entra max-h-[78vh] w-auto max-w-full rounded-m object-contain" />
+          <div ref={arrastre} className="flex w-full items-center justify-center will-change-transform">
+            <img key={galeria.indice} src={galeria.fotos[galeria.indice].src} alt={galeria.fotos[galeria.indice].titulo} style={galeria.dir === 0 ? { animationDuration: '.35s' } : undefined} onClick={(e) => e.stopPropagation()} className={`${galeria.dir === 0 ? 'entra' : galeria.dir > 0 ? 'galeria-der' : 'galeria-izq'} max-h-[78vh] w-auto max-w-full rounded-m object-contain`} />
+          </div>
           <div className="max-w-xl text-center" onClick={(e) => e.stopPropagation()}>
             <p className="text-[15px] text-white/85"><span className="font-semibold text-white">{galeria.fotos[galeria.indice].titulo}.</span> {galeria.fotos[galeria.indice].detalle}</p>
-            {galeria.fotos.length > 1 && <p className="mt-1 text-xs font-medium tracking-wide text-white/50">{galeria.indice + 1} / {galeria.fotos.length}</p>}
+            {galeria.fotos.length > 1 && (
+              <div className="mt-2.5 flex items-center justify-center gap-3">
+                <div className="flex gap-1.5">
+                  {galeria.fotos.map((f, i) => (
+                    <button key={i} type="button" onClick={() => irDirecto(i)} aria-label={`${i + 1} / ${galeria.fotos.length}: ${f.titulo}`} className={`h-1.5 rounded-full transition-all duration-300 ${i === galeria.indice ? 'w-5 bg-white' : 'w-1.5 bg-white/35 hover:bg-white/60'}`} />
+                  ))}
+                </div>
+                <p className="text-xs font-medium tracking-wide text-white/50">{galeria.indice + 1} / {galeria.fotos.length}</p>
+              </div>
+            )}
           </div>
         </div>
       )}

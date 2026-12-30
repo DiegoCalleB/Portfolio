@@ -426,6 +426,22 @@ export default function App() {
                     </li>
                   ))}
                 </ul>
+                <h4 className="mt-10 text-base font-semibold tracking-tight">{sobreMi.trayectoriaTitulo[lang]}</h4>
+                <ol className="mt-5 space-y-6 border-l border-line pl-6">
+                  {sobreMi.trayectoriaMusical.map((p) => (
+                    <li key={`${p.banda}-${p.edad.es}`} className="relative flex items-start gap-4">
+                      <span aria-hidden className="absolute -left-[31px] top-1.5 h-2.5 w-2.5 rounded-full bg-acc" />
+                      <div className="min-w-0 flex-1">
+                        <p className="flex flex-wrap items-baseline gap-x-2.5">
+                          <span className="rounded-pill bg-sunken px-2.5 py-0.5 text-xs font-semibold text-acc-ink">{p.edad[lang]}</span>
+                          <span className="font-semibold tracking-tight">{p.banda}</span>
+                        </p>
+                        <p className="mt-1 text-[15px] leading-relaxed text-ink-2">{p.detalle[lang]}</p>
+                      </div>
+                      <img src={p.img} alt={p.banda} loading="lazy" className="size-20 shrink-0 rounded-m object-cover sm:size-24" />
+                    </li>
+                  ))}
+                </ol>
               </>
             )}
           </Revelar>

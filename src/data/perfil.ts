@@ -6,7 +6,8 @@ import { IMG_CUEVA, IMG_DRAWRACE, IMG_HECHO, IMG_PERO, IMG_REST } from './imagen
 import { IMG_LINEA } from './imagenLinea';
 import { LOGO_ARMARIO, LOGO_BANDMANAGER, LOGO_COACH, LOGO_LINEA, LOGO_MUEBLES, LOGO_MYMONEY, LOGO_SCROLL, ICONO_SIXSEVEN } from './logos';
 import { IMG_BARBERIA } from './imagenBarberia';
-import { FOTO_ESTUDIO, FOTO_PIANO, FOTO_CASUAL, FOTO_SILUETA, FOTO_PLAZA, FOTO_MAZAS } from './fotosFuera';
+import { FOTO_ESTUDIO, FOTO_PIANO, FOTO_CASUAL, FOTO_SILUETA, FOTO_BERNABEU, FOTO_MAZAS } from './fotosFuera';
+import { TRAY_THC, TRAY_ARRITMIA, TRAY_LIMANDO, TRAY_VALLEKAS, TRAY_CIERRE } from './trayectoria';
 import { POSTER_BAJO } from './videoPosters';
 
 export type Lang = 'es' | 'en';
@@ -248,17 +249,31 @@ export const sobreMi = {
   // La foto de la sección es la que Diego mandó el 30 dic: él en primer plano en su rincón
   // de trabajo, sonriendo, con las coronas de las niñas detrás. La formal, en el héroe.
   foto: FOTO_CASUAL,
-  // «Más allá del código»: dos fotos y el vídeo de la big band en Platea, que Diego pidió
-  // recuperar el 30 dic («el video de platea iría de lujo»). La foto del fuego salió ese
-  // mismo día porque no le gustaba; los malabares siguen en el texto, sin foto.
+  // «Más allá del código»: fotos y el vídeo de la big band en Platea. En la del estudio
+  // (Arritmia) Diego iba a los teclados, no al bajo: lo corrigió él el 30 dic. La del
+  // Bernabéu es la versión limpia de su presentación del TFM; la de la plaza salió
+  // el 30 dic por orden suya.
   piezas: [
-    { titulo: { es: 'El bajo', en: 'The bass' } as T, detalle: { es: 'En el estudio con la banda: de ahí sale BandManager.', en: 'In the studio with the band: that is where BandManager comes from.' } as T, img: FOTO_ESTUDIO },
+    { titulo: { es: 'Arritmia', en: 'Arritmia' } as T, detalle: { es: 'Yo iba a los teclados, grabando nuestra primera maqueta.', en: 'I was on keyboards, recording our first demo.' } as T, img: FOTO_ESTUDIO },
     { titulo: { es: 'La big band', en: 'The big band' } as T, detalle: { es: 'La Walter Sax en directo, en Platea Madrid.', en: 'The Walter Sax live, at Platea Madrid.' } as T, youtube: '5vgPn5KvN2E', poster: POSTER_BAJO },
-    { titulo: { es: 'La plaza', en: 'The square' } as T, detalle: { es: 'Selfie desde el escenario, con la plaza llena.', en: 'A selfie from the stage, with the square packed.' } as T, img: FOTO_PLAZA },
+    { titulo: { es: 'El Bernabéu', en: 'The Bernabéu' } as T, detalle: { es: 'Con el contrabajo, con la Walter Sax Big Band.', en: 'With the upright bass, with the Walter Sax Big Band.' } as T, img: FOTO_BERNABEU },
     { titulo: { es: 'En escena', en: 'On stage' } as T, detalle: { es: 'El bajo en silueta, en directo.', en: 'The bass in silhouette, live.' } as T, img: FOTO_SILUETA },
     { titulo: { es: 'Malabares', en: 'Juggling' } as T, detalle: { es: 'Tres mazas en el aire, en el patio del cole.', en: 'Three clubs in the air, in the school playground.' } as T, img: FOTO_MAZAS },
     { titulo: { es: 'El piano', en: 'The piano' } as T, detalle: { es: 'Si hay un piano libre, me siento a tocarlo.', en: 'If there is a free piano, I sit down and play.' } as T, img: FOTO_PIANO },
   ] as { titulo: T; detalle: T; img?: string; youtube?: string; poster?: string }[],
+  // Su trayectoria musical, tal como la cuenta en su presentación del TFM: por edades.
+  // La foto de Repercusión de la presentación (la estrella roja) no se usa: es la imagen
+  // que Diego no quiere en su escaparate; la parada se ilustra con la de Vallekas.
+  trayectoriaTitulo: { es: 'Mi trayectoria musical', en: 'My musical journey' } as T,
+  trayectoriaMusical: [
+    { edad: { es: '15 años', en: 'Age 15' } as T, banda: 'THC', detalle: { es: 'Sala Laboratorio, Madrid (Tribunal), con mi hermano Fer detrás.', en: 'Sala Laboratorio, Madrid (Tribunal), with my brother Fer behind me.' } as T, img: TRAY_THC },
+    { edad: { es: '17 años', en: 'Age 17' } as T, banda: 'Arritmia', detalle: { es: 'Grabando nuestra primera maqueta. Yo iba a los teclados.', en: 'Recording our first demo. I was on keyboards.' } as T, img: TRAY_ARRITMIA },
+    { edad: { es: '20 años', en: 'Age 20' } as T, banda: 'Limando', detalle: { es: 'Pradoluengo (Burgos).', en: 'Pradoluengo (Burgos).' } as T, img: TRAY_LIMANDO },
+    { edad: { es: '25 años', en: 'Age 25' } as T, banda: 'Walter Sax Big Band', detalle: { es: 'Estadio Santiago Bernabéu, con el contrabajo.', en: 'Santiago Bernabéu Stadium, on the upright bass.' } as T, img: FOTO_BERNABEU },
+    { edad: { es: '25 años', en: 'Age 25' } as T, banda: 'Walter Sax Big Band', detalle: { es: 'A contraluz.', en: 'Backlit.' } as T, img: FOTO_SILUETA },
+    { edad: { es: '30–33 años', en: 'Ages 30–33' } as T, banda: 'Repercusión', detalle: { es: 'Compartiendo cartel con Siniestro Total y tocando ante miles de personas en la Batalla Naval de Vallekas.', en: 'Sharing a bill with Siniestro Total and playing to thousands at the Batalla Naval in Vallekas.' } as T, img: TRAY_VALLEKAS },
+    { edad: { es: 'Hoy', en: 'Today' } as T, banda: 'Y siempre, la música', detalle: { es: 'Sigo tocando: el bajo, el piano y lo que se ponga por delante.', en: 'Still playing: the bass, the piano and whatever comes my way.' } as T, img: TRAY_CIERRE },
+  ] as { edad: T; banda: string; detalle: T; img: string }[],
 };
 
 /** Ficha que recibe Eco. Se genera de los mismos datos que pinta la web. */

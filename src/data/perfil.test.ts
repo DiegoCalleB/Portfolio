@@ -195,6 +195,8 @@ describe('la sección «Sobre mí»', () => {
     expect(sobreMi.trayectoriaMusical.map((p) => p.edad.es)).toEqual(['15 años', '17 años', '20 años', '25 años', '25 años', '30–33 años', 'Hoy']);
     for (const p of sobreMi.trayectoriaMusical) {
       expect(p.img.startsWith('data:image/webp;base64,')).toBe(true);
+      // Cada parada lleva su versión grande: las fotos se pueden ampliar (pedido de Diego, 30 dic).
+      expect(p.grande.startsWith('data:image/webp;base64,')).toBe(true);
       expect(p.detalle.en.length).toBeGreaterThan(0);
     }
   });

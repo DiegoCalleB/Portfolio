@@ -7,7 +7,7 @@ import { IMG_LINEA } from './imagenLinea';
 import { LOGO_ARMARIO, LOGO_BANDMANAGER, LOGO_COACH, LOGO_LINEA, LOGO_MUEBLES, LOGO_MYMONEY, LOGO_SCROLL, ICONO_SIXSEVEN } from './logos';
 import { IMG_BARBERIA } from './imagenBarberia';
 import { FOTO_ESTUDIO, FOTO_PIANO, FOTO_CASUAL, FOTO_SILUETA, FOTO_BERNABEU, FOTO_MAZAS } from './fotosFuera';
-import { TRAY_THC, TRAY_ARRITMIA, TRAY_LIMANDO, TRAY_VALLEKAS, TRAY_CIERRE } from './trayectoria';
+import { TRAY_THC, TRAY_ARRITMIA, TRAY_LIMANDO, TRAY_VALLEKAS, TRAY_CIERRE, TRAY_THC_G, TRAY_ARRITMIA_G, TRAY_LIMANDO_G, TRAY_VALLEKAS_G, TRAY_CIERRE_G } from './trayectoria';
 import { POSTER_BAJO } from './videoPosters';
 
 export type Lang = 'es' | 'en';
@@ -266,14 +266,14 @@ export const sobreMi = {
   // que Diego no quiere en su escaparate; la parada se ilustra con la de Vallekas.
   trayectoriaTitulo: { es: 'Mi trayectoria musical', en: 'My musical journey' } as T,
   trayectoriaMusical: [
-    { edad: { es: '15 años', en: 'Age 15' } as T, banda: 'THC', detalle: { es: 'Sala Laboratorio, Madrid (Tribunal), con mi hermano Fer detrás.', en: 'Sala Laboratorio, Madrid (Tribunal), with my brother Fer behind me.' } as T, img: TRAY_THC },
-    { edad: { es: '17 años', en: 'Age 17' } as T, banda: 'Arritmia', detalle: { es: 'Grabando nuestra primera maqueta. Yo iba a los teclados.', en: 'Recording our first demo. I was on keyboards.' } as T, img: TRAY_ARRITMIA },
-    { edad: { es: '20 años', en: 'Age 20' } as T, banda: 'Limando', detalle: { es: 'Pradoluengo (Burgos).', en: 'Pradoluengo (Burgos).' } as T, img: TRAY_LIMANDO },
-    { edad: { es: '25 años', en: 'Age 25' } as T, banda: 'Walter Sax Big Band', detalle: { es: 'Estadio Santiago Bernabéu, con el contrabajo.', en: 'Santiago Bernabéu Stadium, on the upright bass.' } as T, img: FOTO_BERNABEU },
-    { edad: { es: '25 años', en: 'Age 25' } as T, banda: 'Walter Sax Big Band', detalle: { es: 'A contraluz.', en: 'Backlit.' } as T, img: FOTO_SILUETA },
-    { edad: { es: '30–33 años', en: 'Ages 30–33' } as T, banda: 'Repercusión', detalle: { es: 'Compartiendo cartel con Siniestro Total y tocando ante miles de personas en la Batalla Naval de Vallekas.', en: 'Sharing a bill with Siniestro Total and playing to thousands at the Batalla Naval in Vallekas.' } as T, img: TRAY_VALLEKAS },
-    { edad: { es: 'Hoy', en: 'Today' } as T, banda: 'Y siempre, la música', detalle: { es: 'Sigo tocando: el bajo, el piano y lo que se ponga por delante.', en: 'Still playing: the bass, the piano and whatever comes my way.' } as T, img: TRAY_CIERRE },
-  ] as { edad: T; banda: string; detalle: T; img: string }[],
+    { edad: { es: '15 años', en: 'Age 15' } as T, banda: 'THC', detalle: { es: 'Sala Laboratorio, Madrid (Tribunal), con mi hermano Fer detrás.', en: 'Sala Laboratorio, Madrid (Tribunal), with my brother Fer behind me.' } as T, img: TRAY_THC, grande: TRAY_THC_G },
+    { edad: { es: '17 años', en: 'Age 17' } as T, banda: 'Arritmia', detalle: { es: 'Grabando nuestra primera maqueta. Yo iba a los teclados.', en: 'Recording our first demo. I was on keyboards.' } as T, img: TRAY_ARRITMIA, grande: TRAY_ARRITMIA_G },
+    { edad: { es: '20 años', en: 'Age 20' } as T, banda: 'Limando', detalle: { es: 'Pradoluengo (Burgos).', en: 'Pradoluengo (Burgos).' } as T, img: TRAY_LIMANDO, grande: TRAY_LIMANDO_G },
+    { edad: { es: '25 años', en: 'Age 25' } as T, banda: 'Walter Sax Big Band', detalle: { es: 'Estadio Santiago Bernabéu, con el contrabajo.', en: 'Santiago Bernabéu Stadium, on the upright bass.' } as T, img: FOTO_BERNABEU, grande: FOTO_BERNABEU },
+    { edad: { es: '25 años', en: 'Age 25' } as T, banda: 'Walter Sax Big Band', detalle: { es: 'A contraluz.', en: 'Backlit.' } as T, img: FOTO_SILUETA, grande: FOTO_SILUETA },
+    { edad: { es: '30–33 años', en: 'Ages 30–33' } as T, banda: 'Repercusión', detalle: { es: 'Compartiendo cartel con Siniestro Total y tocando ante miles de personas en la Batalla Naval de Vallekas.', en: 'Sharing a bill with Siniestro Total and playing to thousands at the Batalla Naval in Vallekas.' } as T, img: TRAY_VALLEKAS, grande: TRAY_VALLEKAS_G },
+    { edad: { es: 'Hoy', en: 'Today' } as T, banda: 'Y siempre, la música', detalle: { es: 'Sigo tocando: el bajo, el piano y lo que se ponga por delante.', en: 'Still playing: the bass, the piano and whatever comes my way.' } as T, img: TRAY_CIERRE, grande: TRAY_CIERRE_G },
+  ] as { edad: T; banda: string; detalle: T; img: string; grande: string }[],
 };
 
 /** Ficha que recibe Eco. Se genera de los mismos datos que pinta la web. */

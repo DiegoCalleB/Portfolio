@@ -174,6 +174,14 @@ export default function App() {
   const [chat, setChat] = useState(false);
   const [filtro, setFiltro] = useState<'todo' | 'app' | 'juego'>('todo');
   const [demoAbierta, setDemoAbierta] = useState<string | null>(null);
+  const [fotoGrande, setFotoGrande] = useState<{ src: string; titulo: string; detalle: string } | null>(null);
+  useEffect(() => {
+    if (!fotoGrande) return;
+    const cerrar = (e: KeyboardEvent) => { if (e.key === 'Escape') setFotoGrande(null); };
+    window.addEventListener('keydown', cerrar);
+    document.body.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', cerrar); document.body.style.overflow = ''; };
+  }, [fotoGrande]);
   const [stats, setStats] = useState<StatsMagica | null>(null);
   useEffect(() => { let vivo = true; obtenerStatsMagica().then((s) => { if (vivo) setStats(s); }); return () => { vivo = false; }; }, []);
   const irAProyectos = (f: 'todo' | 'app' | 'juego') => { setFiltro(f); document.getElementById('proyectos')?.scrollIntoView({ behavior: 'smooth' }); };
@@ -414,13 +422,16 @@ export default function App() {
             {sobreMi.piezas.length > 0 && (
               <>
                 <h3 className="mt-10 text-lg font-semibold tracking-tight">{t.sobremi.fuera}</h3>
+                <p className="mt-1 text-sm text-ink-3">{t.sobremi.ampliar}</p>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {sobreMi.piezas.map((f) => (
                     <li key={f.titulo.es} className="overflow-hidden rounded-m bg-surface">
                       {f.youtube && f.poster ? (
                         <ClipYoutube id={f.youtube} poster={f.poster} titulo={f.titulo[lang]} />
                       ) : (
-                        <img src={f.img} alt={f.titulo[lang]} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                        <button type="button" onClick={() => setFotoGrande({ src: f.img ?? '', titulo: f.titulo[lang], detalle: f.detalle[lang] })} className="block w-full cursor-zoom-in" aria-label={`${t.sobremi.ampliar}: ${f.titulo[lang]}`}>
+                          <img src={f.img} alt={f.titulo[lang]} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                        </button>
                       )}
                       <p className="px-4 py-3 text-sm text-ink-2"><span className="font-semibold text-ink">{f.titulo[lang]}.</span> {f.detalle[lang]}</p>
                     </li>
@@ -438,7 +449,9 @@ export default function App() {
                         </p>
                         <p className="mt-1 text-[15px] leading-relaxed text-ink-2">{p.detalle[lang]}</p>
                       </div>
-                      <img src={p.img} alt={p.banda} loading="lazy" className="size-20 shrink-0 rounded-m object-cover sm:size-24" />
+                      <button type="button" onClick={() => setFotoGrande({ src: p.grande, titulo: p.banda, detalle: `${p.edad[lang]} · ${p.detalle[lang]}` })} className="shrink-0 cursor-zoom-in" aria-label={`${t.sobremi.ampliar}: ${p.banda}`}>
+                        <img src={p.img} alt={p.banda} loading="lazy" className="size-20 rounded-m object-cover sm:size-24" />
+                      </button>
                     </li>
                   ))}
                 </ol>
@@ -514,6 +527,13 @@ export default function App() {
         </Seccion>
       </main>
       <Publico />
+      {fotoGrande && (
+        <div className="fixed inset-0 z-[80] flex flex-col items-center justify-center gap-4 bg-black/90 p-4" role="dialog" aria-modal="true" aria-label={fotoGrande.titulo} onClick={() => setFotoGrande(null)}>
+          <button type="button" onClick={() => setFotoGrande(null)} aria-label={t.sobremi.cerrar} className="absolute right-4 top-4 flex size-11 items-center justify-center rounded-full bg-white/10 text-2xl leading-none text-white hover:bg-white/20">×</button>
+          <img src={fotoGrande.src} alt={fotoGrande.titulo} className="max-h-[80vh] w-auto max-w-full rounded-m object-contain" />
+          <p className="max-w-xl text-center text-[15px] text-white/85"><span className="font-semibold text-white">{fotoGrande.titulo}.</span> {fotoGrande.detalle}</p>
+        </div>
+      )}
       <EcoWidget abierto={chat} setAbierto={setChat} seccion={activa} t={t} lang={lang} oculto={demoAbierta !== null} />
       <footer className="pb-16 sm:pb-20">
         <Contenedor><p className="text-sm text-ink-3">{t.pie} <a href="https://github.com/DiegoCalleB/Portfolio" target="_blank" rel="noopener" className="font-semibold text-ink-2 hover:text-acc-ink">{t.proyectos.repo} ↗</a></p></Contenedor>

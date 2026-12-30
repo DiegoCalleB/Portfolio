@@ -242,8 +242,8 @@ export const sobreMi = {
       en: 'My projects come from my own stuff. I used to play in bands and running one was a mess of messages and spreadsheets, so I built BandManager.io. I made Línea Mágica for my daughters. ¡Hecho! is the app we use at home to keep organised. They are published and people use them. I build them on my own, with AI agents.',
     },
     {
-      es: 'Fuera del ordenador, la música sigue ahí: he tocado el bajo en la Walter Sax Big Band, en Repercusión y en Limando, y el piano lo toco cuando hay uno libre. Hago malabares de fuego con mazas, cariocas y diábolo. Juego al ajedrez. Esquío. Y me gusta mucho el billar americano y el español, el ping pong y el pádel. Se me dan bien.',
-      en: 'Away from the computer, music is still there: I have played bass in the Walter Sax Big Band, in Repercusión and in Limando, and I play piano whenever there is a free one. I juggle fire with clubs, poi and diabolo. I play chess. I ski. And I really like American pool and Spanish billiards, table tennis and padel. I am good at them.',
+      es: 'Fuera del ordenador, la música sigue ahí: he tocado el bajo en la Walter Sax Big Band, en Repercusión y en Limando, y toco el piano desde los 6 años. Hago malabares de fuego con mazas, cariocas y diábolo. Juego al ajedrez. Esquío. Y me gusta mucho el billar americano y el español, el ping pong y el pádel. Se me dan bien.',
+      en: 'Away from the computer, music is still there: I have played bass in the Walter Sax Big Band, in Repercusión and in Limando, and I have been playing piano since I was 6. I juggle fire with clubs, poi and diabolo. I play chess. I ski. And I really like American pool and Spanish billiards, table tennis and padel. I am good at them.',
     },
   ] as T[],
   // La foto de la sección es la que Diego mandó el 30 dic: él en primer plano en su rincón
@@ -266,7 +266,7 @@ export const sobreMi = {
   // que Diego no quiere en su escaparate; la parada se ilustra con la de Vallekas.
   trayectoriaTitulo: { es: 'Mi trayectoria musical', en: 'My musical journey' } as T,
   trayectoriaMusical: [
-    { edad: { es: '17 años', en: 'Age 17' } as T, banda: 'Arritmia', detalle: { es: 'Grabando nuestra primera maqueta. Yo iba a los teclados.', en: 'Recording our first demo. I was on keyboards.' } as T, img: TRAY_ARRITMIA, grande: TRAY_ARRITMIA_G },
+    { edad: { es: '15–17 años', en: 'Ages 15–17' } as T, banda: 'Arritmia', detalle: { es: 'Grabando nuestra primera maqueta. Yo iba a los teclados.', en: 'Recording our first demo. I was on keyboards.' } as T, img: TRAY_ARRITMIA, grande: TRAY_ARRITMIA_G },
     { edad: { es: '20 años', en: 'Age 20' } as T, banda: 'Limando', detalle: { es: 'Pradoluengo (Burgos).', en: 'Pradoluengo (Burgos).' } as T, img: TRAY_LIMANDO, grande: TRAY_LIMANDO_G },
     { edad: { es: '25 años', en: 'Age 25' } as T, banda: 'Walter Sax Big Band', detalle: { es: 'Estadio Santiago Bernabéu, con el contrabajo.', en: 'Santiago Bernabéu Stadium, on the upright bass.' } as T, img: FOTO_BERNABEU, grande: FOTO_BERNABEU },
     { edad: { es: '25 años', en: 'Age 25' } as T, banda: 'Walter Sax Big Band', detalle: { es: 'A contraluz.', en: 'Backlit.' } as T, img: FOTO_SILUETA, grande: FOTO_SILUETA },

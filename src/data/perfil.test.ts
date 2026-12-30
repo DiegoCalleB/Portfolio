@@ -169,6 +169,18 @@ describe('la sección «Sobre mí»', () => {
     expect(todo).toContain('malabares');
     expect(fichaParaEco()).toContain('Sobre mí:');
   });
+  it('los huecos de vídeo de «Más allá del código» son tres, con el fuego primero', () => {
+    expect(sobreMi.videos).toHaveLength(3);
+    expect(sobreMi.videos[0].titulo.es).toBe('Malabares de fuego');
+    for (const v of sobreMi.videos) {
+      expect(v.titulo.en.length).toBeGreaterThan(0);
+      expect(v.detalle.es.length).toBeGreaterThan(0);
+      if (v.src !== undefined) {
+        expect(v.src.startsWith('/videos/')).toBe(true);
+        expect(v.src.endsWith('.mp4')).toBe(true);
+      }
+    }
+  });
 });
 
 describe('las dos apps rescatadas: Armario Virtual y MyAIronCoach', () => {

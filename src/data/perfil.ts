@@ -243,6 +243,13 @@ export const sobreMi = {
       en: 'Almost everything starts from my own life. I am a musician —I play bass and piano— and that is where BandManager comes from. My family is behind Línea Mágica and ¡Hecho!: several of my apps solve something from my own home. And away from screens I keep up the music, fire juggling —clubs, poi and diabolo— and American pool.',
     },
   ] as T[],
+  // Huecos de vídeo de «Más allá del código»: cuando Diego pase los clips, basta con dejar el
+  // fichero en public/videos/ y rellenar su src; sin src, el hueco se pinta como tarjeta.
+  videos: [
+    { titulo: { es: 'Malabares de fuego', en: 'Fire juggling' } as T, detalle: { es: 'Mazas, cariocas y diábolo, con fuego de verdad.', en: 'Clubs, poi and diabolo, with real fire.' } as T, src: undefined as string | undefined },
+    { titulo: { es: 'El bajo', en: 'The bass' } as T, detalle: { es: 'Tocando el bajo: el origen de BandManager.', en: 'Playing bass: where BandManager came from.' } as T, src: undefined as string | undefined },
+    { titulo: { es: 'Esquí', en: 'Skiing' } as T, detalle: { es: 'En la nieve en cuanto puedo.', en: 'On the snow whenever I can.' } as T, src: undefined as string | undefined },
+  ],
 };
 
 /** Ficha que recibe Eco. Se genera de los mismos datos que pinta la web. */

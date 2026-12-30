@@ -61,6 +61,22 @@ function Cabecera({ t, lang, setLang, tema, setTema, activa }: { t: Textos; lang
   );
 }
 
+/** Clip de YouTube con portada propia: no carga el iframe (ni sus cookies) hasta que el visitante pulsa. */
+function ClipYoutube({ id, poster, titulo }: { id: string; poster?: string; titulo: string }) {
+  const [activo, setActivo] = useState(false);
+  if (activo) {
+    return <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`} title={titulo} allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowFullScreen className="aspect-video w-full border-0" />;
+  }
+  return (
+    <button type="button" onClick={() => setActivo(true)} aria-label={titulo} className="relative block aspect-video w-full">
+      {poster && <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover" />}
+      <span aria-hidden className="absolute inset-0 flex items-center justify-center bg-black/25">
+        <span className="flex size-12 items-center justify-center rounded-full bg-black/60 text-base text-white">▶</span>
+      </span>
+    </button>
+  );
+}
+
 function Seccion({ id, modulo, titulo, sub, children }: { id: string; modulo?: string; titulo: string; sub?: string; children: React.ReactNode }) {
   return (
     <section id={id} data-modulo={modulo} className="scroll-mt-16 py-14 sm:py-20">
@@ -382,13 +398,17 @@ export default function App() {
                 ))}
               </div>
             </div>
-            {sobreMi.videos.some((v) => v.src) && (
+            {sobreMi.videos.some((v) => v.src || v.youtube) && (
               <>
                 <h3 className="mt-10 text-lg font-semibold tracking-tight">{t.sobremi.fuera}</h3>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-                  {sobreMi.videos.filter((v) => v.src).map((v) => (
+                  {sobreMi.videos.filter((v) => v.src || v.youtube).map((v) => (
                     <li key={v.titulo.es} className="overflow-hidden rounded-m bg-surface">
-                      <video src={v.src} autoPlay muted loop playsInline className="aspect-video w-full object-cover" />
+                      {v.src ? (
+                        <video src={v.src} autoPlay muted loop playsInline className="aspect-video w-full object-cover" />
+                      ) : (
+                        <ClipYoutube id={v.youtube!} poster={v.poster} titulo={v.titulo[lang]} />
+                      )}
                       <p className="px-4 py-3 text-sm text-ink-2"><span className="font-semibold text-ink">{v.titulo[lang]}.</span> {v.detalle[lang]}</p>
                     </li>
                   ))}

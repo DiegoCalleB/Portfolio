@@ -179,7 +179,13 @@ describe('la sección «Sobre mí»', () => {
         expect(v.src.startsWith('/videos/')).toBe(true);
         expect(v.src.endsWith('.mp4')).toBe(true);
       }
+      if (v.youtube !== undefined) expect(v.youtube).toMatch(/^[\w-]{11}$/);
     }
+    // El bajo ya tiene su vídeo (la big band en YouTube); el fuego sigue aparcado por decisión pendiente de Diego.
+    const bajo = sobreMi.videos.find((v) => v.titulo.es === 'El bajo');
+    expect(bajo?.youtube).toBe('5vgPn5KvN2E');
+    expect(sobreMi.videos[0].src).toBeUndefined();
+    expect(sobreMi.videos[0].youtube).toBeUndefined();
   });
 });
 

@@ -181,6 +181,14 @@ describe('la sección «Sobre mí»', () => {
   });
 });
 
+describe('la demo de ¡Hecho!', () => {
+  it('apunta a la ruta pública /demo de su propia app, con la nota de datos ficticios', () => {
+    const hecho = laboratorio.find((a) => a.nombre.es.includes('¡Hecho!'));
+    expect(hecho?.demo).toBe('https://yaestahecho.up.railway.app/demo');
+    expect(hecho?.nota?.es).toContain('datos ficticios');
+  });
+});
+
 describe('las dos apps rescatadas: Armario Virtual y MyAIronCoach', () => {
   it('están en el laboratorio con su repo público y su demo integrada en el portfolio', () => {
     const espejo = laboratorio.find((a) => a.nombre.es === 'Armario Virtual');

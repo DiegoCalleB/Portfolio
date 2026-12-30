@@ -86,6 +86,11 @@ const resumenDiego = {
 function bloques(): Bloque[] {
   const lista: Bloque[] = [
     {
+      claves: ['sobre ti', 'sobre mi', 'sobre mí', 'quien eres', 'quién eres', 'cuentame de ti', 'cuéntame de ti', 'about you', 'about yourself', 'who are you', 'tu historia', 'your story'],
+      es: sobreMi.parrafos.map((p) => p.es).join(' '),
+      en: sobreMi.parrafos.map((p) => p.en).join(' '),
+    },
+    {
       claves: ['solo', 'alone', 'on your own', 'sin equipo', 'quien lo ha hecho', 'who built', 'who made', 'como lo haces', 'tu metodo', 'agentes de ia', 'ai agents'],
       es: 'Todo lo que ves en esta página lo he hecho yo solo. No tengo equipo ni encargo nada fuera: trabajo con agentes de IA como si fueran mi equipo. Yo decido qué se hace, pongo el criterio y reviso cada entrega; los agentes escriben código, investigan y prueban conmigo. Así han salido BandManager.io, Línea Mágica y todo el laboratorio, compaginándolo con mi trabajo en promoCAR.',
       en: 'Everything on this page I built on my own. I have no team and I outsource nothing: I work with AI agents as my team. I decide what gets built, set the bar and review every delivery; the agents write code, research and test alongside me. That is how BandManager.io, Línea Mágica and the whole lab got built, alongside my job at promoCAR.',

@@ -2,7 +2,7 @@ import type { Lang } from './perfil';
 
 export const textos = {
   es: {
-    nav: { promocar: 'Profesional', proyectos: 'Proyectos', trayectoria: 'Trayectoria', formacion: 'Formación', contacto: 'Contacto' },
+    nav: { promocar: 'Profesional', proyectos: 'Proyectos', trayectoria: 'Trayectoria', formacion: 'Formación', sobremi: 'Sobre mí', contacto: 'Contacto' },
     tema: { light: 'Claro', dark: 'Oscuro', system: 'Sistema' },
     preguntar: 'Pregunta a Diego 24/7',
     saltar: 'Saltar al contenido',
@@ -35,11 +35,12 @@ export const textos = {
     proyectos: { titulo: 'Proyectos propios', sub: 'Hechos por una sola persona dirigiendo agentes de IA. En producción.', problema: 'El problema', solucion: 'Qué construí', resultado: 'Resultado', visitar: 'Visitar', repo: 'Código en GitHub', vivo: { titulo: 'En vivo', portales: 'portales', peques: 'peques', tiktok: 'en TikTok', instagram: 'en Instagram' }, lab: 'Laboratorio de apps con IA', labSub: 'Ideas que pasaron de una tarde a estar publicadas.', vistazo: 'De un vistazo: todo lo que he construido. Toca una tarjeta y bajas directo a ella.' },
     trayectoria: { titulo: 'Trayectoria', sub: 'De programador de VBA a Head of Data & AI: una barra por año, cada vez más alta. Pulsa una.', anos: (n: number) => (n === 1 ? '1 año' : `${n} años`) },
     formacion: { titulo: 'Formación y competencias', idiomas: 'Idiomas', aficiones: 'Fuera del teclado' },
+    sobremi: { titulo: 'Sobre mí' },
     contacto: { titulo: 'Contacto', sub: 'Si quieres comentar algo de lo que has visto, me encuentras en LinkedIn.', email: 'Email', linkedin: 'LinkedIn' },
     pie: 'Hecho a mano con React, Tailwind y Claude Code. Diseño Espectro, el de BandManager.',
   },
   en: {
-    nav: { promocar: 'Professional', proyectos: 'Projects', trayectoria: 'Career', formacion: 'Education', contacto: 'Contact' },
+    nav: { promocar: 'Professional', proyectos: 'Projects', trayectoria: 'Career', formacion: 'Education', sobremi: 'About me', contacto: 'Contact' },
     tema: { light: 'Light', dark: 'Dark', system: 'System' },
     preguntar: 'Ask Diego 24/7',
     saltar: 'Skip to content',
@@ -72,6 +73,7 @@ export const textos = {
     proyectos: { titulo: 'Personal projects', sub: 'Built by one person directing AI agents. Running in production.', problema: 'The problem', solucion: 'What I built', resultado: 'Outcome', visitar: 'Visit', repo: 'Code on GitHub', vivo: { titulo: 'Live now', portales: 'portals', peques: 'children', tiktok: 'on TikTok', instagram: 'on Instagram' }, lab: 'AI apps lab', labSub: 'Ideas that went from an afternoon to published.', vistazo: "At a glance: everything I've built. Tap a card to jump straight to it." },
     trayectoria: { titulo: 'Career', sub: 'From VBA developer to Head of Data & AI: one bar per year, each one taller. Tap one.', anos: (n: number) => (n === 1 ? '1 year' : `${n} years`) },
     formacion: { titulo: 'Education and skills', idiomas: 'Languages', aficiones: 'Away from the keyboard' },
+    sobremi: { titulo: 'About me' },
     contacto: { titulo: 'Contact', sub: "If you'd like to talk about anything you've seen here, you'll find me on LinkedIn.", email: 'Email', linkedin: 'LinkedIn' },
     pie: 'Handmade with React, Tailwind and Claude Code. Espectro design, borrowed from BandManager.',
   },

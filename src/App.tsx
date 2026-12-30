@@ -414,7 +414,7 @@ export default function App() {
             {sobreMi.piezas.length > 0 && (
               <>
                 <h3 className="mt-10 text-lg font-semibold tracking-tight">{t.sobremi.fuera}</h3>
-                <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {sobreMi.piezas.map((f) => (
                     <li key={f.titulo.es} className="overflow-hidden rounded-m bg-surface">
                       {f.youtube && f.poster ? (

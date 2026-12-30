@@ -6,7 +6,7 @@ import { IMG_CUEVA, IMG_DRAWRACE, IMG_HECHO, IMG_PERO, IMG_REST } from './imagen
 import { IMG_LINEA } from './imagenLinea';
 import { LOGO_ARMARIO, LOGO_BANDMANAGER, LOGO_COACH, LOGO_LINEA, LOGO_MUEBLES, LOGO_MYMONEY, LOGO_SCROLL, ICONO_SIXSEVEN } from './logos';
 import { IMG_BARBERIA } from './imagenBarberia';
-import { FOTO_ESTUDIO, FOTO_PIANO, FOTO_CASUAL, FOTO_SILUETA } from './fotosFuera';
+import { FOTO_ESTUDIO, FOTO_PIANO, FOTO_CASUAL, FOTO_SILUETA, FOTO_PLAZA, FOTO_MAZAS } from './fotosFuera';
 import { POSTER_BAJO } from './videoPosters';
 
 export type Lang = 'es' | 'en';
@@ -254,7 +254,9 @@ export const sobreMi = {
   piezas: [
     { titulo: { es: 'El bajo', en: 'The bass' } as T, detalle: { es: 'En el estudio con la banda: de ahí sale BandManager.', en: 'In the studio with the band: that is where BandManager comes from.' } as T, img: FOTO_ESTUDIO },
     { titulo: { es: 'La big band', en: 'The big band' } as T, detalle: { es: 'La Walter Sax en directo, en Platea Madrid.', en: 'The Walter Sax live, at Platea Madrid.' } as T, youtube: '5vgPn5KvN2E', poster: POSTER_BAJO },
+    { titulo: { es: 'La plaza', en: 'The square' } as T, detalle: { es: 'Selfie desde el escenario, con la plaza llena.', en: 'A selfie from the stage, with the square packed.' } as T, img: FOTO_PLAZA },
     { titulo: { es: 'En escena', en: 'On stage' } as T, detalle: { es: 'El bajo en silueta, en directo.', en: 'The bass in silhouette, live.' } as T, img: FOTO_SILUETA },
+    { titulo: { es: 'Malabares', en: 'Juggling' } as T, detalle: { es: 'Tres mazas en el aire, en el patio del cole.', en: 'Three clubs in the air, in the school playground.' } as T, img: FOTO_MAZAS },
     { titulo: { es: 'El piano', en: 'The piano' } as T, detalle: { es: 'Si hay un piano libre, me siento a tocarlo.', en: 'If there is a free piano, I sit down and play.' } as T, img: FOTO_PIANO },
   ] as { titulo: T; detalle: T; img?: string; youtube?: string; poster?: string }[],
 };

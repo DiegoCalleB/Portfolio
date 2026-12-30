@@ -172,19 +172,30 @@ describe('la sección «Sobre mí»', () => {
   it('la foto de «Sobre mí» es la desenfadada, no la formal de LinkedIn', () => {
     expect(sobreMi.foto.startsWith('data:image/webp;base64,')).toBe(true);
   });
-  it('«Más allá del código»: estudio, Platea, la plaza, la silueta, las mazas y el piano; la foto del fuego, fuera', () => {
+  it('«Más allá del código»: Arritmia, Platea, el Bernabéu, la silueta, las mazas y el piano; la plaza y el fuego, fuera', () => {
     expect(sobreMi.piezas).toHaveLength(6);
-    expect(sobreMi.piezas.map((f) => f.titulo.es)).toEqual(['El bajo', 'La big band', 'La plaza', 'En escena', 'Malabares', 'El piano']);
+    expect(sobreMi.piezas.map((f) => f.titulo.es)).toEqual(['Arritmia', 'La big band', 'El Bernabéu', 'En escena', 'Malabares', 'El piano']);
     const video = sobreMi.piezas[1];
     expect(video.youtube).toBe('5vgPn5KvN2E');
     expect(video.poster?.startsWith('data:image/webp;base64,')).toBe(true);
     for (const f of [sobreMi.piezas[0], sobreMi.piezas[2], sobreMi.piezas[3], sobreMi.piezas[4], sobreMi.piezas[5]]) {
       expect(f.img?.startsWith('data:image/webp;base64,')).toBe(true);
     }
+    // En Arritmia iba a los teclados (corrección de Diego, 30 dic), no al bajo.
+    expect(sobreMi.piezas[0].detalle.es).toContain('teclados');
     for (const f of sobreMi.piezas) {
       expect(f.titulo.en.length).toBeGreaterThan(0);
       expect(f.detalle.es.length).toBeGreaterThan(0);
       expect(f.detalle.en.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('la trayectoria musical sigue la de su presentación: THC, Arritmia, Limando, Walter Sax, Repercusión y hoy', () => {
+    expect(sobreMi.trayectoriaMusical.map((p) => p.banda)).toEqual(['THC', 'Arritmia', 'Limando', 'Walter Sax Big Band', 'Walter Sax Big Band', 'Repercusión', 'Y siempre, la música']);
+    expect(sobreMi.trayectoriaMusical.map((p) => p.edad.es)).toEqual(['15 años', '17 años', '20 años', '25 años', '25 años', '30–33 años', 'Hoy']);
+    for (const p of sobreMi.trayectoriaMusical) {
+      expect(p.img.startsWith('data:image/webp;base64,')).toBe(true);
+      expect(p.detalle.en.length).toBeGreaterThan(0);
     }
   });
 });

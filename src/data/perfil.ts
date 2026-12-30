@@ -245,8 +245,8 @@ export const sobreMi = {
       en: 'Away from the computer, music is still there: I have played bass in the Walter Sax Big Band, in Repercusión and in Limando, and I play piano whenever there is a free one. I juggle fire with clubs, poi and diabolo. I play chess. I ski. And I really like American pool and Spanish billiards, table tennis and padel. I am good at them.',
     },
   ] as T[],
-  // La foto de la sección es la desenfadada del estudio (decisión de Diego, 30 dic);
-  // la formal de LinkedIn se queda en el héroe, el chat y la tarjeta social.
+  // La foto de la sección es la que Diego mandó el 30 dic: él en primer plano en su rincón
+  // de trabajo, sonriendo, con las coronas de las niñas detrás. La formal, en el héroe.
   foto: FOTO_CASUAL,
   // «Más allá del código»: dos fotos y el vídeo de la big band en Platea, que Diego pidió
   // recuperar el 30 dic («el video de platea iría de lujo»). La foto del fuego salió ese

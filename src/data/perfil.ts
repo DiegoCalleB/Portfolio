@@ -229,6 +229,20 @@ export const competencias: { grupo: T; items: string[] }[] = [
 export const sobreMi = {
   idiomas: { es: 'Español nativo · Inglés B2 (profesional)', en: 'Spanish (native) · English B2 (professional)' } as T,
   aficiones: { es: 'Música (toco el bajo y el piano), ajedrez, malabares y esquí.', en: 'Music (I play bass and piano), chess, juggling and skiing.' } as T,
+  parrafos: [
+    {
+      es: 'Soy desarrollador y llevo 18 años en la misma casa, promoCAR (Kantar Insights), donde lidero Data & AI y sigo programando cada día. Empecé automatizando con VBA y he ido subiendo peldaño a peldaño: datos, automatización y ahora agentes de IA trabajando sobre negocio real.',
+      en: 'I am a developer and I have spent 18 years at the same company, promoCAR (Kantar Insights), where I lead Data & AI and still code every day. I started out automating with VBA and worked my way up step by step: data, automation and now AI agents working on real business.',
+    },
+    {
+      es: 'Fuera del trabajo hago lo mismo con mis propias ideas: construyo productos completos yo solo, con agentes de IA como equipo, y los publico. BandManager.io y Línea Mágica están en producción, con usuarios, pagos y prensa. No hago maquetas: hago cosas que la gente usa.',
+      en: 'Outside work I do the same with my own ideas: I build complete products on my own, with AI agents as my team, and I ship them. BandManager.io and Línea Mágica are in production, with users, payments and press coverage. I do not build mock-ups: I build things people use.',
+    },
+    {
+      es: 'Casi todo nace de mi vida. Soy músico —toco el bajo y el piano— y de ahí sale BandManager. Mi familia está detrás de Línea Mágica y de ¡Hecho!: varias de mis apps resuelven algo de mi propia casa. Y lejos de las pantallas sigo con la música, los malabares de fuego —mazas, cariocas y diábolo— y el billar americano.',
+      en: 'Almost everything starts from my own life. I am a musician —I play bass and piano— and that is where BandManager comes from. My family is behind Línea Mágica and ¡Hecho!: several of my apps solve something from my own home. And away from screens I keep up the music, fire juggling —clubs, poi and diabolo— and American pool.',
+    },
+  ] as T[],
 };
 
 /** Ficha que recibe Eco. Se genera de los mismos datos que pinta la web. */
@@ -237,6 +251,7 @@ export function fichaParaEco(): string {
   const lineas = [
     `Nombre: ${contacto.nombre}. Ciudad: ${contacto.ciudad[l]}. Cargo: ${hero.cargo[l]}.`,
     `Resumen: ${hero.titular[l]} ${hero.bajada[l]}`,
+    `Sobre mí: ${sobreMi.parrafos.map((p) => p[l]).join(' ')}`,
     `Contacto público: LinkedIn ${contacto.linkedin}.`,
     `Responsabilidad en promoCAR: ${responsabilidad.titulo[l]}. ${responsabilidad.intro[l]} Módulos: ${responsabilidad.modulos.join(', ')}. ${responsabilidad.puntos.map((p) => p[l]).join('; ')}.`,
     'Casos destacados en promoCAR:',

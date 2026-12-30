@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { competencias, contacto, contadores, fichaParaEco, formacion, laboratorio, proyectos, responsabilidad, ticker, type PerfilVisita } from './perfil';
+import { competencias, contacto, contadores, fichaParaEco, formacion, laboratorio, proyectos, responsabilidad, sobreMi, ticker, type PerfilVisita } from './perfil';
 import { anclaDe } from '../lib/anclas';
 
 const PERFILES: PerfilVisita[] = ['datos', 'producto', 'juegos'];
@@ -153,6 +153,21 @@ describe('Línea Mágica nombra a ElevenLabs (sus voces son el producto)', () =>
     expect(lm?.solucion.es).toContain('ElevenLabs');
     expect(lm?.solucion.en).toContain('ElevenLabs');
     expect(lm?.stack).toContain('ElevenLabs');
+  });
+});
+
+describe('la sección «Sobre mí»', () => {
+  it('tiene su historia en los dos idiomas y sin datos de su familia', () => {
+    expect(sobreMi.parrafos.length).toBeGreaterThanOrEqual(3);
+    for (const p of sobreMi.parrafos) {
+      expect(p.es.length).toBeGreaterThan(40);
+      expect(p.en.length).toBeGreaterThan(40);
+    }
+    const todo = sobreMi.parrafos.map((p) => p.es + ' ' + p.en).join(' ');
+    expect(todo).not.toContain('Emma');
+    expect(todo).not.toContain('Alba');
+    expect(todo).toContain('malabares');
+    expect(fichaParaEco()).toContain('Sobre mí:');
   });
 });
 

@@ -13,7 +13,7 @@ import { Revelar } from './components/Revelar';
 import { useIdioma, useTema, type PrefTema } from './lib/ajustes';
 import { useSeccionActiva } from './lib/seccion';
 
-const SECCIONES = ['inicio', 'promocar', 'proyectos', 'trayectoria', 'formacion', 'contacto'] as const;
+const SECCIONES = ['inicio', 'promocar', 'proyectos', 'trayectoria', 'formacion', 'sobremi', 'contacto'] as const;
 
 const Contenedor = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => (
   <div className={`mx-auto w-full max-w-5xl px-4 sm:px-6 ${className}`}>{children}</div>
@@ -45,7 +45,7 @@ function Cabecera({ t, lang, setLang, tema, setTema, activa }: { t: Textos; lang
       <Contenedor className="flex items-center gap-2 sm:gap-3">
         <a href="#inicio" className="mr-auto text-[15px] font-semibold tracking-tight">Diego de la Calle</a>
         <nav className="hidden gap-1 md:flex">
-          {(['proyectos', 'trayectoria', 'formacion', 'promocar', 'contacto'] as const).map((k) => (
+          {(['proyectos', 'trayectoria', 'formacion', 'sobremi', 'promocar', 'contacto'] as const).map((k) => (
             <a key={k} href={`#${k}`} className={`rounded-pill px-3 py-1.5 text-sm transition-colors ${activa === k ? 'bg-acc-soft text-acc-ink' : 'text-ink-2 hover:bg-sunken hover:text-ink'}`}>{t.nav[k]}</a>
           ))}
         </nav>
@@ -366,6 +366,19 @@ export default function App() {
                       {c.items.map((s) => <li key={s} className="rounded-pill bg-sunken px-3 py-1 text-sm text-ink-2">{s}</li>)}
                     </ul>
                   </div>
+                ))}
+              </div>
+            </div>
+          </Revelar>
+        </Seccion>
+
+        <Seccion id="sobremi" modulo="formacion" titulo={t.sobremi.titulo}>
+          <Revelar>
+            <div className="flex flex-col gap-6 sm:flex-row sm:gap-8">
+              <img src={FOTO_DIEGO} alt="Diego de la Calle Berzal" className="size-28 shrink-0 rounded-full border border-line object-cover sm:size-36" />
+              <div className="flex max-w-2xl flex-col gap-4">
+                {sobreMi.parrafos.map((p, i) => (
+                  <p key={i} className={`leading-relaxed ${i === 0 ? 'text-ink' : 'text-ink-2'}`}>{p[lang]}</p>
                 ))}
               </div>
             </div>

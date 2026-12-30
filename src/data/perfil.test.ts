@@ -169,9 +169,9 @@ describe('la sección «Sobre mí»', () => {
     expect(todo).toContain('malabares');
     expect(fichaParaEco()).toContain('Sobre mí:');
   });
-  it('los huecos de vídeo de «Más allá del código» son tres, con el fuego primero', () => {
-    expect(sobreMi.videos).toHaveLength(3);
-    expect(sobreMi.videos[0].titulo.es).toBe('Malabares de fuego');
+  it('los huecos de vídeo de «Más allá del código»: piano y bajo dentro, fuego aparcado', () => {
+    expect(sobreMi.videos).toHaveLength(4);
+    expect(sobreMi.videos[0].titulo.es).toBe('El piano');
     for (const v of sobreMi.videos) {
       expect(v.titulo.en.length).toBeGreaterThan(0);
       expect(v.detalle.es.length).toBeGreaterThan(0);
@@ -181,11 +181,14 @@ describe('la sección «Sobre mí»', () => {
       }
       if (v.youtube !== undefined) expect(v.youtube).toMatch(/^[\w-]{11}$/);
     }
-    // El bajo ya tiene su vídeo (la big band en YouTube); el fuego sigue aparcado por decisión pendiente de Diego.
+    // El piano abre el bloque con su bucle propio; el bajo va con la big band en YouTube.
+    expect(sobreMi.videos[0].src).toBe('/videos/piano.mp4');
     const bajo = sobreMi.videos.find((v) => v.titulo.es === 'El bajo');
     expect(bajo?.youtube).toBe('5vgPn5KvN2E');
-    expect(sobreMi.videos[0].src).toBeUndefined();
-    expect(sobreMi.videos[0].youtube).toBeUndefined();
+    // El fuego sigue aparcado por decisión pendiente de Diego: sin src ni youtube no se muestra.
+    const fuego = sobreMi.videos.find((v) => v.titulo.es === 'Malabares de fuego');
+    expect(fuego?.src).toBeUndefined();
+    expect(fuego?.youtube).toBeUndefined();
   });
 });
 

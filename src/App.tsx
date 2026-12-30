@@ -405,7 +405,7 @@ export default function App() {
                   {sobreMi.videos.filter((v) => v.src || v.youtube).map((v) => (
                     <li key={v.titulo.es} className="overflow-hidden rounded-m bg-surface">
                       {v.src ? (
-                        <video src={v.src} autoPlay muted loop playsInline className="aspect-video w-full object-cover" />
+                        <video src={v.src} poster={v.poster} autoPlay muted loop playsInline preload="metadata" className="aspect-video w-full object-cover" />
                       ) : (
                         <ClipYoutube id={v.youtube!} poster={v.poster} titulo={v.titulo[lang]} />
                       )}

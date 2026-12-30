@@ -6,7 +6,7 @@ import { IMG_CUEVA, IMG_DRAWRACE, IMG_HECHO, IMG_PERO, IMG_REST } from './imagen
 import { IMG_LINEA } from './imagenLinea';
 import { LOGO_ARMARIO, LOGO_BANDMANAGER, LOGO_COACH, LOGO_LINEA, LOGO_MUEBLES, LOGO_MYMONEY, LOGO_SCROLL, ICONO_SIXSEVEN } from './logos';
 import { IMG_BARBERIA } from './imagenBarberia';
-import { POSTER_BAJO } from './videoPosters';
+import { POSTER_BAJO, POSTER_PIANO } from './videoPosters';
 
 export type Lang = 'es' | 'en';
 type T = Record<Lang, string>;
@@ -248,6 +248,7 @@ export const sobreMi = {
   // en public/videos/ y rellenar su src. Sin src, el hueco NO se muestra: lo que no aporte,
   // fuera (regla de Diego, 30 dic). El bloque entero solo aparece cuando hay un vídeo real.
   videos: [
+    { titulo: { es: 'El piano', en: 'The piano' } as T, detalle: { es: 'Si hay un piano libre, me siento a tocarlo.', en: 'If there is a free piano, I sit down and play.' } as T, src: '/videos/piano.mp4' as string | undefined, youtube: undefined as string | undefined, poster: POSTER_PIANO as string | undefined },
     { titulo: { es: 'Malabares de fuego', en: 'Fire juggling' } as T, detalle: { es: 'Mazas, cariocas y diábolo, con fuego de verdad.', en: 'Clubs, poi and diabolo, with real fire.' } as T, src: undefined as string | undefined, youtube: undefined as string | undefined, poster: undefined as string | undefined },
     { titulo: { es: 'El bajo', en: 'The bass' } as T, detalle: { es: 'Con la Walter Sax Big Band, en directo.', en: 'With the Walter Sax Big Band, live.' } as T, src: undefined as string | undefined, youtube: '5vgPn5KvN2E' as string | undefined, poster: POSTER_BAJO as string | undefined },
     { titulo: { es: 'Esquí', en: 'Skiing' } as T, detalle: { es: 'En la nieve en cuanto puedo.', en: 'On the snow whenever I can.' } as T, src: undefined as string | undefined, youtube: undefined as string | undefined, poster: undefined as string | undefined },

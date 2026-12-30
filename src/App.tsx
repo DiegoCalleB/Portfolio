@@ -174,19 +174,34 @@ export default function App() {
   const [chat, setChat] = useState(false);
   const [filtro, setFiltro] = useState<'todo' | 'app' | 'juego'>('todo');
   const [demoAbierta, setDemoAbierta] = useState<string | null>(null);
-  const [fotoGrande, setFotoGrande] = useState<{ src: string; titulo: string; detalle: string } | null>(null);
+  type FotoGaleria = { src: string; titulo: string; detalle: string };
+  const [galeria, setGaleria] = useState<{ fotos: FotoGaleria[]; indice: number } | null>(null);
+  const toqueX = useRef<number | null>(null);
+  const deslizo = useRef(false);
+  const irA = (delta: number) => setGaleria((g) => (g ? { ...g, indice: (g.indice + delta + g.fotos.length) % g.fotos.length } : g));
   useEffect(() => {
-    if (!fotoGrande) return;
-    const cerrar = (e: KeyboardEvent) => { if (e.key === 'Escape') setFotoGrande(null); };
-    window.addEventListener('keydown', cerrar);
+    if (!galeria) return;
+    const alTeclear = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setGaleria(null);
+      if (e.key === 'ArrowRight') irA(1);
+      if (e.key === 'ArrowLeft') irA(-1);
+    };
+    window.addEventListener('keydown', alTeclear);
     document.body.style.overflow = 'hidden';
-    return () => { window.removeEventListener('keydown', cerrar); document.body.style.overflow = ''; };
-  }, [fotoGrande]);
+    return () => { window.removeEventListener('keydown', alTeclear); document.body.style.overflow = ''; };
+  }, [galeria]);
+  useEffect(() => {
+    if (!galeria) return;
+    const n = galeria.fotos.length;
+    for (const d of [-1, 1]) { const im = new Image(); im.src = galeria.fotos[(galeria.indice + d + n) % n].src; }
+  }, [galeria]);
   const [stats, setStats] = useState<StatsMagica | null>(null);
   useEffect(() => { let vivo = true; obtenerStatsMagica().then((s) => { if (vivo) setStats(s); }); return () => { vivo = false; }; }, []);
   const irAProyectos = (f: 'todo' | 'app' | 'juego') => { setFiltro(f); document.getElementById('proyectos')?.scrollIntoView({ behavior: 'smooth' }); };
   const activa = useSeccionActiva(SECCIONES);
   const t = textos[lang];
+  const fotosBloque: FotoGaleria[] = sobreMi.piezas.filter((f) => f.img).map((f) => ({ src: f.img ?? '', titulo: f.titulo[lang], detalle: f.detalle[lang] }));
+  const fotosTrayectoria: FotoGaleria[] = sobreMi.trayectoriaMusical.map((p) => ({ src: p.grande, titulo: p.banda, detalle: `${p.edad[lang]} · ${p.detalle[lang]}` }));
   const [antes, despues] = hero.titular[lang].split(hero.destacado[lang]);
 
   return (
@@ -429,7 +444,7 @@ export default function App() {
                       {f.youtube && f.poster ? (
                         <ClipYoutube id={f.youtube} poster={f.poster} titulo={f.titulo[lang]} />
                       ) : (
-                        <button type="button" onClick={() => setFotoGrande({ src: f.img ?? '', titulo: f.titulo[lang], detalle: f.detalle[lang] })} className="block w-full cursor-zoom-in" aria-label={`${t.sobremi.ampliar}: ${f.titulo[lang]}`}>
+                        <button type="button" onClick={() => setGaleria({ fotos: fotosBloque, indice: fotosBloque.findIndex((x) => x.src === f.img) })} className="block w-full cursor-zoom-in" aria-label={`${t.sobremi.ampliar}: ${f.titulo[lang]}`}>
                           <img src={f.img} alt={f.titulo[lang]} loading="lazy" className="aspect-[4/3] w-full object-cover" />
                         </button>
                       )}
@@ -439,7 +454,7 @@ export default function App() {
                 </ul>
                 <h4 className="mt-10 text-base font-semibold tracking-tight">{sobreMi.trayectoriaTitulo[lang]}</h4>
                 <ol className="mt-5 space-y-6 border-l border-line pl-6">
-                  {sobreMi.trayectoriaMusical.map((p) => (
+                  {sobreMi.trayectoriaMusical.map((p, i) => (
                     <li key={`${p.banda}-${p.edad.es}`} className="relative flex items-start gap-4">
                       <span aria-hidden className="absolute -left-[31px] top-1.5 h-2.5 w-2.5 rounded-full bg-acc" />
                       <div className="min-w-0 flex-1">
@@ -449,7 +464,7 @@ export default function App() {
                         </p>
                         <p className="mt-1 text-[15px] leading-relaxed text-ink-2">{p.detalle[lang]}</p>
                       </div>
-                      <button type="button" onClick={() => setFotoGrande({ src: p.grande, titulo: p.banda, detalle: `${p.edad[lang]} · ${p.detalle[lang]}` })} className="shrink-0 cursor-zoom-in" aria-label={`${t.sobremi.ampliar}: ${p.banda}`}>
+                      <button type="button" onClick={() => setGaleria({ fotos: fotosTrayectoria, indice: i })} className="shrink-0 cursor-zoom-in" aria-label={`${t.sobremi.ampliar}: ${p.banda}`}>
                         <img src={p.img} alt={p.banda} loading="lazy" className="size-20 rounded-m object-cover sm:size-24" />
                       </button>
                     </li>
@@ -527,11 +542,28 @@ export default function App() {
         </Seccion>
       </main>
       <Publico />
-      {fotoGrande && (
-        <div className="fixed inset-0 z-[80] flex flex-col items-center justify-center gap-4 bg-black/90 p-4" role="dialog" aria-modal="true" aria-label={fotoGrande.titulo} onClick={() => setFotoGrande(null)}>
-          <button type="button" onClick={() => setFotoGrande(null)} aria-label={t.sobremi.cerrar} className="absolute right-4 top-4 flex size-11 items-center justify-center rounded-full bg-white/10 text-2xl leading-none text-white hover:bg-white/20">×</button>
-          <img src={fotoGrande.src} alt={fotoGrande.titulo} className="max-h-[80vh] w-auto max-w-full rounded-m object-contain" />
-          <p className="max-w-xl text-center text-[15px] text-white/85"><span className="font-semibold text-white">{fotoGrande.titulo}.</span> {fotoGrande.detalle}</p>
+      {galeria && (
+        <div className="fixed inset-0 z-[80] flex flex-col items-center justify-center gap-4 bg-black/90 p-4" role="dialog" aria-modal="true" aria-label={galeria.fotos[galeria.indice].titulo}
+          onClick={() => { if (!deslizo.current) setGaleria(null); }}
+          onTouchStart={(e) => { toqueX.current = e.touches[0].clientX; }}
+          onTouchEnd={(e) => {
+            if (toqueX.current === null) return;
+            const dx = e.changedTouches[0].clientX - toqueX.current;
+            toqueX.current = null;
+            if (Math.abs(dx) > 40) { deslizo.current = true; irA(dx < 0 ? 1 : -1); setTimeout(() => { deslizo.current = false; }, 60); }
+          }}>
+          <button type="button" onClick={(e) => { e.stopPropagation(); setGaleria(null); }} aria-label={t.sobremi.cerrar} className="absolute right-4 top-4 z-10 flex size-11 items-center justify-center rounded-full bg-white/10 text-2xl leading-none text-white hover:bg-white/20">×</button>
+          {galeria.fotos.length > 1 && (
+            <>
+              <button type="button" onClick={(e) => { e.stopPropagation(); irA(-1); }} aria-label={t.sobremi.anterior} className="absolute left-3 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 pb-1 text-3xl leading-none text-white hover:bg-white/20">‹</button>
+              <button type="button" onClick={(e) => { e.stopPropagation(); irA(1); }} aria-label={t.sobremi.siguiente} className="absolute right-3 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 pb-1 text-3xl leading-none text-white hover:bg-white/20">›</button>
+            </>
+          )}
+          <img key={galeria.indice} src={galeria.fotos[galeria.indice].src} alt={galeria.fotos[galeria.indice].titulo} style={{ animationDuration: '.35s' }} onClick={(e) => e.stopPropagation()} className="entra max-h-[78vh] w-auto max-w-full rounded-m object-contain" />
+          <div className="max-w-xl text-center" onClick={(e) => e.stopPropagation()}>
+            <p className="text-[15px] text-white/85"><span className="font-semibold text-white">{galeria.fotos[galeria.indice].titulo}.</span> {galeria.fotos[galeria.indice].detalle}</p>
+            {galeria.fotos.length > 1 && <p className="mt-1 text-xs font-medium tracking-wide text-white/50">{galeria.indice + 1} / {galeria.fotos.length}</p>}
+          </div>
         </div>
       )}
       <EcoWidget abierto={chat} setAbierto={setChat} seccion={activa} t={t} lang={lang} oculto={demoAbierta !== null} />

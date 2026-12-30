@@ -190,9 +190,9 @@ describe('la sección «Sobre mí»', () => {
     }
   });
 
-  it('la trayectoria musical sigue la de su presentación: THC, Arritmia, Limando, Walter Sax, Repercusión y hoy', () => {
-    expect(sobreMi.trayectoriaMusical.map((p) => p.banda)).toEqual(['THC', 'Arritmia', 'Limando', 'Walter Sax Big Band', 'Walter Sax Big Band', 'Repercusión', 'Y siempre, la música']);
-    expect(sobreMi.trayectoriaMusical.map((p) => p.edad.es)).toEqual(['15 años', '17 años', '20 años', '25 años', '25 años', '30–33 años', 'Hoy']);
+  it('la trayectoria musical abre en Arritmia: la parada de THC salió del portfolio por decisión de Diego (30 dic)', () => {
+    expect(sobreMi.trayectoriaMusical.map((p) => p.banda)).toEqual(['Arritmia', 'Limando', 'Walter Sax Big Band', 'Walter Sax Big Band', 'Repercusión', 'Y siempre, la música']);
+    expect(sobreMi.trayectoriaMusical.map((p) => p.edad.es)).toEqual(['17 años', '20 años', '25 años', '25 años', '30–33 años', 'Hoy']);
     for (const p of sobreMi.trayectoriaMusical) {
       expect(p.img.startsWith('data:image/webp;base64,')).toBe(true);
       // Cada parada lleva su versión grande: las fotos se pueden ampliar (pedido de Diego, 30 dic).

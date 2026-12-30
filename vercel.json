@@ -41,7 +41,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-18pQWS9+BuNzBlNucQkMMrDuPSO0kN8l5E13c1Cz0jg='; font-src 'self'; connect-src 'self' https://www.lineamagica.es; frame-src 'self' https://www.youtube-nocookie.com https://www.lineamagica.es https://draw-race.up.railway.app https://la-cueva-production.up.railway.app https://scroll-challenge-web-production.up.railway.app https://restaurantes-silvestre.up.railway.app https://barberia-seubast.vercel.app https://untitled-835493640922.europe-west1.run.app https://bandmanager.io; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+          "value": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-18pQWS9+BuNzBlNucQkMMrDuPSO0kN8l5E13c1Cz0jg='; font-src 'self'; connect-src 'self' https://www.lineamagica.es; frame-src 'self' https://www.lineamagica.es https://draw-race.up.railway.app https://la-cueva-production.up.railway.app https://scroll-challenge-web-production.up.railway.app https://restaurantes-silvestre.up.railway.app https://barberia-seubast.vercel.app https://untitled-835493640922.europe-west1.run.app https://bandmanager.io; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
         },
         {
           "key": "X-Content-Type-Options",

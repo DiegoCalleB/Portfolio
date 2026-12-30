@@ -169,26 +169,15 @@ describe('la sección «Sobre mí»', () => {
     expect(todo).toContain('malabares');
     expect(fichaParaEco()).toContain('Sobre mí:');
   });
-  it('los huecos de vídeo de «Más allá del código»: piano y bajo dentro, fuego aparcado', () => {
-    expect(sobreMi.videos).toHaveLength(4);
-    expect(sobreMi.videos[0].titulo.es).toBe('El piano');
-    for (const v of sobreMi.videos) {
-      expect(v.titulo.en.length).toBeGreaterThan(0);
-      expect(v.detalle.es.length).toBeGreaterThan(0);
-      if (v.src !== undefined) {
-        expect(v.src.startsWith('/videos/')).toBe(true);
-        expect(v.src.endsWith('.mp4')).toBe(true);
-      }
-      if (v.youtube !== undefined) expect(v.youtube).toMatch(/^[\w-]{11}$/);
+  it('«Más allá del código» son tres fotos: estudio, piano y fuego', () => {
+    expect(sobreMi.fotos).toHaveLength(3);
+    expect(sobreMi.fotos.map((f) => f.titulo.es)).toEqual(['El bajo', 'El piano', 'Malabares de fuego']);
+    for (const f of sobreMi.fotos) {
+      expect(f.titulo.en.length).toBeGreaterThan(0);
+      expect(f.detalle.es.length).toBeGreaterThan(0);
+      expect(f.detalle.en.length).toBeGreaterThan(0);
+      expect(f.img.startsWith('data:image/webp;base64,')).toBe(true);
     }
-    // El piano abre el bloque con su bucle propio; el bajo va con la big band en YouTube.
-    expect(sobreMi.videos[0].src).toBe('/videos/piano.mp4');
-    const bajo = sobreMi.videos.find((v) => v.titulo.es === 'El bajo');
-    expect(bajo?.youtube).toBe('5vgPn5KvN2E');
-    // El fuego sigue aparcado por decisión pendiente de Diego: sin src ni youtube no se muestra.
-    const fuego = sobreMi.videos.find((v) => v.titulo.es === 'Malabares de fuego');
-    expect(fuego?.src).toBeUndefined();
-    expect(fuego?.youtube).toBeUndefined();
   });
 });
 

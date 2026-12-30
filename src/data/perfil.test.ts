@@ -169,14 +169,22 @@ describe('la sección «Sobre mí»', () => {
     expect(todo).toContain('malabares');
     expect(fichaParaEco()).toContain('Sobre mí:');
   });
-  it('«Más allá del código» son tres fotos: estudio, piano y fuego', () => {
-    expect(sobreMi.fotos).toHaveLength(3);
-    expect(sobreMi.fotos.map((f) => f.titulo.es)).toEqual(['El bajo', 'El piano', 'Malabares de fuego']);
-    for (const f of sobreMi.fotos) {
+  it('la foto de «Sobre mí» es la desenfadada, no la formal de LinkedIn', () => {
+    expect(sobreMi.foto.startsWith('data:image/webp;base64,')).toBe(true);
+  });
+  it('«Más allá del código»: estudio, el vídeo de Platea y el piano; la foto del fuego, fuera', () => {
+    expect(sobreMi.piezas).toHaveLength(3);
+    expect(sobreMi.piezas.map((f) => f.titulo.es)).toEqual(['El bajo', 'La big band', 'El piano']);
+    const video = sobreMi.piezas[1];
+    expect(video.youtube).toBe('5vgPn5KvN2E');
+    expect(video.poster?.startsWith('data:image/webp;base64,')).toBe(true);
+    for (const f of [sobreMi.piezas[0], sobreMi.piezas[2]]) {
+      expect(f.img?.startsWith('data:image/webp;base64,')).toBe(true);
+    }
+    for (const f of sobreMi.piezas) {
       expect(f.titulo.en.length).toBeGreaterThan(0);
       expect(f.detalle.es.length).toBeGreaterThan(0);
       expect(f.detalle.en.length).toBeGreaterThan(0);
-      expect(f.img.startsWith('data:image/webp;base64,')).toBe(true);
     }
   });
 });

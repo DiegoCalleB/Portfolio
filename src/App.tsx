@@ -140,6 +140,34 @@ function DemoVivo({ id, url, titulo, t, demoAbierta, setDemoAbierta, permisos, d
   );
 }
 
+// Vídeo de YouTube con fachada: enseña la portada y solo carga el reproductor al tocar.
+// Así la página no arrastra el iframe de YouTube hasta que alguien quiere verlo.
+function ClipYoutube({ id, poster, titulo }: { id: string; poster: string; titulo: string }) {
+  const [activo, setActivo] = useState(false);
+  if (activo) {
+    return (
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+        title={titulo}
+        className="aspect-[4/3] w-full"
+        loading="lazy"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowFullScreen
+      />
+    );
+  }
+  return (
+    <button type="button" onClick={() => setActivo(true)} aria-label={titulo} className="group relative block w-full cursor-pointer">
+      <img src={poster} alt={titulo} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+      <span className="absolute inset-0 flex items-center justify-center">
+        <span className="flex size-14 items-center justify-center rounded-full bg-black/60 text-white transition group-hover:bg-black/75">
+          <svg viewBox="0 0 24 24" className="ml-1 size-6 fill-current" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        </span>
+      </span>
+    </button>
+  );
+}
+
 export default function App() {
   const [lang, setLang] = useIdioma();
   const [tema, setTema] = useTema();
@@ -376,20 +404,24 @@ export default function App() {
         <Seccion id="sobremi" modulo="formacion" titulo={t.sobremi.titulo}>
           <Revelar>
             <div className="flex flex-col gap-6 sm:flex-row sm:gap-8">
-              <img src={FOTO_DIEGO} alt="Diego de la Calle Berzal" className="size-28 shrink-0 rounded-full border border-line object-cover sm:size-36" />
+              <img src={sobreMi.foto} alt="Diego de la Calle Berzal" className="size-28 shrink-0 rounded-2xl border border-line object-cover sm:size-36" />
               <div className="flex max-w-2xl flex-col gap-4">
                 {sobreMi.parrafos.map((p, i) => (
                   <p key={i} className={`leading-relaxed ${i === 0 ? 'text-ink' : 'text-ink-2'}`}>{p[lang]}</p>
                 ))}
               </div>
             </div>
-            {sobreMi.fotos.length > 0 && (
+            {sobreMi.piezas.length > 0 && (
               <>
                 <h3 className="mt-10 text-lg font-semibold tracking-tight">{t.sobremi.fuera}</h3>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-                  {sobreMi.fotos.map((f) => (
+                  {sobreMi.piezas.map((f) => (
                     <li key={f.titulo.es} className="overflow-hidden rounded-m bg-surface">
-                      <img src={f.img} alt={f.titulo[lang]} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                      {f.youtube && f.poster ? (
+                        <ClipYoutube id={f.youtube} poster={f.poster} titulo={f.titulo[lang]} />
+                      ) : (
+                        <img src={f.img} alt={f.titulo[lang]} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                      )}
                       <p className="px-4 py-3 text-sm text-ink-2"><span className="font-semibold text-ink">{f.titulo[lang]}.</span> {f.detalle[lang]}</p>
                     </li>
                   ))}

@@ -6,7 +6,8 @@ import { IMG_CUEVA, IMG_DRAWRACE, IMG_HECHO, IMG_PERO, IMG_REST } from './imagen
 import { IMG_LINEA } from './imagenLinea';
 import { LOGO_ARMARIO, LOGO_BANDMANAGER, LOGO_COACH, LOGO_LINEA, LOGO_MUEBLES, LOGO_MYMONEY, LOGO_SCROLL, ICONO_SIXSEVEN } from './logos';
 import { IMG_BARBERIA } from './imagenBarberia';
-import { FOTO_ESTUDIO, FOTO_PIANO, FOTO_FUEGO } from './fotosFuera';
+import { FOTO_ESTUDIO, FOTO_PIANO, FOTO_CASUAL } from './fotosFuera';
+import { POSTER_BAJO } from './videoPosters';
 
 export type Lang = 'es' | 'en';
 type T = Record<Lang, string>;
@@ -244,13 +245,17 @@ export const sobreMi = {
       en: 'Away from the computer, music is still there: I have played bass in the Walter Sax Big Band, in Repercusión and in Limando, and I play piano whenever there is a free one. I juggle fire with clubs, poi and diabolo. I play chess. I ski. And I really like American pool and Spanish billiards, table tennis and padel. I am good at them.',
     },
   ] as T[],
-  // «Más allá del código» en fotos (decisión de Diego, 30 dic: «Podemos poner fotos y listo»):
-  // más ligero que el vídeo, sin embeds ni portadas ajenas. Si manda más fotos, se suman aquí.
-  fotos: [
+  // La foto de la sección es la desenfadada del estudio (decisión de Diego, 30 dic);
+  // la formal de LinkedIn se queda en el héroe, el chat y la tarjeta social.
+  foto: FOTO_CASUAL,
+  // «Más allá del código»: dos fotos y el vídeo de la big band en Platea, que Diego pidió
+  // recuperar el 30 dic («el video de platea iría de lujo»). La foto del fuego salió ese
+  // mismo día porque no le gustaba; los malabares siguen en el texto, sin foto.
+  piezas: [
     { titulo: { es: 'El bajo', en: 'The bass' } as T, detalle: { es: 'En el estudio con la banda: de ahí sale BandManager.', en: 'In the studio with the band: that is where BandManager comes from.' } as T, img: FOTO_ESTUDIO },
+    { titulo: { es: 'La big band', en: 'The big band' } as T, detalle: { es: 'La Walter Sax en directo, en Platea Madrid.', en: 'The Walter Sax live, at Platea Madrid.' } as T, youtube: '5vgPn5KvN2E', poster: POSTER_BAJO },
     { titulo: { es: 'El piano', en: 'The piano' } as T, detalle: { es: 'Si hay un piano libre, me siento a tocarlo.', en: 'If there is a free piano, I sit down and play.' } as T, img: FOTO_PIANO },
-    { titulo: { es: 'Malabares de fuego', en: 'Fire juggling' } as T, detalle: { es: 'Mazas, cariocas y diábolo, con fuego de verdad.', en: 'Clubs, poi and diabolo, with real fire.' } as T, img: FOTO_FUEGO },
-  ],
+  ] as { titulo: T; detalle: T; img?: string; youtube?: string; poster?: string }[],
 };
 
 /** Ficha que recibe Eco. Se genera de los mismos datos que pinta la web. */

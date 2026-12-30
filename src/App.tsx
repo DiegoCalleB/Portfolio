@@ -382,6 +382,22 @@ export default function App() {
                 ))}
               </div>
             </div>
+            <h3 className="mt-10 text-lg font-semibold tracking-tight">{t.sobremi.fuera}</h3>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+              {sobreMi.videos.map((v) => (
+                <li key={v.titulo.es} className="overflow-hidden rounded-m bg-surface">
+                  {v.src ? (
+                    <video src={v.src} autoPlay muted loop playsInline className="aspect-video w-full object-cover" />
+                  ) : (
+                    <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 bg-sunken px-4 text-center">
+                      <span aria-hidden className="flex size-11 items-center justify-center rounded-full bg-acc-soft text-base text-acc-ink">▶</span>
+                      <span className="text-sm font-semibold">{v.titulo[lang]}</span>
+                    </div>
+                  )}
+                  <p className="px-4 py-3 text-sm text-ink-2">{v.detalle[lang]}</p>
+                </li>
+              ))}
+            </ul>
           </Revelar>
         </Seccion>
 

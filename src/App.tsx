@@ -176,6 +176,7 @@ export default function App() {
                 <button type="button" onClick={() => irAProyectos('app')} className="rounded-pill bg-sunken px-3.5 py-1.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-acc-soft hover:text-acc-ink">{t.selector.apps}</button>
                 <button type="button" onClick={() => irAProyectos('juego')} className="rounded-pill bg-sunken px-3.5 py-1.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-acc-soft hover:text-acc-ink">{t.selector.juegos}</button>
                 <a href="#promocar" className="rounded-pill bg-sunken px-3.5 py-1.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-acc-soft hover:text-acc-ink">{t.selector.promocar}</a>
+                <a href="#sobremi" className="rounded-pill bg-sunken px-3.5 py-1.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-acc-soft hover:text-acc-ink">{t.selector.sobremi}</a>
               </nav>
             </div>
           </Contenedor>

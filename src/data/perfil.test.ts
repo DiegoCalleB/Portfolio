@@ -4,6 +4,8 @@ import { anclaDe } from '../lib/anclas';
 
 const PERFILES: PerfilVisita[] = ['datos', 'producto', 'juegos'];
 const esHttps = (u?: string) => u === undefined || u.startsWith('https://');
+// Las demos externas van por https; las integradas viven en /demos/ dentro del propio portfolio (vía decidida por Diego el 30 dic: demo sin despliegue aparte).
+const esDemoValida = (u?: string) => u === undefined || u.startsWith('https://') || u.startsWith('/demos/');
 const perfilesValidos = (ps?: PerfilVisita[]) => ps === undefined || ps.every((p) => PERFILES.includes(p));
 
 describe('proyectos', () => {
@@ -23,7 +25,7 @@ describe('proyectos', () => {
   it('enlaces y demos siempre https, y perfiles dentro de las tres vistas', () => {
     for (const p of proyectos) {
       expect(esHttps(p.url)).toBe(true);
-      expect(esHttps(p.demo)).toBe(true);
+      expect(esDemoValida(p.demo)).toBe(true);
       expect(perfilesValidos(p.perfiles)).toBe(true);
       for (const s of p.sociales ?? []) expect(esHttps(s.url)).toBe(true);
     }
@@ -37,7 +39,7 @@ describe('laboratorio', () => {
       expect(a.desc.es.length).toBeGreaterThan(0);
       expect(a.desc.en.length).toBeGreaterThan(0);
       expect(esHttps(a.url)).toBe(true);
-      expect(esHttps(a.demo)).toBe(true);
+      expect(esDemoValida(a.demo)).toBe(true);
       expect(perfilesValidos(a.perfiles)).toBe(true);
     }
   });
@@ -155,15 +157,15 @@ describe('Línea Mágica nombra a ElevenLabs (sus voces son el producto)', () =>
 });
 
 describe('las dos apps rescatadas: Armario Virtual y MyAIronCoach', () => {
-  it('están en el laboratorio con su repo público y la nota honesta de sin despliegue', () => {
+  it('están en el laboratorio con su repo público y su demo integrada en el portfolio', () => {
     const espejo = laboratorio.find((a) => a.nombre.es === 'Armario Virtual');
     const coach = laboratorio.find((a) => a.nombre.es === 'MyAIronCoach');
     expect(espejo?.repo).toContain('Armario_virtual');
     expect(coach?.repo).toContain('MyAIronCoach');
-    expect(espejo?.nota?.es).toBe('Sin despliegue público');
-    expect(coach?.nota?.es).toBe('Sin despliegue público');
-    expect(espejo?.demo).toBeUndefined();
-    expect(coach?.demo).toBeUndefined();
+    expect(espejo?.nota?.es).toBe('Demo integrada, datos ficticios');
+    expect(coach?.nota?.es).toBe('Demo integrada, datos ficticios');
+    expect(espejo?.demo).toBe('/demos/armario-virtual/');
+    expect(coach?.demo).toBe('/demos/myaironcoach/');
   });
   it('Armario Virtual no se vende como fin de máster: el TFM de Diego fue BandManager (corrección suya)', () => {
     const espejo = laboratorio.find((a) => a.nombre.es === 'Armario Virtual');

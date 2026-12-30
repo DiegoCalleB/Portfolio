@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Armario Virtual — Demo</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; background:#12101a; color:#ece7f5; padding:16px; }
+  .banda { background:#d8c49a; color:#221a08; font-weight:700; font-size:12px; letter-spacing:.06em; text-align:center; padding:7px 10px; border-radius:8px; margin-bottom:14px; }
+  header h1 { font-size:22px; font-weight:800; }
+  header p { color:#b9b0cc; font-size:13.5px; margin-top:4px; line-height:1.45; }
+  h2 { font-size:14px; text-transform:uppercase; letter-spacing:.08em; color:#d8c49a; margin:20px 0 10px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+  .prenda { background:#1d1930; border:1px solid #322b4d; border-radius:12px; padding:12px; }
+  .prenda .color { height:44px; border-radius:8px; margin-bottom:9px; }
+  .prenda h3 { font-size:14px; margin-bottom:6px; }
+  .chips { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:10px; }
+  .chip { font-size:10.5px; background:#2a2444; color:#cfc6e8; padding:2.5px 7px; border-radius:99px; }
+  .prenda button { width:100%; border:0; border-radius:8px; padding:8px; font-weight:700; font-size:12.5px; cursor:pointer; background:#d8c49a; color:#221a08; }
+  .prenda button.enlook { background:#3a3358; color:#ece7f5; }
+  .look { background:#1d1930; border:1px solid #322b4d; border-radius:12px; padding:14px; }
+  .look ul { list-style:none; }
+  .look li { padding:7px 0; border-bottom:1px solid #2a2444; font-size:14px; display:flex; justify-content:space-between; gap:8px; }
+  .look li:last-child { border-bottom:0; }
+  .look li span { color:#b9b0cc; font-size:12px; white-space:nowrap; }
+  .look .porque { margin-top:10px; font-size:13px; color:#cfc6e8; line-height:1.5; }
+  .vacio { color:#8d84a8; font-size:13.5px; }
+  .visajismo { background:#1d1930; border:1px solid #322b4d; border-radius:12px; padding:14px; font-size:13.5px; line-height:1.55; color:#e6e0f2; }
+  .visajismo strong { color:#d8c49a; }
+  footer { margin-top:18px; color:#8d84a8; font-size:12px; line-height:1.5; }
+</style>
+</head>
+<body>
+  <div class="banda">DEMO · Datos ficticios de ejemplo</div>
+  <header>
+    <h1>Armario Virtual</h1>
+    <p>Tu armario, catalogado por IA. Fotografías tu ropa, la visión artificial etiqueta cada prenda y un estilista monta looks con lo que ya tienes. Prueba: añade o quita prendas del look.</p>
+  </header>
+
+  <h2>1 · Tu armario digital</h2>
+  <div class="grid" id="armario"></div>
+
+  <h2>2 · El look que monta el estilista</h2>
+  <div class="look">
+    <ul id="look"></ul>
+    <p class="porque" id="porque"></p>
+  </div>
+
+  <h2>3 · Visajismo</h2>
+  <div class="visajismo">
+    <strong>Rostro ovalado, tono cálido.</strong> El estilista prioriza cuellos abiertos y líneas verticales para alargar la figura, y aparta las prendas de tonos fríos que apagan tu piel. Cada look se ajusta a tu rostro y a tu estilo, no solo a la ocasión.
+  </div>
+
+  <footer>Demo integrada en el portfolio de Diego de la Calle: una foto fiel de la app, con datos de ejemplo. La app completa vive en su repositorio de GitHub.</footer>
+
+<script>
+  var PRENDAS = [
+    { id:1, nombre:'Blazer azul marino',  color:'#26355e', chips:['Chaqueta','Azul marino','Lana','Formal','Entretiempo'], base:true },
+    { id:2, nombre:'Camisa blanca',      color:'#e8e6df', chips:['Camisa','Blanco','Algodón','Formal','Todo el año'], base:true },
+    { id:3, nombre:'Pantalón gris',      color:'#5a5a60', chips:['Pantalón','Gris','Lana fría','Formal','Entretiempo'], base:true },
+    { id:4, nombre:'Zapatos Oxford',    color:'#4a2f1d', chips:['Calzado','Marrón','Piel','Formal','Todo el año'], base:true },
+    { id:5, nombre:'Jersey de cuello vuelto', color:'#7a2e2e', chips:['Punto','Burdeos','Lana','Smart','Invierno'], base:false },
+    { id:6, nombre:'Vaqueros rectos',    color:'#33506e', chips:['Pantalón','Denim','Algodón','Casual','Todo el año'], base:false },
+    { id:7, nombre:'Camiseta básica',    color:'#c9c9c9', chips:['Camiseta','Gris','Algodón','Casual','Verano'], base:false },
+    { id:8, nombre:'Gabardina beige',    color:'#c2ab84', chips:['Abrigo','Beige','Gabardina','Smart','Entretiempo'], base:false }
+  ];
+  var enLook = {};
+  PRENDAS.forEach(function(p){ if (p.base) enLook[p.id] = true; });
+
+  function pintaArmario() {
+    var html = '';
+    PRENDAS.forEach(function(p){
+      html += '<div class="prenda"><div class="color" style="background:' + p.color + '"></div><h3>' + p.nombre + '</h3><div class="chips">' +
+        p.chips.map(function(c){ return '<span class="chip">' + c + '</span>'; }).join('') +
+        '</div><button data-id="' + p.id + '" class="' + (enLook[p.id] ? 'enlook' : '') + '">' + (enLook[p.id] ? 'En el look ✓ · Quitar' : 'Añadir al look') + '</button></div>';
+    });
+    document.getElementById('armario').innerHTML = html;
+    var botones = document.querySelectorAll('.prenda button');
+    for (var i = 0; i < botones.length; i++) {
+      botones[i].addEventListener('click', function(){
+        var id = this.getAttribute('data-id');
+        if (enLook[id]) delete enLook[id]; else enLook[id] = true;
+        pintaTodo();
+      });
+    }
+  }
+  function pintaLook() {
+    var elegidas = PRENDAS.filter(function(p){ return enLook[p.id]; });
+    var ul = document.getElementById('look');
+    if (!elegidas.length) {
+      ul.innerHTML = '<li class="vacio">El look está vacío: añade prendas de tu armario.</li>';
+      document.getElementById('porque').textContent = '';
+      return;
+    }
+    ul.innerHTML = elegidas.map(function(p){ return '<li>' + p.nombre + '<span>' + p.chips[3] + '</span></li>'; }).join('');
+    document.getElementById('porque').textContent = 'Por qué funciona: ' + elegidas.length + ' prendas que ya tienes, combinadas por color y formalidad. Sin comprar nada.';
+  }
+  function pintaTodo(){ pintaArmario(); pintaLook(); }
+  pintaTodo();
+</script>
+</body>
+</html>

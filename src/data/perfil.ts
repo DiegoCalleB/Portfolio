@@ -229,7 +229,7 @@ export const competencias: { grupo: T; items: string[] }[] = [
 
 export const sobreMi = {
   idiomas: { es: 'Español nativo · Inglés B2 (profesional)', en: 'Spanish (native) · English B2 (professional)' } as T,
-  aficiones: { es: 'Música (toco el bajo y el piano), ajedrez, malabares, esquí, billar, ping pong y pádel.', en: 'Music (I play bass and piano), chess, juggling, skiing, pool, table tennis and padel.' } as T,
+  aficiones: { es: 'Música (toco el bajo y el piano), ajedrez, malabares, esquí, billar americano y de carambolas, ping pong y pádel.', en: 'Music (I play bass and piano), chess, juggling, skiing, American pool and carom, table tennis and padel.' } as T,
   parrafos: [
     {
       es: 'Soy desarrollador y llevo 18 años en la misma casa, promoCAR (Kantar Insights), donde lidero Data & AI y sigo programando cada día. Empecé automatizando con VBA y he ido subiendo peldaño a peldaño: datos, automatización y ahora agentes de IA trabajando sobre negocio real.',
@@ -240,8 +240,8 @@ export const sobreMi = {
       en: 'Outside work I do the same with my own ideas: I build complete products on my own, with AI agents as my team, and I ship them. BandManager.io and Línea Mágica are in production, with users, payments and press coverage. I do not build mock-ups: I build things people use.',
     },
     {
-      es: 'Casi todo nace de mi vida. Soy músico —toco el bajo y el piano— y de ahí sale BandManager. Mi familia está detrás de Línea Mágica y de ¡Hecho!: varias de mis apps resuelven algo de mi propia casa. Y lejos de las pantallas sigo con la música, los malabares de fuego —mazas, cariocas y diábolo—, el billar americano, el ping pong y el pádel: me encantan y se me dan bien.',
-      en: 'Almost everything starts from my own life. I am a musician —I play bass and piano— and that is where BandManager comes from. My family is behind Línea Mágica and ¡Hecho!: several of my apps solve something from my own home. And away from screens I keep up the music, fire juggling —clubs, poi and diabolo—, American pool, table tennis and padel: I love them and I am good at them.',
+      es: 'Casi todo nace de mi vida. Soy músico —toco el bajo y el piano— y de ahí sale BandManager. Mi familia está detrás de Línea Mágica y de ¡Hecho!: varias de mis apps resuelven algo de mi propia casa. Y lejos de las pantallas sigo con la música, los malabares de fuego —mazas, cariocas y diábolo—, el billar americano y el de carambolas, el ping pong y el pádel: me encantan y se me dan bien.',
+      en: 'Almost everything starts from my own life. I am a musician —I play bass and piano— and that is where BandManager comes from. My family is behind Línea Mágica and ¡Hecho!: several of my apps solve something from my own home. And away from screens I keep up the music, fire juggling —clubs, poi and diabolo—, American pool and carom billiards, table tennis and padel: I love them and I am good at them.',
     },
   ] as T[],
   // «Más allá del código» en fotos (decisión de Diego, 30 dic: «Podemos poner fotos y listo»):

@@ -52,7 +52,8 @@ describe('recortarAFrase', () => {
 describe('respuestaLocal', () => {
   it('cuenta el «Sobre mí» cuando le preguntan quién es', () => {
     const r = respuestaLocal([{ role: 'user', text: 'Cuéntame sobre ti, ¿quién eres?' }], 'es');
-    expect(r).toContain('malabares de fuego');
+    expect(r).toContain('Arritmia');
+    expect(r).toContain('desde los 6 años');
     expect(r).toContain('BandManager');
   });
   it('responde sobre un proyecto concreto sin red ni claves', () => {

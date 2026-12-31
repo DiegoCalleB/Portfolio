@@ -167,7 +167,10 @@ describe('la sección «Sobre mí»', () => {
     const todo = sobreMi.parrafos.map((p) => p.es + ' ' + p.en).join(' ');
     expect(todo).not.toContain('Emma');
     expect(todo).not.toContain('Alba');
-    expect(todo).toContain('malabares');
+    expect(todo).toContain('Arritmia');
+    // Recorte de Diego (31 dic): el inventario de aficiones no vive en los párrafos.
+    expect(todo).not.toContain('malabares');
+    expect(todo).not.toContain('ping pong');
     expect(fichaParaEco()).toContain('Sobre mí:');
   });
   it('la foto de «Sobre mí» es la desenfadada, no la formal de LinkedIn', () => {
@@ -297,7 +300,7 @@ describe('vista personal (/personal)', () => {
       proyectos, laboratorio,
       parrafos: sobreMi.parrafos.slice(1),
       piezas: sobreMi.piezas, trayectoriaMusical: sobreMi.trayectoriaMusical,
-      aficiones: sobreMi.aficiones, idiomas: sobreMi.idiomas,
+      idiomas: sobreMi.idiomas,
       personal: [textos.es.personal, textos.en.personal],
       ui: [textos.es.proyectos, textos.es.sobremi, textos.es.contacto, textos.es.pie],
     });

@@ -231,7 +231,6 @@ export const competencias: { grupo: T; items: string[] }[] = [
 
 export const sobreMi = {
   idiomas: { es: 'Español nativo · Inglés B2 (profesional)', en: 'Spanish (native) · English B2 (professional)' } as T,
-  aficiones: { es: 'Música (toco el bajo y el piano), ajedrez, malabares, esquí, billar americano y español, ping pong y pádel.', en: 'Music (I play bass and piano), chess, juggling, skiing, American pool and Spanish billiards, table tennis and padel.' } as T,
   parrafos: [
     {
       es: 'Soy desarrollador y llevo 18 años en la misma casa, promoCAR (Kantar Insights), donde lidero Data & AI y sigo programando cada día. Empecé automatizando con VBA y he ido subiendo peldaño a peldaño: datos, automatización y ahora agentes de IA trabajando sobre negocio real.',
@@ -242,8 +241,8 @@ export const sobreMi = {
       en: 'My projects come from my own stuff. I used to play in bands and running one was a mess of messages and spreadsheets, so I built BandManager.io. I made Línea Mágica for my daughters. ¡Hecho! is the app we use at home to keep organised. They are published and people use them. I build them on my own, with AI agents.',
     },
     {
-      es: 'Fuera del ordenador sigo con la música: empecé a los 15 en Arritmia, a los teclados, y luego toqué el bajo en Limando, en la Walter Sax Big Band y en Repercusión. El piano lo toco desde los 6 años. Cuando no, hago malabares de fuego —mazas, cariocas y diábolo— o juego al ajedrez.',
-      en: 'Away from the computer, music is still there: I started at 15 in Arritmia, on keyboards, and later played bass in Limando, the Walter Sax Big Band and Repercusión. I have been playing piano since I was 6. Otherwise it is fire juggling —clubs, poi and diabolo— or a game of chess.',
+      es: 'Fuera del ordenador sigo con la música: empecé a los 15 en Arritmia, a los teclados, y luego toqué el bajo en Limando, en la Walter Sax Big Band y en Repercusión. El piano lo toco desde los 6 años.',
+      en: 'Away from the computer, music is still there: I started at 15 in Arritmia, on keyboards, and later played bass in Limando, the Walter Sax Big Band and Repercusión. I have been playing piano since I was 6.',
     },
   ] as T[],
   // La foto de la sección es la que Diego mandó el 30 dic: él en primer plano en su rincón
@@ -294,7 +293,7 @@ export function fichaParaEco(): string {
     'Formación:',
     ...formacion.map((f) => `- ${f.titulo[l]}, ${f.centro} (${f.cuando[l]}).${f.detalle ? ' ' + f.detalle[l] : ''}`),
     `Competencias: ${competencias.map((c) => `${c.grupo[l]}: ${c.items.join(', ')}`).join('. ')}.`,
-    `Idiomas: ${sobreMi.idiomas[l]}. Aficiones: ${sobreMi.aficiones[l]}`,
+    `Idiomas: ${sobreMi.idiomas[l]}`,
   ];
   return lineas.join('\n');
 }

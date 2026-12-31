@@ -242,8 +242,8 @@ export const sobreMi = {
       en: 'My projects come from my own stuff. I used to play in bands and running one was a mess of messages and spreadsheets, so I built BandManager.io. I made Línea Mágica for my daughters. ¡Hecho! is the app we use at home to keep organised. They are published and people use them. I build them on my own, with AI agents.',
     },
     {
-      es: 'Fuera del ordenador, la música sigue ahí: he tocado el bajo en la Walter Sax Big Band, en Repercusión y en Limando, y toco el piano desde los 6 años. Hago malabares de fuego con mazas, cariocas y diábolo. Juego al ajedrez. Esquío. Y me gusta mucho el billar americano y el español, el ping pong y el pádel. Se me dan bien.',
-      en: 'Away from the computer, music is still there: I have played bass in the Walter Sax Big Band, in Repercusión and in Limando, and I have been playing piano since I was 6. I juggle fire with clubs, poi and diabolo. I play chess. I ski. And I really like American pool and Spanish billiards, table tennis and padel. I am good at them.',
+      es: 'Fuera del ordenador sigo con la música: empecé a los 15 en Arritmia, a los teclados, y luego toqué el bajo en Limando, en la Walter Sax Big Band y en Repercusión. El piano lo toco desde los 6 años. Cuando no, hago malabares de fuego —mazas, cariocas y diábolo— o juego al ajedrez.',
+      en: 'Away from the computer, music is still there: I started at 15 in Arritmia, on keyboards, and later played bass in Limando, the Walter Sax Big Band and Repercusión. I have been playing piano since I was 6. Otherwise it is fire juggling —clubs, poi and diabolo— or a game of chess.',
     },
   ] as T[],
   // La foto de la sección es la que Diego mandó el 30 dic: él en primer plano en su rincón

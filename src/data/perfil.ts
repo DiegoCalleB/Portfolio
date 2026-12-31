@@ -274,6 +274,18 @@ export const sobreMi = {
 };
 
 /** Ficha que recibe Eco. Se genera de los mismos datos que pinta la web. */
+/**
+ * Los párrafos de «Sobre mí» tal como se ven en /personal: sin el de promoCAR
+ * y sin la frase del piano (decisión de Diego, 31 dic: en /personal sobra por
+ * duplicada — la línea de tiempo musical ya cuenta esa historia —; en la
+ * principal se queda). Si el texto de origen cambia y el recorte deja de
+ * aplicar, el test de parrafosPersonal salta.
+ */
+export const parrafosPersonal: T[] = sobreMi.parrafos.slice(1).map((p, i, arr) =>
+  i === arr.length - 1
+    ? { es: p.es.replace(' El piano lo toco desde los 6 años.', ''), en: p.en.replace(' I have been playing piano since I was 6.', '') } as T
+    : p);
+
 export function fichaParaEco(): string {
   const l: Lang = 'es';
   const lineas = [

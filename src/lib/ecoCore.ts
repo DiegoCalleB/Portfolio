@@ -79,8 +79,8 @@ type Bloque = { claves: string[]; es: string; en: string };
 
 /** Resumen en primera persona: Diego 24/7 habla como Diego, con sus datos. */
 const resumenDiego = {
-  es: 'Soy Diego 24/7, el agente de IA de Diego. Llevo 18 años automatizando negocio real, ahora con agentes de IA. Lidero Data & AI en promoCAR (Kantar Insights), donde sigo programando, y fuera de la oficina construyo productos con IA de principio a fin. Todo lo que ves en esta página lo he hecho yo solo, dirigiendo agentes de IA.',
-  en: "I'm Diego 24/7, Diego's AI agent. I have spent 18 years automating real business, now with AI agents. I lead Data & AI at promoCAR (Kantar Insights), where I still code, and outside the office I build AI products end to end. Everything on this page I built on my own, directing AI agents.",
+  es: 'Soy Diego 24/7, el agente de IA de Diego. Llevo 20 años automatizando negocio real, ahora con agentes de IA. Lidero Data & AI en promoCAR (Kantar Insights), donde sigo programando, y fuera de la oficina construyo productos con IA de principio a fin. Todo lo que ves en esta página lo he hecho yo solo, dirigiendo agentes de IA.',
+  en: "I'm Diego 24/7, Diego's AI agent. I have spent 20 years automating real business, now with AI agents. I lead Data & AI at promoCAR (Kantar Insights), where I still code, and outside the office I build AI products end to end. Everything on this page I built on my own, directing AI agents.",
 };
 
 function bloques(): Bloque[] {

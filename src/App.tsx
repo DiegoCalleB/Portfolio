@@ -489,7 +489,6 @@ function VistaPersonal() {
               ))}
             </div>
             <p className="mt-5 text-sm"><span className="font-semibold">{t.formacion.idiomas}:</span> <span className="text-ink-2">{sobreMi.idiomas[lang]}</span></p>
-            <p className="mt-1 text-sm"><span className="font-semibold">{t.formacion.aficiones}:</span> <span className="text-ink-2">{sobreMi.aficiones[lang]}</span></p>
             <BloqueFueraCodigo t={t} lang={lang} setGaleria={setGaleria} />
           </Revelar>
         </Seccion>
@@ -604,7 +603,6 @@ function VistaPrincipal() {
                 ))}
                 <li className="rounded-m bg-surface px-5 py-4 text-sm">
                   <p><span className="font-semibold">{t.formacion.idiomas}:</span> <span className="text-ink-2">{sobreMi.idiomas[lang]}</span></p>
-                  <p className="mt-1"><span className="font-semibold">{t.formacion.aficiones}:</span> <span className="text-ink-2">{sobreMi.aficiones[lang]}</span></p>
                 </li>
               </ul>
               <div className="flex flex-col gap-4 rounded-l bg-surface p-5 sm:p-7">

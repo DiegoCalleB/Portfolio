@@ -501,6 +501,17 @@ function VistaPersonal() {
             </div>
           </Revelar>
         </Seccion>
+
+        <div className="pb-6">
+          <Contenedor>
+            <Revelar>
+              <div className="flex flex-wrap items-center gap-4 rounded-l bg-surface p-5 sm:p-7">
+                <p className="min-w-0 flex-1 text-[15px] leading-relaxed text-ink-2">{t.personal.completo}</p>
+                <a href="/" className="rounded-pill bg-acc-ink px-5 py-2.5 text-[15px] font-semibold text-surface hover:bg-acc-soft hover:text-acc-ink">{t.personal.botonCompleto} ↗</a>
+              </div>
+            </Revelar>
+          </Contenedor>
+        </div>
       </main>
       <Galeria galeria={galeria} setGaleria={setGaleria} t={t} />
       <footer className="pb-16 sm:pb-20">
@@ -689,6 +700,17 @@ function VistaPrincipal() {
             </div>
           </Revelar>
         </Seccion>
+
+        <div className="pb-6">
+          <Contenedor>
+            <Revelar>
+              <div className="flex flex-wrap items-center gap-4 rounded-l bg-surface p-5 sm:p-7">
+                <p className="min-w-0 flex-1 text-[15px] leading-relaxed text-ink-2">{t.personal.completo}</p>
+                <a href="/" className="rounded-pill bg-acc-ink px-5 py-2.5 text-[15px] font-semibold text-surface hover:bg-acc-soft hover:text-acc-ink">{t.personal.botonCompleto} ↗</a>
+              </div>
+            </Revelar>
+          </Contenedor>
+        </div>
       </main>
       <Publico />
       <Galeria galeria={galeria} setGaleria={setGaleria} t={t} />

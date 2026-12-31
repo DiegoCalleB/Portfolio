@@ -37,7 +37,7 @@ export const textos = {
     formacion: { titulo: 'Formación y competencias', idiomas: 'Idiomas', aficiones: 'Fuera del teclado' },
     sobremi: { titulo: 'Sobre mí', fuera: 'Más allá del código', ampliar: 'Toca una foto para verla grande', cerrar: 'Cerrar', anterior: 'Anterior', siguiente: 'Siguiente' },
     contacto: { titulo: 'Contacto', sub: 'Si quieres comentar algo de lo que has visto, me encuentras en LinkedIn.', email: 'Email', linkedin: 'LinkedIn' },
-    personal: { rol: 'Analista, desarrollador, creador de contenido, marketing digital', intro: 'Detrás de Línea Mágica estoy yo solo: la idea, el código, el diseño y el marketing los hago yo, con agentes de IA como equipo. Esto es todo lo que he construido por mi cuenta.', ver: 'Ver los proyectos' },
+    personal: { rol: 'Analista, desarrollador, creador de contenido, marketing digital', intro: 'Detrás de Línea Mágica estoy yo solo: la idea, el código, el diseño y el marketing los hago yo, con agentes de IA como equipo. Esto es todo lo que he construido por mi cuenta.', ver: 'Ver los proyectos', completo: 'Esto es lo que construyo por mi cuenta. Mi trabajo profesional y mi trayectoria están en mi portfolio completo.', botonCompleto: 'Ver el portfolio completo' },
     pie: 'Hecho a mano con React, Tailwind y Claude Code. Diseño Espectro, el de BandManager.',
   },
   en: {
@@ -76,7 +76,7 @@ export const textos = {
     formacion: { titulo: 'Education and skills', idiomas: 'Languages', aficiones: 'Away from the keyboard' },
     sobremi: { titulo: 'About me', fuera: 'Beyond the code', ampliar: 'Tap a photo to see it bigger', cerrar: 'Close', anterior: 'Previous', siguiente: 'Next' },
     contacto: { titulo: 'Contact', sub: "If you'd like to talk about anything you've seen here, you'll find me on LinkedIn.", email: 'Email', linkedin: 'LinkedIn' },
-    personal: { rol: 'Analyst, developer, content creator, digital marketing', intro: 'Behind Línea Mágica there is only me: the idea, the code, the design and the marketing are all mine, with AI agents as my team. This is everything I have built on my own.', ver: 'See the projects' },
+    personal: { rol: 'Analyst, developer, content creator, digital marketing', intro: 'Behind Línea Mágica there is only me: the idea, the code, the design and the marketing are all mine, with AI agents as my team. This is everything I have built on my own.', ver: 'See the projects', completo: 'This is what I build on my own. My professional work and my career are on my full portfolio.', botonCompleto: 'See the full portfolio' },
     pie: 'Handmade with React, Tailwind and Claude Code. Espectro design, borrowed from BandManager.',
   },
 } satisfies Record<Lang, unknown>;

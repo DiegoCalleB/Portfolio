@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { competencias, contacto, contadores, fichaParaEco, formacion, laboratorio, proyectos, responsabilidad, sobreMi, ticker, type PerfilVisita } from './perfil';
 import { anclaDe } from '../lib/anclas';
+import { textos } from './textos';
 
 const PERFILES: PerfilVisita[] = ['datos', 'producto', 'juegos'];
 const esHttps = (u?: string) => u === undefined || u.startsWith('https://');
@@ -275,5 +276,32 @@ describe('la demo doble de Línea Mágica (panel de padres + pantalla del peque)
   it('las anclas del índice son únicas: cada tarjeta lleva a un sitio distinto', () => {
     const anclas = [...proyectos.map((p) => p.id), ...laboratorio.map((a) => anclaDe(a.nombre.es))];
     expect(new Set(anclas).size).toBe(anclas.length);
+  });
+});
+
+describe('vista personal (/personal)', () => {
+  it('la autodescripción es la exacta de Diego, en sus palabras', () => {
+    expect(textos.es.personal.rol).toBe('Analista, desarrollador, creador de contenido, marketing digital');
+    expect(textos.en.personal.rol.length).toBeGreaterThan(0);
+    expect(textos.es.personal.intro.length).toBeGreaterThan(0);
+  });
+
+  it('muestra las 14 piezas personales: 3 proyectos y 11 del laboratorio', () => {
+    expect(proyectos.length + laboratorio.length).toBe(14);
+  });
+
+  it('sin promoCAR ni Kantar en nada de lo que la vista personal enseña', () => {
+    // El primer párrafo de «Sobre mí» es el de promoCAR: la vista personal lo salta a propósito.
+    expect(sobreMi.parrafos[0].es).toContain('promoCAR');
+    const visible = JSON.stringify({
+      proyectos, laboratorio,
+      parrafos: sobreMi.parrafos.slice(1),
+      piezas: sobreMi.piezas, trayectoriaMusical: sobreMi.trayectoriaMusical,
+      aficiones: sobreMi.aficiones, idiomas: sobreMi.idiomas,
+      personal: [textos.es.personal, textos.en.personal],
+      ui: [textos.es.proyectos, textos.es.sobremi, textos.es.contacto, textos.es.pie],
+    });
+    expect(visible).not.toContain('promoCAR');
+    expect(visible).not.toContain('Kantar');
   });
 });

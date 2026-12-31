@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { competencias, contacto, contadores, fichaParaEco, formacion, laboratorio, proyectos, responsabilidad, sobreMi, ticker, type PerfilVisita } from './perfil';
+import { competencias, contacto, contadores, fichaParaEco, formacion, laboratorio, proyectos, responsabilidad, sobreMi, parrafosPersonal, ticker, type PerfilVisita } from './perfil';
 import { anclaDe } from '../lib/anclas';
 import { textos } from './textos';
 
@@ -306,5 +306,16 @@ describe('vista personal (/personal)', () => {
     });
     expect(visible).not.toContain('promoCAR');
     expect(visible).not.toContain('Kantar');
+  });
+});
+
+describe('la vista personal recorta más que la principal (decisión de Diego, 31 dic)', () => {
+  it('sus párrafos no llevan promoCAR ni la frase del piano, y la principal sí la conserva', () => {
+    expect(parrafosPersonal).toHaveLength(2);
+    const txt = parrafosPersonal.map((p) => p.es + ' ' + p.en).join(' ');
+    expect(txt).toContain('Arritmia');
+    expect(txt.toLowerCase()).not.toContain('piano');
+    expect(txt).not.toContain('promoCAR');
+    expect(sobreMi.parrafos[2].es).toContain('El piano lo toco desde los 6 años.');
   });
 });

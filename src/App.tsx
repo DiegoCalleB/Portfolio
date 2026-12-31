@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { formatearCifra, obtenerStatsMagica, sustituirCifras, type StatsMagica } from './lib/cifras';
 import { anclaDe } from './lib/anclas';
 import { FOTO_DIEGO } from './data/fotoDiego';
-import { casosPromocar, competencias, contacto, formacion, hero, laboratorio, proyectos, responsabilidad, sobreMi, ticker, trayectoria, type Lang } from './data/perfil';
+import { casosPromocar, competencias, contacto, formacion, hero, laboratorio, proyectos, responsabilidad, sobreMi, parrafosPersonal, ticker, trayectoria, type Lang } from './data/perfil';
 import { textos, type Textos } from './data/textos';
 import { Contadores } from './components/Contadores';
 import { PROMOCAR_LOGO } from './data/promocarLogo';
@@ -484,11 +484,10 @@ function VistaPersonal() {
         <Seccion id="sobremi" titulo={t.sobremi.titulo}>
           <Revelar>
             <div className="flex max-w-2xl flex-col gap-4">
-              {sobreMi.parrafos.slice(1).map((p, i) => (
+              {parrafosPersonal.map((p, i) => (
                 <p key={i} className="leading-relaxed text-ink-2">{p[lang]}</p>
               ))}
             </div>
-            <p className="mt-5 text-sm"><span className="font-semibold">{t.formacion.idiomas}:</span> <span className="text-ink-2">{sobreMi.idiomas[lang]}</span></p>
             <BloqueFueraCodigo t={t} lang={lang} setGaleria={setGaleria} />
           </Revelar>
         </Seccion>

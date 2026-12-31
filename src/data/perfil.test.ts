@@ -176,13 +176,13 @@ describe('la sección «Sobre mí»', () => {
   it('la foto de «Sobre mí» es la desenfadada, no la formal de LinkedIn', () => {
     expect(sobreMi.foto.startsWith('data:image/webp;base64,')).toBe(true);
   });
-  it('«Más allá del código»: Arritmia, Platea, el Bernabéu, la silueta, las mazas y el piano; la plaza y el fuego, fuera', () => {
-    expect(sobreMi.piezas).toHaveLength(6);
-    expect(sobreMi.piezas.map((f) => f.titulo.es)).toEqual(['Arritmia', 'La big band', 'El Bernabéu', 'En escena', 'Malabares', 'El piano']);
+  it('«Más allá del código»: solo música — Arritmia, Platea, el Bernabéu, la silueta y el piano; los malabares salieron en el recorte personal del 31 dic', () => {
+    expect(sobreMi.piezas).toHaveLength(5);
+    expect(sobreMi.piezas.map((f) => f.titulo.es)).toEqual(['Arritmia', 'La big band', 'El Bernabéu', 'En escena', 'El piano']);
     const video = sobreMi.piezas[1];
     expect(video.youtube).toBe('5vgPn5KvN2E');
     expect(video.poster?.startsWith('data:image/webp;base64,')).toBe(true);
-    for (const f of [sobreMi.piezas[0], sobreMi.piezas[2], sobreMi.piezas[3], sobreMi.piezas[4], sobreMi.piezas[5]]) {
+    for (const f of [sobreMi.piezas[0], sobreMi.piezas[2], sobreMi.piezas[3], sobreMi.piezas[4]]) {
       expect(f.img?.startsWith('data:image/webp;base64,')).toBe(true);
     }
     // En Arritmia iba a los teclados (corrección de Diego, 30 dic), no al bajo.

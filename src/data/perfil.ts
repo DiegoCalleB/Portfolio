@@ -22,8 +22,8 @@ export const contacto = {
 export const hero = {
   cargo: { es: 'Head of Data & AI · Agentes de IA y full stack', en: 'Head of Data & AI · AI agents & full stack' } as T,
   titular: {
-    es: '18 años automatizando negocio real. Ahora, con agentes de IA.',
-    en: '18 years automating real business. Now, with AI agents.',
+    es: '20 años automatizando negocio real. Ahora, con agentes de IA.',
+    en: '20 years automating real business. Now, with AI agents.',
   } as T,
   bajada: {
     es: 'Lidero Data & AI en promoCAR (Kantar Insights), donde sigo programando. Todo lo demás que ves en esta página lo he construido yo solo, con agentes de IA como equipo: diseño, código, textos y publicación.',

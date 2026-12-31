@@ -33,7 +33,7 @@ export const hero = {
 };
 
 export const contadores: { valor: number; mas?: boolean; etiqueta: T }[] = [
-  { valor: 17, etiqueta: { es: 'años en promoCAR', en: 'years at promoCAR' } },
+  { valor: 18, etiqueta: { es: 'años en promoCAR', en: 'years at promoCAR' } },
   { valor: 20, mas: true, etiqueta: { es: 'mercados de mystery shopping', en: 'mystery-shopping markets' } },
   { valor: 8, etiqueta: { es: 'proyectos propios en producción', en: 'personal projects in production' } },
 ];

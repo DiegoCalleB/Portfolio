@@ -69,7 +69,7 @@ export const responsabilidad = {
   ] as { titulo: T; texto: T }[],
 };
 
-/** promoCAR: 17 años de experiencia contados como casos (sin nombres de clientes, por confidencialidad). */
+/** promoCAR: 18 años de experiencia contados como casos (sin nombres de clientes, por confidencialidad). */
 export const casosPromocar: { titulo: T; problema: T; solucion: T; resultado: T; stack: string[] }[] = [
   {
     titulo: { es: 'De Access a Python con IA', en: 'From Access to Python with AI' },

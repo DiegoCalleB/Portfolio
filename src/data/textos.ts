@@ -11,7 +11,7 @@ export const textos = {
     guia: {
       hola: '¡Hola! Soy Diego 24/7. Pregúntame lo que quieras: lo sé todo de mí 😄', sub: 'Agente de IA de Diego', abrir: 'Abrir el chat con Diego 24/7', cerrar: 'Cerrar el chat', ampliar: 'Ampliar el chat', reducir: 'Reducir el chat',
       frases: {
-        promocar: '17 años en la misma empresa. Oficio… y fidelidad.',
+        promocar: '18 años en la misma empresa. Oficio… y fidelidad.',
         proyectos: 'Productos de verdad, publicados. Echa un vistazo.',
         trayectoria: '¿De VBA a los agentes de IA? Pulsa una barra.',
         formacion: 'Un máster en el bolsillo, otro en marcha y todavía toco el bajo.',
@@ -50,7 +50,7 @@ export const textos = {
     guia: {
       hola: "Hi! I'm Diego 24/7. Ask me anything: I know everything about myself 😄", sub: "Diego's AI agent", abrir: 'Open the chat with Diego 24/7', cerrar: 'Close the chat', ampliar: 'Expand the chat', reducir: 'Shrink the chat',
       frases: {
-        promocar: '17 years at one company. That takes craft… and loyalty.',
+        promocar: '18 years at one company. That takes craft… and loyalty.',
         proyectos: 'Real products, live. Have a look.',
         trayectoria: 'From VBA to AI agents? Tap a bar.',
         formacion: "One master's done, another underway, and I still play bass.",
